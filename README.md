@@ -1,6 +1,6 @@
 # The Story Archive — v0.1
 
-A reusable, static reading platform inspired by the uploaded Dawn Chorus, Vertical Limits, Olympus, cold-water trilogy and Borrowed Sun HTML interfaces. No original manuscript has been included: the two tiny stories are disposable demo content. The name is provisional. No backend, account, database, paid dependency, or JavaScript framework.
+A reusable, static reading platform inspired by the uploaded Dawn Chorus, Vertical Limits, Olympus, cold-water trilogy and Borrowed Sun HTML interfaces. The initial library includes the author's uploaded manuscripts; old demo stories are hidden. The name is provisional. No backend, account, database, paid dependency, or JavaScript framework.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ Open http://localhost:8000. Alternatively open `docs/index.html` directly (Googl
 
 ## Add a story
 
-Copy a demo folder, give it a unique lower-case hyphenated ID, edit `story.json` (title, genre, status, description, symbol and palette), remove the sample chapters, and add your own `001.md`. To hide an entire story from the generated site, set `"draft": true` in its JSON. For a chapter draft, prefix its filename with `_`. **Public repository history still exposes draft source files; keep private manuscripts outside a public repository.** Stable folder and chapter IDs preserve existing links and reading progress. Remove both demo folders when adding actual stories.
+Copy a demo folder, give it a unique lower-case hyphenated ID, edit `story.json` (title, genre, status, description, symbol and palette), remove the sample chapters, and add your own `001.md`. To hide an entire story from the generated site, set `"draft": true` in its JSON. For a chapter draft, prefix its filename with `_`. **Public repository history still exposes draft source files; keep private manuscripts outside a public repository.** Stable folder and chapter IDs preserve existing links and reading progress. The old demo folders are retained as hidden examples.
 
 ## GitHub Pages setup (one-time)
 
@@ -31,7 +31,7 @@ Create an empty public GitHub repository (suggested name `story-archive`), then 
 git init -b main
 git add .
 git commit -m "Initial story reader"
-git remote add origin https://github.com/YOUR-USERNAME/story-archive.git
+git remote add origin https://github.com/12trae/storyreader.git
 git push -u origin main
 ```
 
@@ -48,3 +48,9 @@ In the repository, open Settings → Pages → Build and deployment → Source �
 ## Known scope limits
 
 Initial CSS motifs rather than custom illustrated covers or WebGL effects. No full-text search across chapters yet; catalogue search covers titles, genre and descriptions. No original HTML manuscript importer yet. No cloud synchronization. Publication workflow is provided but must be enabled in the actual GitHub repository.
+
+## Imported manuscripts
+
+The `imports/` directory contains the verified latest supplied source editions (chapter data only for JavaScript-based readers). The sources are never executed or copied into the deployed website. `legacy_import.py` extracts and sanitizes literary markup; expected chapter counts are checked at every build. The individual story configurations under `stories/` specify the ordered imports and theme. Subsequent chapters use the ordinary Markdown format: Dawn Chorus starts at `041.md`, Olympus at `131.md`, Vertical Limits at `021.md`, the cold-water trilogy at `061.md`. The Borrowed Sun has 50 chapters plus the original epilogue (`051`). Do not reuse an imported chapter ID. Unwritten source placeholders are omitted. 
+
+All published content and source material in this public repository is publicly readable. Keep private drafts elsewhere.

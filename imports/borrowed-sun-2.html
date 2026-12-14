@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Borrowed Sun — Part Two</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6130;
+    --gold-faint: #2e2410;
+    --ink: #0c0a06;
+    --blood: #8b1a1a;
+    --blood-dim: #4a0e0e;
+    --blood-light: #c47a7a;
+    --text: #d4c5a0;
+    --text-dim: #8a7d5a;
+    --text-faint: #4a4330;
+    --jade: #2d6b5a;
+    --jade-light: #4a9b85;
+    --fire: #c8622a;
+    --fire-dim: #7a3a18;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background-color:var(--ink);
+    color:var(--text);
+    font-family:'Crimson Pro',serif;
+    font-size:20px;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  body::after {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.4;
+  }
+
+  /* COVER */
+  #cover {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding:4rem 2rem;
+  }
+  #cover::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 100% 70% at 50% 30%,rgba(200,98,42,.09) 0%,transparent 65%),
+      radial-gradient(ellipse 50% 50% at 15% 85%,rgba(139,26,26,.12) 0%,transparent 55%),
+      radial-gradient(ellipse 40% 60% at 85% 15%,rgba(201,168,76,.05) 0%,transparent 55%);
+  }
+  .grid-bg {
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(200,98,42,.018) 0px,transparent 1px,transparent 80px),
+      repeating-linear-gradient(90deg,rgba(200,98,42,.018) 0px,transparent 1px,transparent 80px);
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+  .cover-pre {
+    font-family:'Cinzel',serif;
+    font-size:.6rem;
+    letter-spacing:.5em;
+    color:var(--fire-dim);
+    text-transform:uppercase;
+    margin-bottom:2.5rem;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards .5s;
+    text-align:center;
+  }
+  .cover-title {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(2.8rem,7vw,5.5rem);
+    color:var(--gold);
+    font-weight:400;
+    line-height:1.15;
+    text-shadow:0 0 80px rgba(200,98,42,.3),0 0 160px rgba(201,168,76,.15);
+    text-align:center;
+    opacity:0;
+    animation:fadeUp 1.8s ease forwards .8s;
+  }
+  .cover-rule {
+    display:flex;
+    align-items:center;
+    gap:1.5rem;
+    margin:2rem auto;
+    width:300px;
+    max-width:90%;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.3s;
+  }
+  .cover-rule::before{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--fire-dim))}
+  .cover-rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--fire-dim),transparent)}
+  .cover-gem{color:var(--fire);font-size:.7rem}
+  .cover-sub {
+    font-family:'Cinzel',serif;
+    font-size:clamp(.68rem,1.5vw,.82rem);
+    letter-spacing:.2em;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    text-align:center;
+    max-width:500px;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.5s;
+  }
+  .cover-dates {
+    margin-top:3rem;
+    font-family:'Crimson Pro',serif;
+    font-style:italic;
+    font-size:.95rem;
+    color:var(--text-faint);
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.9s;
+    text-align:center;
+  }
+  .part-badge {
+    position:absolute;
+    bottom:4.5rem;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    opacity:0;
+    animation:fadeIn 1.5s ease forwards 2.4s;
+    white-space:nowrap;
+  }
+  .part-badge-top{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.4em;color:var(--fire);text-transform:uppercase;display:block;margin-bottom:.3rem}
+  .part-badge-name{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.18em;color:var(--text-dim)}
+  .scroll-hint {
+    position:absolute;
+    bottom:1.8rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Cinzel',serif;
+    font-size:.55rem;
+    letter-spacing:.4em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    white-space:nowrap;
+    opacity:0;
+    animation:fadeIn 1s ease forwards 3s,bob 2.5s ease-in-out infinite 4s;
+  }
+
+  /* PART DIVIDER */
+  .part-div {
+    padding:5rem 2rem;
+    text-align:center;
+    position:relative;
+  }
+  .part-div::before {
+    content:'';
+    position:absolute;
+    left:0;right:0;top:50%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(200,98,42,.35) 30%,rgba(200,98,42,.35) 70%,transparent);
+  }
+  .part-div-inner{display:inline-block;background:var(--ink);padding:0 3rem;position:relative}
+  .part-num{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.5em;color:var(--fire-dim);text-transform:uppercase;display:block;margin-bottom:.5rem}
+  .part-name{font-family:'Cinzel Decorative',serif;font-size:clamp(1.1rem,3vw,1.7rem);color:var(--gold-light);font-weight:400}
+
+  /* BOOK */
+  #book{max-width:740px;margin:0 auto;padding:0 2rem 10rem}
+
+  /* CHAPTER */
+  .chapter{
+    margin-bottom:8rem;
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity 1.3s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1);
+  }
+  .chapter.visible{opacity:1;transform:translateY(0)}
+  .ch-head{margin-bottom:3rem;padding-bottom:1.8rem;border-bottom:1px solid var(--gold-faint)}
+  .ch-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem}
+  .ch-num{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.5em;color:var(--gold-dim);text-transform:uppercase;white-space:nowrap}
+  .ch-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-faint),transparent)}
+  .ch-title{font-family:'Cinzel',serif;font-size:clamp(1rem,2.5vw,1.4rem);color:var(--gold-light);font-weight:500;line-height:1.25;margin-bottom:.5rem;letter-spacing:.03em}
+  .ch-loc{font-family:'Crimson Pro',serif;font-style:italic;font-size:.88rem;color:var(--text-faint);letter-spacing:.04em}
+  .ch-loc strong{color:var(--text-dim);font-style:normal;font-weight:400}
+
+  p{margin-bottom:1.7rem;font-weight:300;color:var(--text);text-align:justify;hyphens:auto}
+  .ch-body>p:first-child::first-letter{
+    font-family:'Cinzel Decorative',serif;
+    font-size:4rem;
+    float:left;
+    line-height:.82;
+    margin:.08em .1em 0 0;
+    color:var(--gold);
+    text-shadow:0 0 40px rgba(201,168,76,.35);
+  }
+
+  .pull{
+    margin:2.5rem 0;
+    padding:1.2rem 1.8rem 1.2rem 2.2rem;
+    border-left:2px solid var(--gold-dim);
+    background:linear-gradient(90deg,rgba(201,168,76,.03),transparent);
+    position:relative;
+  }
+  .pull::before{
+    content:'\201C';
+    font-family:'Cinzel Decorative',serif;
+    font-size:4.5rem;
+    color:var(--gold-faint);
+    position:absolute;
+    left:.25rem;top:-.4rem;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull p{font-style:italic;font-size:1.12rem;color:var(--gold-light);font-weight:300;line-height:1.65;margin-bottom:0;text-align:left}
+
+  .pull-fire{
+    margin:2.5rem 0;
+    padding:1.2rem 1.8rem 1.2rem 2.2rem;
+    border-left:2px solid var(--fire-dim);
+    background:linear-gradient(90deg,rgba(200,98,42,.04),transparent);
+    position:relative;
+  }
+  .pull-fire::before{
+    content:'\201C';
+    font-family:'Cinzel Decorative',serif;
+    font-size:4.5rem;
+    color:var(--fire-dim);
+    position:absolute;
+    left:.25rem;top:-.4rem;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull-fire p{font-style:italic;font-size:1.12rem;color:var(--blood-light);font-weight:300;line-height:1.65;margin-bottom:0;text-align:left}
+
+  .scene{text-align:center;margin:2.5rem 0;color:var(--gold-dim);font-size:.65rem;letter-spacing:.8em;opacity:.6}
+  .stamp{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--fire);border:1px solid var(--fire-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+  .stamp-blood{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blood-light);border:1px solid var(--blood-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+
+  .ch-end{text-align:right;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--gold-faint);font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.3em;color:var(--text-faint);text-transform:uppercase}
+
+  /* Cliffhanger styling */
+  .cliffhanger{
+    margin-top:3rem;
+    padding:1.5rem;
+    border:1px solid var(--fire-dim);
+    background:rgba(200,98,42,.04);
+    text-align:center;
+  }
+  .cliffhanger p{
+    font-family:'Cinzel',serif;
+    font-size:.72rem;
+    letter-spacing:.15em;
+    color:var(--blood-light);
+    text-transform:uppercase;
+    margin-bottom:0;
+    text-align:center;
+    font-style:normal;
+  }
+
+  em{font-style:italic;color:var(--gold-light)}
+  strong{font-weight:600;color:var(--text)}
+  .fire-text{color:var(--fire);font-style:italic}
+  .jade-text{color:var(--jade-light);font-style:italic}
+
+  /* BOOK END */
+  #book-end{text-align:center;padding:5rem 2rem 8rem;max-width:740px;margin:0 auto;opacity:0;transition:opacity 1.5s ease}
+  #book-end.visible{opacity:1}
+  .end-orn{font-size:1.2rem;color:var(--gold-dim);display:block;margin-bottom:1.8rem;letter-spacing:.5em}
+  .end-txt{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.3em;color:var(--text-faint);text-transform:uppercase;line-height:2.5}
+  .end-cont{margin-top:2.5rem;font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--text-dim)}
+
+  @media(max-width:600px){
+    body{font-size:18px}
+    #book{padding:0 1.3rem 6rem}
+    .ch-body>p:first-child::first-letter{font-size:3rem}
+    .cover-title{font-size:2.5rem}
+  }
+</style>
+</head>
+<body>
+
+<section id="cover">
+  <div class="grid-bg"></div>
+  <div style="text-align:center;position:relative;z-index:2">
+    <p class="cover-pre">The Borrowed Sun · A Novel in Five Parts</p>
+    <h1 class="cover-title">The<br>Republic<br>of Fire</h1>
+    <div class="cover-rule"><span class="cover-gem">✦</span></div>
+    <p class="cover-sub">Chapters Eleven through Twenty · The Tlaxcalan Alliance</p>
+    <p class="cover-dates">The Highland Road &nbsp;·&nbsp; Tlaxcala &nbsp;·&nbsp; August — October, 1519</p>
+  </div>
+  <div class="part-badge">
+    <span class="part-badge-top">Part Two</span>
+    <span class="part-badge-name">The Republic of Fire</span>
+  </div>
+  <p class="scroll-hint">↓ &nbsp; Continue &nbsp; ↓</p>
+</section>
+
+<div class="part-div">
+  <div class="part-div-inner">
+    <span class="part-num">Part Two</span>
+    <h2 class="part-name">The Republic of Fire</h2>
+  </div>
+</div>
+
+<main id="book">
+
+<!-- ═══════════════════ CHAPTER 11 ═══════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Eleven</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Warriors in the Pass</h2>
+    <p class="ch-loc"><strong>The Sierra Madre passes</strong> · August, 1519 · Dawn</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">First Contact — Tlaxcala</span>
+    <p>They come out of the morning fog without warning, which is to say they come out of it exactly when you expected them to, which is to say you have been awake since three in the morning thinking about this pass and this fog and the specific way Tlaxcalan warriors fight, which is fast and coordinated and without the individual heroics that make European warfare occasionally predictable.</p>
+    <p>There are perhaps four hundred of them. They materialize in the gray-white mist on both sides of the pass simultaneously — a choreography of emergence that is beautiful in the same way that a well-executed military maneuver is always beautiful regardless of which side you are on. Jaguar warriors in spotted pelts with obsidian-edged clubs. Eagle warriors in feathered helms. Archers already at full draw, their obsidian points catching no light in the diffuse gray of early morning.</p>
+    <p>Your cavalry is already moving. You gave the order thirty seconds ago, before the warriors fully materialized, because you knew from the position of the flanking pickets — Ichtaca, your Totonac scout, had been reading the trail signs since yesterday afternoon and growing progressively quieter, which you had learned to treat as a specific kind of alarm — that the ambush was coming in this pass at this time. The horses hit the left flank of the Tlaxcalan formation before it has fully deployed, and the shock of it — the noise, the size, the incomprehensible speed of something that large moving that fast — does precisely what you need it to do, which is to interrupt the choreography.</p>
+    <p>But Tlaxcalan warriors are not people who have never seen adversity. They adapt in the space of seconds. The left flank dissolves and reforms thirty meters back, drawing the cavalry into ground of their choosing, and the archers on the right maintain their position, and you watch all of this from the center of your line where Sandoval has placed himself with the calculated proximity of a man who knows you need to see the whole board at once and also need someone between you and the archers.</p>
+    <p>"They're good," he says, conversationally.</p>
+    <p>"They're very good," you say.</p>
+    <p>"Are we going to win this."</p>
+    <p>You watch the left flank reformation. You watch Alvarado, on his gray horse, pulling up short of the trap they've set — he sees it, you are relieved to note, he actually sees it — and redirecting right instead, toward the archers, which is the correct move and which he arrived at on his own. You think about the fact that in another timeline this engagement, and the ones following it, would last eleven days and cost you casualties you can't afford, and that in this timeline you need to end it faster by removing the reason to fight rather than the ability to fight.</p>
+    <p>"We're going to win it," you say. "But that's not actually what I'm trying to do."</p>
+    <p>Sandoval gives you a look. "What are you trying to do."</p>
+    <p>"Make them want to stop."</p>
+    <p>You wait for the engagement to reach its pause — there is always a pause, in every engagement, when both sides have exchanged their opening moves and are recalibrating. The pause comes after perhaps twenty minutes of controlled chaos: the cavalry has broken the left flank twice and been drawn into the trap twice and extracted twice; your arquebusiers have fired twice and the smoke and noise have done more work than the shot; three of your men are down with wounds and you do not yet know how badly; perhaps thirty of the Tlaxcalans are down, and the fog is burning off, and the morning is arriving in clear flat highland light that makes everything suddenly and irreversibly visible.</p>
+    <p>In the pause you raise your right hand and hold it — not a fist, not a weapon, not a threat. Open palm. You look across the forty meters of highland scrub between your line and theirs and you are looking for one specific person, the person whose position, whose posture, whose way of standing in relation to the men around him tells you he is in command.</p>
+    <p>You find him. He is young — perhaps twenty-five — and he is watching you with the particular intensity of someone who expected you to do something other than what you just did.</p>
+    <p>You hold the open palm for ten seconds. Then you lower it slowly, and you turn your horse sideways — presenting your profile, not your chest — and you wait.</p>
+    <p>Nothing happens for a long time.</p>
+    <p>Then the young commander makes a gesture and his archers lower their bows by perhaps fifteen degrees. Not a surrender. An acknowledgment. A question.</p>
+    <p>Malintzin is beside you. You did not hear her come up — she does not make noise when she moves, which you have stopped being surprised by. "He wants to know who you are," she says.</p>
+    <p>"Tell him I am here to fight the Aztecs and I would rather fight them with Tlaxcala beside me than in spite of her."</p>
+    <p>She calls out across the scrub in Nahuatl, her voice carrying the specific clarity of someone who has learned to project without performing. A silence. Then an answer.</p>
+    <p>"He says Tlaxcala fights for Tlaxcala," she translates. "He says the last strangers who came through this pass with promises left with nothing kept."</p>
+    <p>"Tell him I know," you say. "Tell him I know the history of every promise made to Tlaxcala and broken. Tell him I am not here to make promises. I am here to make an agreement, witnessed by every man on both sides of this field, and written down in two languages before I take another step west."</p>
+    <p>Another silence, longer this time.</p>
+    <p>"He wants to know your name," Malintzin says.</p>
+    <p>"Tell him it doesn't matter yet. Tell him names are what you learn after you trust someone. Today we are just two men who stopped shooting at each other on a mountain, and that is enough to start with."</p>
+    <p>The young commander stares at you across the morning. Something moves in his face — calculation, or something older than calculation, the thing that precedes it and sometimes contradicts it.</p>
+    <p>He takes two steps forward and stops. He is close enough now that you can see his face clearly. His eyes are dark and very still, and in them you see something you recognize from Malintzin's face in those evening conversations — the look of a person who has decided, in the face of something they do not fully understand, to proceed carefully rather than defensively.</p>
+    <p>His name, you already know, is Xicotencatl. The Younger. The one who will be your greatest obstacle and then, imperfectly and provisionally and with reservations he will never entirely abandon, your most important ally.</p>
+    <p>You do not tell him you know his name.</p>
+    <p>You wait.</p>
+  </div>
+  <div class="cliffhanger"><p>The fog clears. Neither side moves. The morning holds its breath.</p></div>
+  <div class="ch-end">Continue · Chapter Twelve ↓</div>
+</article>
+
+<!-- ═══════════════════ CHAPTER 12 ═══════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twelve</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">Xicotencatl the Younger</h2>
+    <p class="ch-loc"><strong>The highland pass · and the days after</strong> · August, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-blood">The Enemy</span>
+    <p>He retreats that first morning without committing to anything, which is the intelligent move and which you respect. You make camp on the near side of the pass and you treat your wounded and you inventory your casualties — three men with cuts that Rodrigo cleans and closes in the new way, six horses with arrow wounds two of which are serious, nobody dead — and you send word back to the Totonac allies at the rear of your column to bring up the supply train, because you are going to be here for several days at minimum and the highland nights are cold in a way the Gulf coast did not prepare any of your men for.</p>
+    <p>On the second day Xicotencatl attacks again. This time in the afternoon, from the north, with perhaps six hundred men, a larger and better-coordinated force that tests your right flank seriously for the first time. You hold the line, barely, and the arquebus fire does more psychological work than physical work, and the horses do the rest, and afterward Sandoval has a cut along his left cheekbone that Rodrigo stitches with gut thread while Sandoval watches without expression, eating an apple.</p>
+    <p>"He's learning," Sandoval says.</p>
+    <p>"Yes," you say.</p>
+    <p>"Each attack is better than the last."</p>
+    <p>"Yes."</p>
+    <p>"How many more of these do we have before the arithmetic goes wrong."</p>
+    <p>You have been thinking about this since the second attack began. The Tlaxcalans can field, at full mobilization, something between fifty and eighty thousand warriors. You have five hundred and forty-one Spanish soldiers — five hundred and thirty-eight after today — and perhaps three thousand Totonac allies who are brave but who are also increasingly aware that they are a long way from the coast. The arithmetic of attrition, run forward, produces an answer you do not like.</p>
+    <p>"Three more, maybe four," you say. "If they keep escalating."</p>
+    <p>"Then we need to change the mathematics."</p>
+    <p>"We need to change the conversation," you say. "The mathematics is a symptom."</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>You write a letter. You write it in the third night of the standoff, by firelight, in Spanish, and Malintzin translates it into Nahuatl on a second piece of paper, and you give both papers to a Totonac runner who has proven reliable, and you send it not to Xicotencatl the Younger but to his father.</p>
+    <p>Xicotencatl the Elder. Blind for the last several years from some infection or another, still the moral weight of the Tlaxcalan council, the man whose word is trusted because he has spent seventy years earning it and because blind men have less obvious incentive to lie than sighted ones. You know from the histories that he wants peace. You know his son, who commands the army, wants war. This is not a simple disagreement — it is a philosophical fracture between two men who love the same thing and disagree about how to protect it.</p>
+    <p>The letter says, in the clearest Nahuatl Malintzin can produce: <em>I know what Tenochtitlan takes from Tlaxcala every year. I know about the Flower Wars — the ritual battles fought to provide sacrificial captives for the Aztec temples, battles that Tlaxcala is required to participate in and which bleed her of her best soldiers generation by generation. I know that this arrangement is not a treaty between equals but a mechanism of controlled diminishment designed to keep Tlaxcala strong enough to fight but never strong enough to win. I am not here to continue this arrangement. I am here to end it. Tell me what you need and I will tell you honestly whether I can provide it. I will wait as long as necessary for your answer.</em></p>
+    <p>You send the letter and you wait.</p>
+    <p>Xicotencatl attacks again on the fourth day, and again on the fifth, and each time the attack is different — different approach, different timing, different composition of forces — and each time you adapt, and each time you learn something about how he thinks. He is the most tactically gifted opponent you have faced in this body. He is also, you understand with increasing respect, genuinely fighting for something rather than merely fighting, which makes him harder to defeat and also, ultimately, more valuable as an ally.</p>
+    <p>On the seventh day the attacks stop.</p>
+    <p>On the eighth day a runner arrives from the city.</p>
+  </div>
+  <div class="cliffhanger"><p>The runner carries no weapons. He carries a single dried flower, which Malintzin takes from his hand and holds for a moment before telling you what it means.</p></div>
+  <div class="ch-end">Continue · Chapter Thirteen ↓</div>
+</article>
+
+<!-- ═══════════════════ CHAPTER 13 ═══════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirteen</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">What a Dried Flower Means</h2>
+    <p class="ch-loc"><strong>The highland pass</strong> · August, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Invitation</span>
+    <p>"It means he will receive you," Malintzin says. She is still holding the flower — a dried marigold, orange-brown and slightly flattened from the runner's journey, its petals still holding a ghost of their original color. "The elder. Not his son. The flower is his personal sign — he's used it since before his sight went. Anyone in Tlaxcala recognizes it."</p>
+    <p>"It means the son agreed to the meeting," you say.</p>
+    <p>"It means the son didn't stop it." She sets the flower down on the rock beside her with the careful placement of someone handling something old. "That's not the same thing."</p>
+    <p>You look at her. "What's the difference."</p>
+    <p>"The elder has moral authority. The son has military authority. They've been having the same argument for two years — since the Aztecs began pressing harder on the tribute. The elder thinks alliance is the only way out. The son thinks alliance is surrender wearing a different name." She pauses. "Your letter made the elder's argument for him. But it didn't change his son's mind."</p>
+    <p>"I'm not trying to change his mind," you say. "I'm trying to make his mind irrelevant."</p>
+    <p>She considers this. "How."</p>
+    <p>"By making the alliance so clearly in Tlaxcala's interest that opposing it looks like choosing pride over survival. I need the council to vote for it, and I need the vote to be large enough that the son's opposition becomes a minority position rather than a legitimate dissent." You look at the dried flower. "The elder can get me that vote if I give him the right things to take into the council chamber."</p>
+    <p>"Which are."</p>
+    <p>"A promise that I actually keep. In front of everyone. Immediately." You stand. "Tell the runner we accept. And tell him we will come tomorrow, at whatever hour the elder prefers, with ten men and no weapons drawn."</p>
+    <p>Malintzin translates. The runner nods and turns to go.</p>
+    <p>"Marina." She stops. You have used the Spanish version of her name — you use it when you are speaking to the person rather than the interpreter, a distinction that has developed organically over the months of evening reports, a distinction neither of you has named. "What do you think the son will do when we walk into the city."</p>
+    <p>She is quiet for a moment. "I think he will be watching every step," she says. "I think he is looking for the moment when you reveal what you actually are, rather than what you appear to be." She meets your eyes. "I think he is very intelligent and very proud and he has decided you are the most dangerous thing that has happened to Tlaxcala in a generation. He might not be wrong."</p>
+    <p>"He's not wrong," you say. "The question is whether dangerous and good are the same thing this time."</p>
+    <p>Something moves in her face that is not quite a smile and is not quite a challenge. "That is always the question," she says, and walks back toward the camp, and you watch her go and think about the fact that she has been right, in every assessment she has made in the last four months, about everything, and that this fact is both the most useful and the most disorienting thing you have encountered since you opened a stranger's eyes in a candlelit room in Santiago de Cuba.</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>That night Alvarado comes to your fire uninvited, which means he has something on his mind that he has been debating whether to say. You pour him wine without looking up from the letter you are drafting — to the elder, in Nahuatl, requesting permission to present your terms formally to the full council — and you wait.</p>
+    <p>"She's useful," he says, meaning Malintzin.</p>
+    <p>"Yes."</p>
+    <p>"The men are saying things. About how much time you spend with her."</p>
+    <p>You set down the pen. "Pedro."</p>
+    <p>"I'm telling you what the men are saying."</p>
+    <p>"I know what the men are saying. I need you to tell them that our interpreter is the reason we are still alive and that any man who has a problem with how much time I spend getting intelligence that keeps us alive is welcome to explain his problem to me directly." You pick up the pen again. "Anything else."</p>
+    <p>A pause. "She's not like any interpreter I've seen," he says, and this time there is something different in his voice — less gossip, more observation, the tone he uses when he is genuinely puzzling at something. "She doesn't just translate. She advises."</p>
+    <p>"Yes."</p>
+    <p>"And you listen."</p>
+    <p>"Also yes."</p>
+    <p>"To a woman."</p>
+    <p>You look up at him. "To the most intelligent person on this expedition," you say. "The fact that she is a woman is a detail. I listen to intelligent people. Try it sometime — it's remarkable how much the world makes sense afterward."</p>
+    <p>Alvarado stares at you for a long moment with his pale eyes, and then he produces the sound that is his version of a laugh when something has genuinely surprised him — short, genuine, a little reluctant. "You are not like any commander I've served under," he says.</p>
+    <p>"I know," you say. "Drink your wine."</p>
+    <p>He drinks his wine. After a while he leaves, and the fire burns lower, and somewhere in the highland dark the city of Tlaxcala waits for tomorrow, and somewhere in that city an old blind man is preparing the most important meeting of his life, and somewhere much closer than the city Xicotencatl the Younger is sharpening something, either a blade or an argument — at this distance you cannot be sure which.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Fourteen ↓</div>
+</article>
+
+<!-- ═══════════════════ CHAPTER 14 ═══════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Fourteen</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The City That Would Not Fall</h2>
+    <p class="ch-loc"><strong>Tlaxcala</strong> · September, 1519 · Morning</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Republic</span>
+    <p>The city of Tlaxcala does not look like a city that has been fighting the Aztec Empire to a standstill for three generations. It looks, in the early morning light as you approach along the main road with your ten men and your weapons sheathed, like a place that has decided beauty is a form of defiance.</p>
+    <p>The buildings are lower than Cempoala's, made of the volcanic stone of the highland plateau — dark gray with a reddish oxidized surface — and they are decorated not with the white plaster and flower garlands of the coast but with geometric murals painted directly onto stone in colors so vivid that the walls seem to pulse in the angle of the morning light. Red and black and ochre yellow in patterns that repeat and vary simultaneously, like a mathematical argument made in pigment. The streets are broad and slightly elevated at the center so that rainwater runs to the sides into channels that carry it away, and the channels are clean, and the city smells of woodsmoke and maize and the highland air that is cold and clean and thin enough to feel different in your lungs than the air of the coast.</p>
+    <p>People are watching you from every doorway and rooftop. Not hostile — or not only hostile. With the specific watchfulness of people who have been told something extraordinary is happening and are forming their own opinions about it. Children in doorways. Women who do not move back but do not come forward. Old men sitting in the morning sun who watch your horses with the particular attention of people cataloguing a new thing they are not sure yet how to feel about.</p>
+    <p>Your horses are the thing. They are always the thing. The sight of a man mounted on an animal that large — and the Spanish horses are large, warhorses bred for the weight of armored men, enormous by the standards of any animal these people have ever seen — produces a specific quality of attention that you have been watching since the coast and which has not diminished. The Aztecs believe, at least partially, that horse and rider are a single creature. You do not know yet what the Tlaxcalans believe. You watch their faces and see something more analytical than supernatural — the look of engineers confronting a new variable, trying to understand how it works before deciding what it means.</p>
+    <p>Sandoval rides beside you. He is wearing his good armor, polished to a mirror finish by his squire at your request — not vanity but theater, the specific theater of arriving for an important meeting looking like someone who believes the meeting matters. He has done nothing about the stitched cut on his cheekbone and you have decided not to mention it, because a man who was in a battle two days ago and is still here carrying the evidence of it without complaint communicates something about reliability that no amount of polished armor can manufacture.</p>
+    <p>"Big," he says, looking at the city spreading up the hillsides ahead of you.</p>
+    <p>"Perhaps a hundred thousand people," you say. "Possibly more."</p>
+    <p>A pause. "We have five hundred and forty men."</p>
+    <p>"Five hundred and thirty-eight."</p>
+    <p>"Right." Another pause. "I'm just noting the mathematics."</p>
+    <p>"The mathematics," you say, "is why we're here to make friends."</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Fifteen ↓</div>
+</article>
+
+<!-- ═══════════════════ CHAPTER 15 ═══════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Fifteen</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Blind Man's Audience</h2>
+    <p class="ch-loc"><strong>Tlaxcala — the council hall</strong> · September, 1519</p>
+  </div>
+  <div class="ch-body">
+    <stamp class="stamp">The Elder</stamp>
+    <p>Xicotencatl the Elder is seated on a low platform in the center of a hall that smells of incense and old stone, and the first thing you notice is that he is facing the doorway — facing it with the precise orientation of a man who has learned to position himself correctly in a room without being able to see the room. The second thing you notice is his stillness. Not the stillness of someone waiting, which has a latent energy in it, a coiled quality of attention directed toward the moment the waiting ends. This is the stillness of someone who has been still for a long time and found it useful. A stillness that has become a tool.</p>
+    <p>He is perhaps seventy. His hair is white and bound back with a cord of braided cotton. His face is a landscape of considered lines — not the erosion of age but the accretion of it, each line a thing learned or survived. His eyes are open and they move when there is sound, tracking toward it with the trained precision of a man who has learned to read a room by its acoustics, and they are the pale blue-gray of eyes that have lost their pigment, and they are the most unsettling eyes you have encountered since you opened Hernán's eyes in Cuba, because they have the quality of eyes that see more than they should.</p>
+    <p>He speaks before you have fully entered the hall.</p>
+    <p>"The man who sent me the letter," he says, in Nahuatl, and his voice is a thing that was once powerful and is now the precise reduction of power — everything unnecessary stripped away, what remains more concentrated for the stripping. "Come where I can hear you better."</p>
+    <p>You walk forward until you are perhaps three meters from him and you stop. You do not kneel — kneeling before non-Christian rulers is the kind of thing that gets reported back to Spain in ways that are difficult to explain — but you incline your head in the specific degree that Malintzin has explained communicates serious respect without submission, and you say, in Nahuatl: "I am here."</p>
+    <p>"Your accent is terrible," he says.</p>
+    <p>Behind you Malintzin makes a sound that is not quite a laugh.</p>
+    <p>"My teacher tells me the same thing," you say.</p>
+    <p>"Who is your teacher."</p>
+    <p>"A woman from Paynala. She was sold to the Tabascans when she was young and came to me through that road. She speaks Nahuatl and Mayan and now Spanish, and she understands politics better than anyone I have ever met."</p>
+    <p>The elder is quiet for a moment. He turns his head slightly, toward where Malintzin is standing, though she has made no sound. "She is here."</p>
+    <p>"She is always here," you say. "She is part of everything I do."</p>
+    <p>"Is she your wife."</p>
+    <p>"She is my advisor," you say. "And my friend. Which are rarer things than a wife."</p>
+    <p>Another silence. The elder's hands are folded in his lap and they do not move and you watch them the way you watch people's hands in high-stakes conversations, because hands often say what faces have learned to conceal.</p>
+    <p>"Your letter said you know about the Flower Wars," he says finally.</p>
+    <p>"Yes."</p>
+    <p>"Tell me what you know."</p>
+    <p>You tell him. You tell him with the specificity of someone who has read extensively — which you have, in a sense, though the reading was done in a different century — and you watch his hands while you talk, and you see something happen in them when you reach certain points, a minute tightening and release that tells you which parts of what you are saying are striking closest to the truth of his experience.</p>
+    <p>When you finish he is quiet for a long time.</p>
+    <p>"My son thinks you are the most dangerous thing that has happened to Tlaxcala in a generation," he says.</p>
+    <p>"Your son is correct," you say. "The question is whether dangerous and beneficial can be the same thing."</p>
+    <p>The elder's eyebrows rise slightly — the first visible expression you have seen on his face. "A woman once said something very like that to me," he says. He does not explain further. "What do you want from Tlaxcala."</p>
+    <p>"Warriors," you say. "Guides. Carriers for my supplies. And the use of your city as a base of operations while I deal with Tenochtitlan."</p>
+    <p>"And what do you offer."</p>
+    <p>"Permanent exemption from Aztec tribute. Confirmed in writing by the King of Spain, sealed and registered, before I take another step west. Your boundaries recognized and protected. The Flower Wars ended." You pause. "And this: when this is over, I will stand in your council hall and place a document in your hands that says, in Spanish and in Nahuatl, that Tlaxcala is a friend and ally of the Spanish Crown and will be treated as such. Not a subject. A friend."</p>
+    <p>The silence that follows is the longest yet.</p>
+    <p>"You offer much," the elder says.</p>
+    <p>"I know what I'm asking for," you say. "The offer should match the ask."</p>
+    <p>Another silence. Then: "My son will not accept this."</p>
+    <p>"Your son commands the army," you say. "You command the council. I am talking to the right man."</p>
+    <p>For the first time, something that is unmistakably a smile crosses Xicotencatl the Elder's face — brief, complex, weighted with a significance you cannot entirely read. "Yes," he says. "You are."</p>
+    <div class="pull">
+      <p>He holds out one hand, palm up, which Malintzin tells you afterward is the Tlaxcalan gesture for: I will hear more. Not yes. But not no. The most important thing you have been given since you arrived on this continent.</p>
+    </div>
+  </div>
+  <div class="ch-end">Continue · Chapter Sixteen ↓</div>
+</article>
+
+<!-- ═══════════════════ CHAPTER 16 ═══════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Sixteen</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Promise Made in Public</h2>
+    <p class="ch-loc"><strong>Tlaxcala — the great plaza</strong> · September, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Binding</span>
+    <p>The council takes three days to debate. You are not present for the debates, which is appropriate — these are not your debates to have, they are Tlaxcala's debates about Tlaxcala's future, and the correct posture while they happen is the one you adopt, which is to camp outside the city with your full force, send food and medicine to the city gate each morning as gifts with no conditions attached, and wait.</p>
+    <p>You use the three days. You have Rodrigo set up what he is beginning to call the clean tent — the surgical station where instruments are boiled and wounds are washed with spirits before being bound, where the casualty rate from infection has dropped so dramatically in the eight weeks since Cuba that Rodrigo has stopped pretending he is skeptical and started pretending he thought of it himself, which you find completely reasonable. Three of the Totonac warriors in your column have wounds from the Tlaxcalan engagements and you treat them with the same protocol as the Spanish soldiers, which produces a ripple of visible surprise among the Totonac camp followers that Malintzin tells you will be talked about for years.</p>
+    <p>You have Diego Hernández working on the brigantine designs, which need refinement now that you have seen actual highland terrain and have a better sense of what carrying a fourteen-meter boat in sections across sixty miles of mountain actually entails. You have your saltpeter beds started — three of them, in the animal pens at the edge of camp, layered correctly with the ratios you know produce good potassium nitrate after sufficient time. The smell is extraordinary and deeply unpopular with your neighbors, but the gunpowder supply is critical and you cannot wait for a more convenient moment.</p>
+    <p>On the second night of the council debate, Xicotencatl the Younger comes to your camp.</p>
+    <p>He comes alone, which is the first surprise. He comes without weapons drawn, which is the second. He comes at the specific hour of late evening when the fires have burned down to coals and the camp is quiet but not asleep, the hour that announces: I am not here to fight and I am not here to be seen.</p>
+    <p>You are outside your tent when he arrives, as you usually are at this hour, and you see him coming across the dark field and you do not move and do not call for anyone, because whatever he is here to do, it requires the room to do it in.</p>
+    <p>He stops three meters from you. He is taller than his father. His build is the build of someone who has trained for war since childhood — not the heavy muscle of brute strength but the lean precise architecture of someone who has been optimizing for a specific purpose for twenty years. His face in the firelight is younger than his reputation — he is perhaps twenty-five, which is young to carry what he is carrying.</p>
+    <p>"My father will give you the vote," he says, in Nahuatl, without preamble.</p>
+    <p>"I know," you say.</p>
+    <p>His jaw tightens slightly. "You know a great many things."</p>
+    <p>"Yes."</p>
+    <p>"Does that include what happens if your promises prove false."</p>
+    <p>You look at him directly. "Tell me."</p>
+    <p>"Then I will spend whatever remains of my life making certain that the cost of your falsehood exceeds any benefit it produced," he says. It is not a threat in the rhetorical sense — there is no performance in it. It is a statement of intent delivered with the flat certainty of someone who has made this calculation already and found the answer acceptable.</p>
+    <p>"I believe you," you say.</p>
+    <p>"Good." A pause. "My father trusts you. I do not trust you. This is not something that will change based on words." He looks at you with the particular intensity you noticed on the mountain. "It will change, or it will not change, based on what you do when the keeping of your promises becomes inconvenient. That is the only test that matters."</p>
+    <p>"You're right," you say. "That is the only test that matters."</p>
+    <p>He is quiet for a moment. "Why are you agreeing with me."</p>
+    <p>"Because you are correct," you say. "I could tell you that I am different from the men who broke promises to Tlaxcala before, but that is what someone who is exactly like them would also say. All I can offer is what you said — the test of inconvenient keeping." You hold his eyes. "I hope you live long enough to see me pass it repeatedly."</p>
+    <p>Something shifts in his face — not trust, and not the absence of trust, but something between them, a territory that might eventually become one or the other depending on what happens next. He turns and walks back across the dark field without another word, and you watch him go, and you think: <em>this man is going to be the most honest mirror you have in this world. He will show you exactly who you are by watching whether you become who you claimed to be.</em></p>
+    <p>The council votes the following morning. Eleven for, three against. The three against are Xicotencatl the Younger and two of his military commanders, voting with their consciences and losing cleanly, and the elder accepts the vote with the dignified finality of someone who has been waiting three years for this particular majority.</p>
+    <p>You write the alliance document in the plaza of Tlaxcala, in public, with every member of the council present and your full officer corps standing behind you. You write it in Spanish and Malintzin writes it in Nahuatl beside you, and both documents say the same things: permanent tribute exemption, confirmed by the King of Spain; territorial recognition; military alliance against Tenochtitlan; protection of Tlaxcalan civilians throughout any military action.</p>
+    <p>You seal it with Hernán's ring and you give the Nahuatl copy to the elder and he holds it in both hands, this man who cannot read, and he runs his thumbs along the surface of the paper with the attention of someone reading a different kind of text — feeling the weight of it, the realness of it, the fact that it is a physical object in the world rather than a spoken word that the air can swallow.</p>
+    <p>"This can be broken," he says.</p>
+    <p>"Everything can be broken," you say. "The question is whether the man holding it chooses to."</p>
+    <p>He nods once, slowly, and places the document in the hands of his personal secretary, and that is the moment — not the vote, not the writing, but that placement, that decision to store it as something worth keeping — that the Tlaxcalan alliance becomes real.</p>
+    <p>Somewhere behind you, Xicotencatl the Younger is watching. You do not look back.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Seventeen ↓</div>
+</article>
+
+<!-- ═══════════════════ CHAPTER 17 ═══════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Seventeen</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">What Twenty Thousand Allies Look Like</h2>
+    <p class="ch-loc"><strong>Tlaxcala — the plains below the city</strong> · September, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Army</span>
+    <p>The mobilization takes four days and produces something you were intellectually prepared for and physically unprepared for, which is the pattern, you have found, of most things in this world. You knew twenty thousand Tlaxcalan warriors existed in the aggregate — in the histories, in the lists of forces, in the strategic analysis you have been running since Cuba. You did not know what twenty thousand warriors looked like assembled on a highland plain at dawn, and the knowledge arrives in your body rather than your mind, a visceral understanding of scale that no number had ever quite communicated.</p>
+    <p>They cover the plain to the horizon. Not a crowd — a formation, multiple formations, organized by the specific intricate hierarchy of Tlaxcalan military culture with its ranked orders of warriors and its color-coded equipment and its internal logistics that you are only beginning to understand. The jaguar warriors in their spotted pelts at the flanks. The eagle warriors in their feathered armor at the vanguard. The bulk of the force in the plain cotton armor called ichcahuipilli that you now know is more effective than it looks — thick woven layers that stop obsidian and arrow and even, at distance, arquebuse shot.</p>
+    <p>The sound of them is constant and layered — voices, equipment, the particular deep tone of the large drums called huehuetl that communicate between units, a rolling bass percussion that you feel in your chest as much as hear. The smell is the smell of many human beings and many cook-fires and the specific mineral smell of the obsidian weapons that are everywhere, that catch light in ways that metal doesn't, that are sharper than any steel you have ever touched and that will shatter on a hard enough strike, which is both their weakness and the reason for the enormous quantity of them — there are always more obsidian blades, because obsidian comes from the volcanic earth that is everywhere here, and this abundance is a kind of wealth that European armies have never had to compete with.</p>
+    <p>Sandoval appears beside you, which is habitual, and he looks at the plain for a long time without speaking, which is also habitual, and then he says: "Now the mathematics works."</p>
+    <p>"Now the mathematics works," you agree.</p>
+    <p>"How do we command them."</p>
+    <p>This is the question you have been thinking about since the alliance was signed. You have five hundred Spanish soldiers and twenty thousand Tlaxcalans, and the two forces have different equipment, different tactics, different command structures, different languages, and absolutely no shared operational vocabulary. The historical answer — Cortés's answer — was to largely let the Tlaxcalans operate independently under their own commanders while the Spanish acted as a heavy-armor shock force. It worked well enough to conquer an empire.</p>
+    <p>You think you can do better.</p>
+    <p>"We develop signals," you say. "Flag and horn codes that both forces learn. Simple enough that they can be used in the middle of a battle, complex enough to communicate the ten or fifteen situations that actually recur. I'll work with their senior commanders this week — Malintzin can interpret — and we'll drill the signals until they're automatic."</p>
+    <p>"A week," Sandoval says.</p>
+    <p>"Two, ideally. We're not in a hurry. Tenochtitlan isn't going anywhere." You look at the plain. "And I want to understand how they fight before I try to coordinate with how they fight. A week of watching their drills will teach me more than a month of planning."</p>
+    <p>Sandoval nods. He is quiet for a moment. Then: "Xicotencatl the Younger commands half of this force."</p>
+    <p>"Yes."</p>
+    <p>"Does he take orders from you."</p>
+    <p>"He takes orders from the council," you say. "Who take the alliance seriously. Who will enforce its terms including the military cooperation clause." You pause. "And he is the best tactical commander I have seen in this world. I am not going to waste that by making him subordinate to men who are worse at his job than he is. I am going to put him on the left flank and tell him what the objective is and let him choose how to reach it."</p>
+    <p>Sandoval looks at you with the particular expression of a man assessing an approach he did not expect and finds unexpectedly sound. "That will be interesting to explain to Alvarado," he says.</p>
+    <p>"Alvarado gets the right flank," you say. "Where I can watch him."</p>
+    <p>A pause. "And the center."</p>
+    <p>"You and me," you say. "Where everything becomes the center eventually."</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Eighteen ↓</div>
+</article>
+
+<!-- ═══════════════════ CHAPTER 18 ═══════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Eighteen</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Surgeon's Apprentice</h2>
+    <p class="ch-loc"><strong>Tlaxcala — the camp</strong> · September–October, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">Medicine</span>
+    <p>Rodrigo de Cáceres has found a student.</p>
+    <p>Her name is Citlali, which means star in Nahuatl, and she is perhaps sixteen, the daughter of a Tlaxcalan healer who died in one of the Flower War engagements six months ago and who left her his knowledge the way people who have nothing else leave the things they have spent their lives accumulating. She has been watching Rodrigo's clean tent from outside the camp perimeter for three days before Malintzin notices her and invites her in, and when she comes in she does not look at the wounds or the instruments or the patients. She looks at the boiling water. She stands and watches the boiling water with the specific focused attention of someone who has been told something that contradicts what they know and is testing the contradiction against the evidence.</p>
+    <p>You are in the tent when she arrives. You watch her watch the water.</p>
+    <p>"She knows something," you say to Malintzin.</p>
+    <p>"Her father was a healer," Malintzin says. "She says he used to burn the instruments before he used them. Not boil — burn, which is different and also worse, but the instinct is the same. He didn't know why. He said the gods required it."</p>
+    <p>"Tell her the gods were right," you say, "and that we now know why."</p>
+    <p>Malintzin translates. Citlali looks at you for the first time — directly, assessing, with eyes that are her father's eyes in the sense that the eyes of someone who has been taught to look carefully at the world look different from the eyes of someone who has not. You explain, through Malintzin, as much of germ theory as can be explained without microscopes or the concept of microorganisms: that there are things too small to see that live in wounds and cause the fever and the rotting, that they can travel from one surface to another on hands and instruments, that heat and spirits kill them. That her father's instinct was correct and his ritual was science before science had a name for it.</p>
+    <p>She listens with the total attention of someone cataloguing. Then she asks, through Malintzin, one question: "What else don't I know that I should."</p>
+    <p>You spend the next three days teaching her everything you can through the translation relay of Malintzin's Nahuatl. Wound care, fever management, the properties of willow bark tea for pain and inflammation. The quarantine protocol for spotted fever. The specific plants from the local landscape — she knows them all, knows their names and their traditional uses — that contain compounds useful to what you are trying to do: the local pepper species whose capsaicin inhibits bacteria, the particular moss that Rodrigo tests in astonishment and finds does something extraordinary to infected tissue when applied in the right way.</p>
+    <p>She is faster than anyone you have taught. She has the advantage of knowing the pharmacopeia of this landscape from childhood, and the disadvantage of having been taught that the mechanisms are divine rather than physical, and the grace to update her framework when the evidence requires it, which is the rarest and most valuable intellectual quality there is.</p>
+    <p>By the end of the third day she is assisting Rodrigo on procedures, and Rodrigo — who began this expedition as a man firmly convinced that the sum of medical knowledge had been assembled by Galen and slightly improved by the Arabs — is watching her work with the expression of a man who has discovered that the universe is larger than his map of it and has decided this is exciting rather than threatening.</p>
+    <p>"She's better than I was at her age," he says to you, quietly, while she is occupied with a wound on the far side of the tent.</p>
+    <p>"She grew up with better source material," you say. "This continent has been doing medicine for as long as Europe has. Different medicine. In some ways better medicine."</p>
+    <p>Rodrigo is quiet for a moment. "That is a thing I would not have believed before this expedition," he says carefully.</p>
+    <p>"Most true things," you say, "require an expedition to believe."</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>Citlali stays with the camp when the column moves. She becomes, over the following months, the first formally trained medical practitioner in New Spain who is not European, which is a thing no document records but which you are quietly and deliberately making happen. You are not under any illusion about the scale of change one person can produce. But one person who teaches ten people, each of whom teaches ten more — you know from the palace that this is how knowledge moves when documents don't exist, and the knowledge of clean wounds and quarantine and plant medicine, spreading through the medical traditions of this continent along the network of healers that already exists, will save more lives than any army could.</p>
+    <p>This is the kind of thing you think about in the evenings, when the reports are done and the fire has burned low. The asymmetric interventions. The places where a small action in the right position produces effects that compound over decades. The leverage points of history, which are almost never where the battles are.</p>
+    <p>Malintzin, who has been listening to you think out loud in the way she has developed over the months of evening reports, says: "You think like someone building something that will outlive you."</p>
+    <p>"I am someone building something that will outlive me," you say.</p>
+    <p>"Most people who say that," she says, "are building monuments. What you are building is harder to see."</p>
+    <p>"Yes," you say. "That's the point."</p>
+    <p>She pours wine. "Will it work."</p>
+    <p>You think about this honestly. "Some of it," you say. "Enough."</p>
+    <p>She nods, as if this is the answer she expected, and it is enough for her too.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Nineteen ↓</div>
+</article>
+
+<!-- ═══════════════════ CHAPTER 19 ═══════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Nineteen</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Chess Game at Cholula</h2>
+    <p class="ch-loc"><strong>Cholula</strong> · October, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-blood">Conspiracy</span>
+    <p>Cholula is three days' march from Tlaxcala and it is the most sacred city in the Aztec world — the site of the great pyramid of Quetzalcoatl, which is the largest pyramid by volume on earth, which you know and which your men do not, and which presents itself from a distance as simply a very large hill until you are close enough to see the regularity of its faces and understand what you are looking at. The city at its base has perhaps a hundred thousand people. It is also, as you know, an Aztec-allied city that will attempt to trap and destroy your force if you are not careful, using a strategy involving hidden warriors and a blocked road and Moctezuma's imperial soldiers waiting on the other side of the city for the signal to finish off what the ambush begins.</p>
+    <p>You know this in advance. This is one of the clearest entries in the palace — the Cholula massacre, one of the most controversial events of the conquest, which Cortés justified as pre-emptive response to a discovered plot and which historians have been debating ever since. In the world you came from, Cortés allowed several thousand Cholulan nobles and warriors to be killed in the city square. The aftermath converted Cholula from a dangerous obstacle into a traumatized and compliant one.</p>
+    <p>You are going to do this differently.</p>
+    <p>You arrive in Cholula in the late afternoon of the third day's march, and the city receives you with a welcome that is warm in the specific way of hosts who have a plan — too warm, too organized, too many officials in formal dress waiting at the entrance to the main plaza who know exactly where they want you to go and are very pleasant about directing you there. You go where they direct you. You keep your expression neutral and your eyes moving and you count the secondary streets and you note the positions of the high walls of the temple complex and you identify, within the first twenty minutes of being in the city, three separate locations that would function well as hiding places for a large number of armed men.</p>
+    <p>That evening you call a meeting with your senior commanders that includes, for the first time, Xicotencatl the Younger. He comes into the planning session with the controlled wariness he always brings to Spanish spaces, and he takes a position at the edge of the group rather than the center, and he listens to you lay out the situation and he says nothing until you are finished.</p>
+    <p>Then: "You already know about the warriors in the granary district."</p>
+    <p>"Tell me what you know," you say.</p>
+    <p>"Tlaxcalan traders were in the city two days ago," he says. "They counted perhaps two thousand armed men being moved into the granary warehouses on the north side of the plaza. The warehouses have been emptied of grain in the last week — unusual timing before harvest."</p>
+    <p>You nod. This matches what you know from the histories — the hidden warriors, the Aztec coordination, the trap closing from two sides. "What else."</p>
+    <p>"There are fresh horse tracks on the eastern road," he says. "Many horses. Perhaps a full Aztec army, a day's march behind us."</p>
+    <p>Alvarado, who has been listening with his boots up on the edge of the planning table in the way that is perpetually annoying, says: "So we're being surrounded."</p>
+    <p>"We are being walked into a trap," you say. "Which is different from being surrounded, because we know about the trap, which means it is no longer a trap. It is just a plan, and plans can be countered."</p>
+    <p>You look around the table. Sandoval. Alvarado. Olmedo the friar, who is present because you have learned that keeping the Church informed of your decisions before they happen makes the explanations afterward significantly easier. And Xicotencatl the Younger, who is watching you with the specific attention he always brings to moments when you are about to do something he did not expect.</p>
+    <p>"We are not going to massacre the plaza," you say. "I want that understood before I tell you what we are going to do instead."</p>
+    <p>Alvarado's boots come off the table. "Captain—"</p>
+    <p>"The plaza massacre is what they expect," you say. "They have given us a frightened population and an apparent conspiracy and the reasonable expectation that frightened men with swords will do what frightened men with swords have done everywhere in history. We are going to disappoint that expectation." You look at Alvarado specifically. "Pedro. If we massacre Cholula, every city between here and Tenochtitlan will be a fortress. Every population will fight to the last because they have seen what happens to populations that don't. We will spend the next year fighting our way through every allied city on Moctezuma's network, and we will arrive at Tenochtitlan with half the men we have now and enemies on every road behind us."</p>
+    <p>A silence.</p>
+    <p>"What do we do instead," Sandoval says.</p>
+    <p>"We arrest the leadership," you say. "Surgically. Tonight. The specific military commanders who are coordinating the trap — not the priests, not the merchants, not the civilian population. The commanders. We bring them here, and we show them that we know about the granary warriors and the Aztec army on the eastern road, and we give them a choice: cooperate or be executed." You pause. "And then we let the rest of the city watch us be generous to everyone who didn't participate. We feed the civilian population from our own supplies. We protect the temples. We repair the damage from our entry." You look at the table. "We leave Cholula more intact than we found it and we let every messenger in the city carry that news to Tenochtitlan."</p>
+    <p>"Moctezuma will know we discovered the plot," Sandoval says.</p>
+    <p>"Yes," you say. "I want him to know. I want him to understand that we are not the kind of force that can be trapped, and that we respond to betrayal with precision rather than panic, and that the cities that cooperate with us survive intact while the forces that oppose us are neutralized without involving civilians." You lean back. "That is not a message that frightens cities into fighting us. It is a message that frightens cities into standing aside."</p>
+    <p>Xicotencatl the Younger, who has not spoken since his intelligence report, says a single word in Nahuatl that Malintzin does not immediately translate.</p>
+    <p>"What did he say," you ask her.</p>
+    <p>She pauses. "He said: <em>clever.</em>" A further pause. "He doesn't say that about things he doesn't mean."</p>
+    <p>You look at him across the table. He does not look away.</p>
+    <p>The arrests happen at midnight and are so quiet that the city does not know they have happened until morning. Eleven military commanders, removed from their beds by Sandoval's teams moving on simultaneous signals, brought to the Spanish camp before the city has finished dreaming. In the morning you have them brought before you in the central plaza, in full view of every person in the city who has gathered to see what happens next, and you tell them through Malintzin, loudly, for the crowd: that you know about the plan, that you do not hold ordinary citizens responsible for their commanders' decisions, and that any commander who tells you the truth about who gave the order from Tenochtitlan will not be harmed.</p>
+    <p>Eight of the eleven talk before noon.</p>
+    <p>You send the three who don't back to their families with a message that the invitation to speak remains open. You release the eight who did with a public acknowledgment of their cooperation. You send food to the civilian neighborhoods. You send Olmedo to meet with the high priests of the temple complex, with instructions to be curious and respectful and to ask questions rather than make pronouncements.</p>
+    <p>By evening the city has a quality that is different from the morning — not quite relief, not quite trust, but something in that direction, the specific loosening of a tension that had been held so long people had forgotten they were holding it.</p>
+    <p>The Aztec army on the eastern road receives a report from a Cholulan messenger by the following morning. The report describes the trap's failure, the surgical arrests, and the captain who fed the civilian population from his own stores. The Aztec commander, whose name you know but whose decision you cannot predict with certainty, pulls his army back three miles and sends a message to Moctezuma asking for new instructions.</p>
+    <p>The road to Tenochtitlan is open.</p>
+  </div>
+  <div class="cliffhanger"><p>You stand in the plaza of Cholula as the sun goes down and the city breathes around you, and somewhere three days west the greatest city in the world is waiting, and Moctezuma is reading a report that tells him something about you that no Aztec intelligence had accounted for — and deciding what to do about it.</p></div>
+  <div class="ch-end">Continue · Chapter Twenty ↓</div>
+</article>
+
+<!-- ═══════════════════ CHAPTER 20 ═══════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twenty</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The View from the Pass of Cortés</h2>
+    <p class="ch-loc"><strong>The pass between Popocatépetl and Iztaccíhuatl</strong> · November, 1519 · Dawn</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Valley of Mexico</span>
+    <p>The volcanoes are the first thing.</p>
+    <p>You have been climbing for two days through pine forests that smell like memory — not your memory, exactly, but the memory of every mountain you have ever read about, the specific scent of altitude and resin and cold morning air that is the same on every mountain on earth regardless of what century you are standing in. The Tlaxcalan guides took you through the pass at Cortés's Route — the same route the histories give his name to, which produces a specific recursive vertigo that you have learned to live with — and you emerged above the tree line at dawn on the second day into a cold that is genuinely shocking after months in the tropics, a cold that comes off the glacier on Popocatépetl's flank and hits you like a physical argument about the scale of the world.</p>
+    <p>Popocatépetl is smoking. It does this constantly, a thin white plume from the crater that bends east in the morning wind, and in the flat dawn light the volcano is enormous in the specific way that enormous things are enormous up close, which is different from the way they are enormous at a distance — not impressive but intimate, a thing whose scale you are inside rather than observing from outside.</p>
+    <p>And then you look east, where the pass opens, and you see the valley.</p>
+    <p>You have been preparing yourself for this. You have been preparing yourself since Cuba, building the image in the palace — the lake, the causeways, the city, the floating gardens, the geometry of a civilization that had been developing in this valley for a thousand years before anyone on the other side of the ocean knew it existed. You have Bernal Díaz's description memorized. You have the maps. You have the military analysis. You have spent eight months thinking about this valley from the outside and you were absolutely and completely not prepared for the actual valley.</p>
+    <p>The lake covers the entire floor of the valley — not a lake in the European sense, a body of water surrounded by land, but a lake that is surrounded by mountains and fills the space between them like water filling a bowl, vast and flat and in the early light a color between silver and blue that is not quite either and that has no name in any language you know. On the lake, islands. And on the largest island, connected to the shore by three causeways that you can see from here as thin dark lines across the water — Tenochtitlan.</p>
+    <p>You have known the population. You have known the layout. You have known the markets and the temples and the aqueducts. None of this prepares you for the skyline of it from the pass, the way the temple pyramids rise above the general mass of the city in a profile that is both alien and unmistakably urban, the way the city's reflection moves in the lake beneath it in the morning wind, the way it is clearly and undeniably the largest human settlement you have ever seen and the most beautiful, and the way standing here looking at it produces a feeling that takes you a full minute to identify.</p>
+    <p>Grief. Preemptive grief, for the version of this you prevented and the version you couldn't prevent and the fact that even your best effort, played forward through the decades ahead, produces something that is a compromise between what this was and what history made of it. Not destruction — you have prevented the worst destruction. But transformation, which is its own kind of loss. Every city that becomes a capital of something new has been a city of something old first, and the old thing is always partially what is lost in the becoming.</p>
+    <p>Malintzin is beside you. She has been beside you for eight months. She is looking at the valley with an expression that you understand, this time, without asking — she is looking at it the way someone looks at a thing they grew up knowing was the center of the world, and she is looking at it from a position that she could not have imagined when she was a child learning that this city existed and was more important than everywhere else, and she is experiencing, you think, something of the same thing you are experiencing: the specific weight of standing at the hinge of a history that is being changed in this moment, by these people, with this choice.</p>
+    <p>"We could still go back," you say, not because you believe it but because it is the thing that needs to be said out loud once, the acknowledged impossibility that once acknowledged can be set aside.</p>
+    <p>She is quiet for a moment. "Could we," she says.</p>
+    <p>"No," you say.</p>
+    <p>"No," she agrees.</p>
+    <p>Behind you the army is assembling in the pass — the jingle of Spanish armor and the deeper percussion of Tlaxcalan drums, twenty thousand warriors and five hundred soldiers and the specific human noise of a force that is about to do something that will be written about for five hundred years. Sandoval is already giving the march order. Alvarado is already at the front of his cavalry with the look of a man who has been waiting for this exact moment since Cuba. Even the horses seem to feel it — they are restless in the cold morning, their breath misting, their ears forward.</p>
+    <p>Xicotencatl the Younger rides up beside you. He looks at the valley below, at the city on its lake, at the thin lines of the causeways that are the only roads in and the only roads out. He has been in battles for Tlaxcala against the Aztec Empire his entire adult life. He has been doing, for three generations' worth of warriors, what you have been doing for eight months — fighting a more powerful force with the only tools available, which are intelligence and restraint and the refusal to become what the enemy wants you to become.</p>
+    <p>He looks at the city for a long time.</p>
+    <p>"My grandfather," he says finally, in Nahuatl, "died in the Flower Wars. My father lost his sight fighting. I have been fighting my whole life." A pause. "I want to see what comes after the fighting. I have never seen it."</p>
+    <p>"Nor have I," you say, which is true in more ways than one.</p>
+    <p>He looks at you sidelong, with the complicated regard he has brought to every significant exchange between you — not trust, not the absence of trust, the territory between them that has been growing with each kept promise and each passed test. "Let us see it together, then," he says.</p>
+    <p>It is not a declaration of friendship. It is something more cautious and more valuable — a conditional, an open-ended commitment to the possibility of something. The kind of thing that can only be offered by people who have been enemies recently enough to remember why and who have decided, provisionally and with reservations clearly understood by both sides, to try the other thing.</p>
+    <p>You nod. You look down at the valley one more time — at the city floating on its silver lake, at the smoke from its ten thousand cook-fires, at the causeways that will bring you to it in three days.</p>
+    <p>Then you turn your horse and give the order to march.</p>
+    <p>The army moves. The pass fills with the noise of it. Below, the valley waits, and on its lake the city waits, and in the city Moctezuma is standing at a window looking north and west toward the pass, you know, because the histories record it, because he has been watching the reports arrive for weeks and has been building toward this moment the same way you have, each of you approaching the other along the timeline of a history that both of you are inside of and neither of you can fully see.</p>
+    <p>He is about to meet the man who bowed to him on the causeway.</p>
+    <p>He does not know yet that the man who bowed to him has been reading about him for years.</p>
+    <p>He does not know yet that the man who bowed to him is trying, imperfectly and with full awareness of all the ways it might fail, to give his city the ending it deserves rather than the one it got.</p>
+    <p>Three days.</p>
+  </div>
+  <div class="cliffhanger"><p>The army descends into the valley. Tenochtitlan rises to meet it. The borrowed sun moves overhead in its ancient arc, indifferent and radiant, lighting everything.</p></div>
+  <div class="ch-end">End of Part Two &nbsp;·&nbsp; Part Three: The Floating City ↓</div>
+</article>
+
+</main>
+
+<div id="book-end">
+  <span class="end-orn">✦ &nbsp; ✦ &nbsp; ✦</span>
+  <p class="end-txt">
+    End of Part Two<br>
+    The Republic of Fire<br>
+    ·<br>
+    Tlaxcala · August — November 1519
+  </p>
+  <p class="end-cont">
+    <em>Part Three: The Floating City</em><br>
+    <em>Tenochtitlan · The greatest city in the world · The emperor on his throne</em>
+  </p>
+</div>
+
+<script>
+  const els = document.querySelectorAll('.chapter, #book-end');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

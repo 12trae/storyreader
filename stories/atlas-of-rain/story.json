@@ -4,5 +4,15 @@
   "status": "Sample",
   "description": "A rain-soaked city and a letter without a return address. A second sample to demonstrate a distinct atmosphere.",
   "symbol": "✦",
-  "theme": {"bg":"#0b151c","panel":"#11232c","ink":"#e4f0ef","dim":"#abc4c7","accent":"#86c7d0","glow":"#245866","glow2":"#252a49","glass":"#12232ce0"}
+  "theme": {
+    "bg": "#0b151c",
+    "panel": "#11232c",
+    "ink": "#e4f0ef",
+    "dim": "#abc4c7",
+    "accent": "#86c7d0",
+    "glow": "#245866",
+    "glow2": "#252a49",
+    "glass": "#12232ce0"
+  },
+  "draft": true
 }

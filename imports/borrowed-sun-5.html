@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Borrowed Sun — Part Five</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6130;
+    --gold-faint: #2e2410;
+    --ink: #0c0a06;
+    --blood: #8b1a1a;
+    --blood-dim: #4a0e0e;
+    --blood-light: #c47a7a;
+    --text: #d4c5a0;
+    --text-dim: #8a7d5a;
+    --text-faint: #4a4330;
+    --silver: #8a9aaa;
+    --silver-bright: #c8d8e8;
+    --silver-dim: #4a5560;
+    --jade-light: #4a9b85;
+    --mountain: #3a4a5a;
+    --mountain-light: #5a7a8a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background-color:var(--ink);
+    color:var(--text);
+    font-family:'Crimson Pro',serif;
+    font-size:20px;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  body::after {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.4;
+  }
+
+  /* COVER */
+  #cover {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding:4rem 2rem;
+  }
+  #cover::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 35%,rgba(201,168,76,.1) 0%,transparent 60%),
+      radial-gradient(ellipse 50% 70% at 20% 90%,rgba(138,154,170,.08) 0%,transparent 55%),
+      radial-gradient(ellipse 40% 40% at 85% 10%,rgba(201,168,76,.06) 0%,transparent 50%);
+  }
+  .silver-grid {
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(138,154,170,.02) 0px,transparent 1px,transparent 80px),
+      repeating-linear-gradient(90deg,rgba(138,154,170,.02) 0px,transparent 1px,transparent 80px);
+  }
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+  @keyframes shimmer{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:.7;transform:scaleY(1.01)}}
+
+  .mountain-line {
+    position:absolute;
+    bottom:0;left:0;right:0;
+    height:200px;
+    background:linear-gradient(0deg,rgba(58,74,90,.35) 0%,rgba(58,74,90,.15) 40%,transparent 100%);
+    animation:shimmer 6s ease-in-out infinite;
+    clip-path:polygon(0 100%,0 60%,5% 50%,10% 55%,18% 35%,25% 45%,35% 20%,42% 30%,50% 10%,58% 28%,65% 18%,72% 35%,80% 25%,88% 42%,95% 30%,100% 50%,100% 100%);
+  }
+
+  .cover-pre {
+    font-family:'Cinzel',serif;
+    font-size:.6rem;
+    letter-spacing:.5em;
+    color:var(--silver-dim);
+    text-transform:uppercase;
+    margin-bottom:2.5rem;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards .5s;
+    text-align:center;
+  }
+  .cover-title {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(2.5rem,6vw,4.8rem);
+    color:var(--gold);
+    font-weight:400;
+    line-height:1.15;
+    text-shadow:0 0 80px rgba(201,168,76,.2),0 0 40px rgba(138,154,170,.15);
+    text-align:center;
+    opacity:0;
+    animation:fadeUp 1.8s ease forwards .8s;
+  }
+  .cover-rule {
+    display:flex;
+    align-items:center;
+    gap:1.5rem;
+    margin:2rem auto;
+    width:320px;
+    max-width:90%;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.3s;
+  }
+  .cover-rule::before{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--silver-dim))}
+  .cover-rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--silver-dim),transparent)}
+  .cover-gem{color:var(--silver);font-size:.7rem}
+  .cover-sub {
+    font-family:'Cinzel',serif;
+    font-size:clamp(.65rem,1.4vw,.8rem);
+    letter-spacing:.2em;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    text-align:center;
+    max-width:520px;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.5s;
+  }
+  .cover-dates {
+    margin-top:3rem;
+    font-family:'Crimson Pro',serif;
+    font-style:italic;
+    font-size:.95rem;
+    color:var(--text-faint);
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.9s;
+    text-align:center;
+  }
+  .part-badge {
+    position:absolute;
+    bottom:5rem;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    opacity:0;
+    animation:fadeIn 1.5s ease forwards 2.4s;
+    white-space:nowrap;
+  }
+  .part-badge-top{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.4em;color:var(--silver);text-transform:uppercase;display:block;margin-bottom:.3rem}
+  .part-badge-name{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.18em;color:var(--text-dim)}
+  .scroll-hint {
+    position:absolute;
+    bottom:2rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Cinzel',serif;
+    font-size:.55rem;
+    letter-spacing:.4em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    white-space:nowrap;
+    opacity:0;
+    animation:fadeIn 1s ease forwards 3s,bob 2.5s ease-in-out infinite 4s;
+  }
+
+  /* PART DIVIDER */
+  .part-div {
+    padding:5rem 2rem;
+    text-align:center;
+    position:relative;
+  }
+  .part-div::before {
+    content:'';
+    position:absolute;
+    left:0;right:0;top:50%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(138,154,170,.35) 30%,rgba(138,154,170,.35) 70%,transparent);
+  }
+  .part-div-inner{display:inline-block;background:var(--ink);padding:0 3rem;position:relative}
+  .part-num{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.5em;color:var(--silver-dim);text-transform:uppercase;display:block;margin-bottom:.5rem}
+  .part-name{font-family:'Cinzel Decorative',serif;font-size:clamp(1.1rem,3vw,1.7rem);color:var(--gold-light);font-weight:400}
+
+  /* BOOK */
+  #book{max-width:740px;margin:0 auto;padding:0 2rem 10rem}
+
+  /* CHAPTER */
+  .chapter{
+    margin-bottom:8rem;
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity 1.3s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1);
+  }
+  .chapter.visible{opacity:1;transform:translateY(0)}
+  .ch-head{margin-bottom:3rem;padding-bottom:1.8rem;border-bottom:1px solid var(--gold-faint)}
+  .ch-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem}
+  .ch-num{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.5em;color:var(--gold-dim);text-transform:uppercase;white-space:nowrap}
+  .ch-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-faint),transparent)}
+  .ch-title{font-family:'Cinzel',serif;font-size:clamp(1rem,2.5vw,1.4rem);color:var(--gold-light);font-weight:500;line-height:1.25;margin-bottom:.5rem;letter-spacing:.03em}
+  .ch-loc{font-family:'Crimson Pro',serif;font-style:italic;font-size:.88rem;color:var(--text-faint);letter-spacing:.04em}
+  .ch-loc strong{color:var(--text-dim);font-style:normal;font-weight:400}
+
+  p{margin-bottom:1.7rem;font-weight:300;color:var(--text);text-align:justify;hyphens:auto}
+  .ch-body>p:first-child::first-letter{
+    font-family:'Cinzel Decorative',serif;
+    font-size:4rem;
+    float:left;
+    line-height:.82;
+    margin:.08em .1em 0 0;
+    color:var(--gold);
+    text-shadow:0 0 40px rgba(201,168,76,.35);
+  }
+
+  .pull{
+    margin:2.5rem 0;
+    padding:1.2rem 1.8rem 1.2rem 2.2rem;
+    border-left:2px solid var(--gold-dim);
+    background:linear-gradient(90deg,rgba(201,168,76,.03),transparent);
+    position:relative;
+  }
+  .pull::before{
+    content:'\201C';
+    font-family:'Cinzel Decorative',serif;
+    font-size:4.5rem;
+    color:var(--gold-faint);
+    position:absolute;
+    left:.25rem;top:-.4rem;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull p{font-style:italic;font-size:1.12rem;color:var(--gold-light);font-weight:300;line-height:1.65;margin-bottom:0;text-align:left}
+
+  .pull-silver{
+    margin:2.5rem 0;
+    padding:1.2rem 1.8rem 1.2rem 2.2rem;
+    border-left:2px solid var(--silver-dim);
+    background:linear-gradient(90deg,rgba(138,154,170,.05),transparent);
+    position:relative;
+  }
+  .pull-silver::before{
+    content:'\201C';
+    font-family:'Cinzel Decorative',serif;
+    font-size:4.5rem;
+    color:var(--silver-dim);
+    position:absolute;
+    left:.25rem;top:-.4rem;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull-silver p{font-style:italic;font-size:1.12rem;color:var(--silver-bright);font-weight:300;line-height:1.65;margin-bottom:0;text-align:left}
+
+  .scene{text-align:center;margin:2.5rem 0;color:var(--gold-dim);font-size:.65rem;letter-spacing:.8em;opacity:.6}
+
+  .stamp{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--silver);border:1px solid var(--silver-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+  .stamp-gold{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+  .stamp-blood{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blood-light);border:1px solid var(--blood-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+
+  .ch-end{text-align:right;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--gold-faint);font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.3em;color:var(--text-faint);text-transform:uppercase}
+
+  em{font-style:italic;color:var(--gold-light)}
+  strong{font-weight:600;color:var(--text)}
+
+  /* ── FINAL ENDING ── */
+  #finale {
+    max-width:740px;
+    margin:0 auto;
+    padding:0 2rem 4rem;
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity 1.5s ease,transform 1.5s ease;
+  }
+  #finale.visible{opacity:1;transform:translateY(0)}
+
+  .finale-rule {
+    width:100%;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold-dim) 30%,var(--gold-dim) 70%,transparent);
+    margin:4rem 0;
+    opacity:.4;
+  }
+
+  .finale-epigraph {
+    text-align:center;
+    margin-bottom:5rem;
+  }
+  .finale-epigraph p {
+    font-family:'Crimson Pro',serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--text-dim);
+    line-height:1.8;
+    margin-bottom:.5rem;
+    text-align:center;
+  }
+  .finale-epigraph cite {
+    font-family:'Cinzel',serif;
+    font-size:.6rem;
+    letter-spacing:.3em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    font-style:normal;
+  }
+
+  .cast-title {
+    font-family:'Cinzel',serif;
+    font-size:.65rem;
+    letter-spacing:.4em;
+    color:var(--gold-dim);
+    text-transform:uppercase;
+    text-align:center;
+    margin-bottom:3rem;
+    display:block;
+  }
+
+  .cast-entry {
+    display:grid;
+    grid-template-columns:1fr 2fr;
+    gap:1.5rem;
+    margin-bottom:2rem;
+    padding-bottom:2rem;
+    border-bottom:1px solid rgba(46,36,16,.5);
+    opacity:0;
+    transform:translateY(15px);
+    transition:opacity .8s ease,transform .8s ease;
+  }
+  .cast-entry.visible{opacity:1;transform:translateY(0)}
+
+  .cast-name {
+    font-family:'Cinzel',serif;
+    font-size:.8rem;
+    color:var(--gold-light);
+    letter-spacing:.08em;
+    padding-top:.2rem;
+  }
+  .cast-fate {
+    font-family:'Crimson Pro',serif;
+    font-size:.95rem;
+    color:var(--text-dim);
+    font-weight:300;
+    line-height:1.6;
+  }
+  .cast-fate em {color:var(--text-dim);font-style:italic}
+
+  .final-words {
+    text-align:center;
+    padding:5rem 0 8rem;
+  }
+  .final-orn {
+    font-size:1.5rem;
+    color:var(--gold-dim);
+    display:block;
+    margin-bottom:3rem;
+    letter-spacing:.5em;
+  }
+  .final-title-text {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1.5rem,4vw,2.5rem);
+    color:var(--gold);
+    font-weight:400;
+    line-height:1.3;
+    margin-bottom:2rem;
+    text-shadow:0 0 40px rgba(201,168,76,.2);
+  }
+  .final-sub {
+    font-family:'Crimson Pro',serif;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--text-dim);
+    max-width:480px;
+    margin:0 auto 3rem;
+    line-height:1.7;
+  }
+  .final-date {
+    font-family:'Cinzel',serif;
+    font-size:.6rem;
+    letter-spacing:.35em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+  }
+
+  @media(max-width:600px){
+    body{font-size:18px}
+    #book{padding:0 1.3rem 6rem}
+    #finale{padding:0 1.3rem 4rem}
+    .ch-body>p:first-child::first-letter{font-size:3rem}
+    .cover-title{font-size:2.1rem}
+    .cast-entry{grid-template-columns:1fr;gap:.5rem}
+  }
+</style>
+</head>
+<body>
+
+<section id="cover">
+  <div class="silver-grid"></div>
+  <div class="mountain-line"></div>
+  <div style="text-align:center;position:relative;z-index:2">
+    <p class="cover-pre">The Borrowed Sun · The Final Part</p>
+    <h1 class="cover-title">The Mountain<br>of Silver</h1>
+    <div class="cover-rule"><span class="cover-gem">✦</span></div>
+    <p class="cover-sub">Chapters Forty-One through Fifty · Cajamarca · Potosí · The Garden · The End</p>
+    <p class="cover-dates">Peru &nbsp;·&nbsp; The Andes &nbsp;·&nbsp; Mexico City &nbsp;·&nbsp; 1525 — 1535</p>
+  </div>
+  <div class="part-badge">
+    <span class="part-badge-top">Part Five · Final</span>
+    <span class="part-badge-name">The Mountain of Silver</span>
+  </div>
+  <p class="scroll-hint">↓ &nbsp; The Last Part &nbsp; ↓</p>
+</section>
+
+<div class="part-div">
+  <div class="part-div-inner">
+    <span class="part-num">Part Five · Final</span>
+    <h2 class="part-name">The Mountain of Silver</h2>
+  </div>
+</div>
+
+<main id="book">
+
+<!-- ══════════════════════ CHAPTER 41 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Forty-One</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">What Was Never Written Down</h2>
+    <p class="ch-loc"><strong>The Tabasco coast, recalled</strong> · February, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Beginning of Everything</span>
+    <p>There is a story that was never written down properly, which is the story of a woman standing in a line of twenty women on a beach in Tabasco in February of 1519, watching a group of men in metal come off their boats, and deciding — in the space between one breath and the next, in the gap between what was and what might be — to pay attention.</p>
+    <p>She had been paying attention her entire life. She was born to it, which is to say she was born noble, in a household where attention was the primary currency and the failure to read a room correctly had consequences she had witnessed from childhood, and then she lost the nobility and gained the slavery and discovered that the skill transferred, that paying attention mattered more when the stakes were higher and the margin for error narrower. The Tabascans who owned her before the men in metal arrived paid for her ability to speak the coastal Mayan dialect that was useful to their trade, and they used her as an instrument the way you use a useful instrument — with care, without warmth, acknowledging the function without acknowledging the person.</p>
+    <p>She was nineteen years old. She had been a slave for six years. She had been paying attention to everything for all of it, storing it in the same kind of organized internal library that you built deliberately and she built by necessity, and when the man who would become her captor walked across the beach toward the assembled women and crouched to be at her eye level — an action so far outside the behavior she had learned to expect from men with authority that it required a full second of recalibration — she looked at him and she began the assessment that would occupy the next seventeen years of her life.</p>
+    <p>What she assessed, over those years, is this: a man who genuinely does not know the rules of this world, which is different from a man who knows the rules and ignores them, different again from a man who knows the rules and is pretending not to know them for strategic advantage. A man carrying knowledge he cannot source, which means either he is lying about his sources or the sources are something she cannot account for with the models she has. A man who is building something, slowly, with the patience of someone who can see an end state she cannot, and who is spending his days placing pieces toward that end state with a consistency that is either the consistency of genuine commitment or the most elaborate performance of it she has ever encountered.</p>
+    <p>She decides, somewhere in the second year, that the distinction does not matter. That the practical difference between genuine commitment and perfect performance of genuine commitment is zero. That the useful question is not what is inside him but what he does with it, and what he does with it, she has been watching carefully, is the work.</p>
+    <p>She tells you this — all of this, in pieces, over the seventeen years of evening reports and corrected case endings and cups of wine by fires in a dozen places across two continents — not as confession and not as declaration but as the accumulated honesty of someone who has decided you deserve the truth of how she sees you. You receive each piece as it arrives and you file it in the palace and you carry it with you, and the carrying of it is one of the things you carry all the way to the end.</p>
+    <p>Her name is Malintzin. She is the reason any of this happened. The histories will call her an interpreter. You know she was the thing that made interpretation possible — not the translation of words between languages, but the translation of worlds between people, the harder and more necessary work, the work without which all the strategy and foreknowledge and borrowed intelligence in the universe would have been silence on a beach.</p>
+    <p>This is the introduction she deserved from the beginning. It arrives late. Most important things do.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Forty-Two ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 42 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Forty-Two</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">Cajamarca</h2>
+    <p class="ch-loc"><strong>Cajamarca, northern Peru</strong> · 1525</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">Atahualpa</span>
+    <p>Cajamarca is a town in a valley between two mountain ranges, and the valley is green in the specific high-altitude way of places that receive enough rain and enough sun and enough cold that everything that grows there grows intensely, as if the altitude has concentrated the essential quality of whatever each plant is trying to be. The town itself is built of stone in the Inca manner — fitted without mortar, each stone shaped to its neighbor with a precision that produces walls that have survived earthquakes that level everything built by other methods, a fact you know and that feels, standing in front of one of these walls with your hand on it, like more than an engineering detail.</p>
+    <p>Atahualpa is encamped outside the town with an army of perhaps eighty thousand men. His civil war against his brother Huascar is not yet decided — Huascar holds Cusco and the south, Atahualpa holds the north and has the better army, and the battle that will settle it is still weeks away in the history you know, though in this history you have arrived earlier and the calendar of events is running differently.</p>
+    <p>You ride into Cajamarca in the afternoon with Pizarro and your combined force of two hundred and sixty Spanish soldiers and three thousand Tlaxcalan warriors, and the town watches you arrive with the attentiveness of a population that has been watching armies move through for months and has developed the specific calm of people who have learned to assess threats quickly and have decided this one requires assessment before response.</p>
+    <p>Atahualpa receives your request for an audience the same day. He accepts it for the following morning, which is faster than you expected and faster than Pizarro expected and which Pizarro reads as overconfidence and you read as intelligence — a man who has decided that the unknown force at his flank needs to be understood before the main campaign continues, and who is confident enough in his own position to believe that the understanding can be accomplished safely.</p>
+    <p>He is not wrong to be confident. He has eighty thousand soldiers. You have two hundred and sixty. Even with the Tlaxcalans the mathematics is not close. But you are not here for the mathematics. You are here for the conversation that happens before anyone does the mathematics.</p>
+    <p>The meeting takes place in the town square. Atahualpa arrives on a litter of gold and crimson cotton carried by a hundred men in a formal procession that takes twenty minutes to cross the square, and he is everything you expected and more — younger than his reputation suggested, perhaps thirty, with the specific physical authority of someone who has spent his adult life in command of large forces and whose body has settled into that authority without performing it. He wears a fringe of red wool across his forehead that marks him as Sapa Inca. His ears are plugged with gold disks so large that they have stretched the lobes to his shoulders, and the disks catch light and hold it in a way that makes him seem, at a distance, to have a halo.</p>
+    <p>You do not have Malintzin this time. You have a Quechua interpreter you have been training for a year, a young man named Quilaco who was recruited from the coastal trading network and who speaks Quechua and Spanish with the imperfect competence of someone who learned both as functional rather than literary languages. He is nervous. You are not nervous, which helps him.</p>
+    <p>Atahualpa speaks first. He speaks for perhaps five minutes in the formal register of Inca imperial address, which Quilaco translates with some gaps and much assistance from your own partial Quechua — you have been studying it since the Pacific coast, and while you are nowhere near functional in it, you can follow the broad structure of a statement and catch the specific words that matter. What Atahualpa says, stripped of its ceremonial architecture, is: who are you, what do you want, and why should I spend time on this conversation when I have a war to finish.</p>
+    <p>Fair questions.</p>
+    <p>You answer the last one first, because that is the one with the most leverage. You tell him — through Quilaco's imperfect relay, filling the gaps with gestures and the specific quality of directness that crosses language barriers when the person speaking means what they say — that you are not here to interrupt his war, that you have no interest in Huascar and no opinion on the succession question, and that what you want is a conversation about what comes after the war, because what comes after the war will determine the shape of his empire for the next century and you have information relevant to that shape that he does not have.</p>
+    <p>He listens with absolute stillness. The eighty thousand soldiers are somewhere over the ridge and in their camps, and the square is quiet, and the afternoon light sits on Cajamarca with the specific quality of Andean light, which is the clearest light you have encountered in either world — so thin and clean at this altitude that colors are more themselves here than anywhere else, the red of the buildings more red, the blue of the sky more blue, the gold of Atahualpa's ear disks more gold.</p>
+    <p>He says something. Quilaco translates: "You say you have information about what comes after. What information."</p>
+    <p>You look at Atahualpa directly — the same directness you used with Moctezuma, the decision to address the person rather than the ceremonial position — and you say: "I know about the mountain. The one the local people call Sumaq Urqu. The beautiful hill. I know what is inside it and I know how to get it out and I know that its value exceeds anything your treasury currently holds." A pause, for Quilaco to catch up. "And I know that without my help, that mountain stays in the ground for another twenty years while your empire fights a war that damages the very thing that makes the mountain valuable."</p>
+    <p>The stillness in the square deepens. Atahualpa's face has not changed — this is a man who learned early that expressions are political currency and spends them deliberately — but something in the quality of his attention shifts in a way that you have learned to read in powerful men, the specific shift that means the conversation has become real.</p>
+    <p>"Sumaq Urqu," he says, in Quechua, and even at your level of the language you hear the weight in it — this is not a name he uses casually, not a place he discusses publicly. That you know it narrows the universe of explanations for who you are in a way that is immediately visible on the faces of his attendants even though it is not visible on his.</p>
+    <p>"Yes," you say.</p>
+    <p>A very long silence.</p>
+    <p>"Come to my camp this evening," he says. "We will talk without witnesses."</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Forty-Three ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 43 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Forty-Three</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">What Two Emperors Discuss in Private</h2>
+    <p class="ch-loc"><strong>Atahualpa's camp, outside Cajamarca</strong> · 1525 · Evening</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Negotiation</span>
+    <p>He receives you in a tent that is the architectural equivalent of a political statement — large enough to be impressive, spare enough to be serious, with a single lamp and no attendants except the two guards at the entrance who are there for form rather than function, because Atahualpa in his own camp surrounded by eighty thousand soldiers does not need guards against two visitors. The tent is lined with a fine cumbi cloth in the deep red of the Inca imperial color, and the floor is covered in alpaca wool that your feet sink into, and the whole space smells of the specific incense of Inca ceremony that you have been learning about from the coastal traders and that is, you now discover, exactly as described — dark and woody and very old, the smell of a ritual tradition that has been burning this combination of things for a thousand years.</p>
+    <p>Atahualpa sits cross-legged on a platform covered in vicuña wool — the finest fiber produced in the Andes, softer than silk, reserved for the imperial family — and he looks at you with the eyes of a man who has decided that this conversation is important enough to give it his full self rather than his political surface.</p>
+    <p>You sit on the mat Quilaco unrolls for you and you look back at him with the same quality of attention, and the conversation that follows is the most consequential negotiation of your life in either world, conducted in imperfect Quechua through an imperfect interpreter about the future of a continent.</p>
+    <p>You tell him the truth. All of it — or as much of it as translates across language and century and the specific conceptual gap between a man who knows the future because he read it and a man who will live it. You tell him that more Spanish ships are coming, that they will keep coming, and that the question of whether the Inca Empire survives the next fifty years in any recognizable form depends almost entirely on what kind of relationship it builds with the Spanish Crown in the next five. You tell him about Mexico — about the arrangement in Tenochtitlan, the co-governance that has preserved more than was preserved in any other Spanish encounter in this hemisphere. You tell him that this is not the normal outcome, that you are the specific variable that makes it possible, and that your presence here is the closest thing available to a guarantee that Peru gets the better version rather than the worse one.</p>
+    <p>He listens to all of it. He asks questions — specific, probing questions that reveal an intelligence that is fast and politically sophisticated, the intelligence of a man who has spent his adult life navigating the internal politics of an empire that is considerably more complex than it appears from the outside.</p>
+    <p>Then he says: "The mountain."</p>
+    <p>"Potosí," you say, using the Spanish name that doesn't exist yet in this conversation but that you use because the Quechua name belongs to him and the Spanish name marks it as the shared thing it will need to become. "The silver there is — I cannot accurately describe the quantity to you in terms that will mean what I want them to mean. It is enough to fund an empire larger than yours for a century. It is enough to change how this hemisphere is valued by Spain and by Europe. It is enough that controlling it, and controlling the terms of its extraction, is the single most powerful position available in this part of the world."</p>
+    <p>"And you want it," he says.</p>
+    <p>"I want partial rights to it," you say. "I want the extraction managed in a way that does not destroy the people who extract it, which is what will happen without my involvement. I want the revenue shared between Spain, the Inca administration, and the workers, which has never happened before and which requires my presence in the process to enforce." You look at him. "What I do not want is what Pizarro would have done with it — take everything, leave nothing, work the mountain until it is hollow and the people are dead."</p>
+    <p>"Why should I believe you are different from Pizarro," he says.</p>
+    <p>"Ask him," you say. "He is in Cajamarca. Ask him what happened at the negotiation at which I was also present and see which version of events he tells." A pause. "Better — ask the Tlaxcalans who are camped south of the town. They have been my allies for six years. Ask them whether I keep my promises when keeping them is inconvenient."</p>
+    <p>A very long silence.</p>
+    <p>"My brother," Atahualpa says finally — and here his voice changes, loses the formal register, becomes something more personal, the voice of a man who is thinking out loud in the presence of someone he has decided to risk that with. "My brother Huascar controls the south. The mountain is in the south. Even if I agree to what you propose, I cannot give you what I do not control."</p>
+    <p>"I know," you say. "I am not asking you to give me Potosí. I am asking you to allow me to help you win the war first. After the war, we discuss the mountain."</p>
+    <p>He looks at you for a long time. "You would help me against my brother."</p>
+    <p>"I would help the Inca Empire stabilize itself under a single ruler rather than tear itself apart in a civil war that leaves both sides weakened," you say carefully. "Which ruler that is, I leave to the Inca Empire to determine. But a whole empire is worth more than two halves of one."</p>
+    <p>The lamp flickers in the tent. Outside, the Andean night is cold and full of stars, and eighty thousand soldiers sleep in their camps, and somewhere in the south Huascar is making his own plans, and the mountain sits in the altiplano in the dark with all its silver inside it, waiting with the patience of geology for the people who will eventually come for it.</p>
+    <p>"You will not execute me," Atahualpa says. Not a question — a condition being stated.</p>
+    <p>"No," you say. "Your life is not something I will barter with. That is not negotiable."</p>
+    <p>He nods once, slowly. "Then we continue this conversation tomorrow," he says. "With food, which I am told you prefer to eat rather than display."</p>
+    <p>The detail surprises you — that he has been gathering intelligence on your habits as thoroughly as you have been gathering it on his. You look at him and see, for the first time, the hint of something that might be amusement in his eyes, the first crack in the formal surface.</p>
+    <p>"Yes," you say. "I do prefer to eat it."</p>
+    <p>He makes a gesture and a servant appears with food — potato and dried meat and a drink made from fermented maize that you accept and drink and which is, you discover, very good — and you spend the next two hours eating together in the lamplight while Quilaco translates and you both discover, cautiously, that the other person is more interesting than the political surface suggested.</p>
+    <p>It is not the beginning of trust. It is the beginning of the conversation from which trust might eventually grow, which is the only beginning available between people who have enough intelligence to know what trust actually costs.</p>
+    <p>You leave the camp at midnight. The Andean stars are extraordinary — different stars from the northern hemisphere, different configurations, the Southern Cross visible for the first time, a sky you have never seen before and which is, like all the things you have seen for the first time in this world, more than you expected and less like what you prepared for and completely itself.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Forty-Four ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 44 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Forty-Four</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The War That Was Already Over</h2>
+    <p class="ch-loc"><strong>Peru — the road south</strong> · 1525</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-blood">Huascar</span>
+    <p>The civil war ends not because of anything you do directly but because of something you enable, which is the specific military intelligence your Tlaxcalan scouts — three thousand people who have spent their entire lives making fast assessments of terrain and tactical situations — can generate about the movement of Huascar's forces in the southern valleys. This intelligence reaches Atahualpa's commanders faster and more accurately than anything the Inca messaging system alone provides, and the difference in response time is three days, and in the specific campaign that ends the war those three days are the margin.</p>
+    <p>You are not present at the decisive battle, which is correct — this is an Inca civil war and the outcome belongs to the Incas, and your role is the role of a provider of advantages rather than a participant in the conflict. You are two days' march behind the front when the battle happens, managing the supply lines and the communication network, and the runner who brings you the result arrives in the early evening of a day when the altiplano is very clear and very cold and the light has the quality of the last hour before sunset, everything golden and slightly unreal.</p>
+    <p>Atahualpa's forces have won. Huascar is captured. The Inca Empire is, for the first time in three years, under a single ruler.</p>
+    <p>You sit down on a stone at the side of the road and you look at the altiplano for a moment — the flat high grassland stretching to distant peaks, the specific amber quality of the late afternoon light on the ichu grass, the enormous silence of altitude — and you think about Huascar. In the history you read, Huascar was executed on Atahualpa's orders, then Atahualpa was executed on Pizarro's orders, and the resulting political vacuum was filled with Spanish colonial administration in a process that took decades and involved extraordinary violence. The outcome you are trying to produce is different, and whether you succeed depends on a conversation you have not yet had.</p>
+    <p>You send a message to Atahualpa that evening: <em>Congratulations on the victory. My request regarding your brother stands.</em></p>
+    <p>The message that comes back the following morning is three words in Quechua. Quilaco reads it and looks at you with an expression he cannot quite control.</p>
+    <p>"What does it say," you ask.</p>
+    <p>"It says," Quilaco says carefully, "that the Sapa Inca is aware of your request and that his brother will remain under house confinement in Cusco, where he will be allowed to live, manage his personal estates, and participate in religious ceremonies appropriate to his station." A pause. "And then it says — I think I am translating this correctly — that the Sapa Inca finds your sentimentality about conquered enemies to be either very foolish or very wise, and that he has not yet decided which."</p>
+    <p>You laugh. It is the specific laugh of someone who has been carrying a weight and has just had some of it lifted, not all of it, but some, and the some is enough to be glad about.</p>
+    <p>"Tell him," you say, "that I find the same thing about myself, and that I am hoping for wise."</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Forty-Five ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 45 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Forty-Five</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">Hans Bauer and the Mountain</h2>
+    <p class="ch-loc"><strong>Potosí, Bolivia · 4,090 meters above sea level</strong> · 1527</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-gold">Cerro Rico</span>
+    <p>Hans Bauer is from Schwaz in Tyrol, where the silver mines are the deepest in Europe and where the engineering problems of deep mining have been the central intellectual preoccupation of the region for three generations. He is fifty-three years old and he came to New Spain two years ago in response to a letter you sent to the Fugger mining operations describing a geological opportunity of potentially extraordinary scale and offering terms that were, as you intended them to be, too specific about the geology and too good about the terms to be ignored by anyone who knew enough to evaluate them.</p>
+    <p>He is a small man with large hands — the hands of someone who has been underground for thirty years, whose sense of the world is organized around what stone does under pressure and what water does in darkness and what ore looks like when the lamp hits it at the specific angle that reveals its quality. He has been in Peru for two months, working his way up from the coast, and when you meet him on the road below Potosí he already has ore samples in his coat pocket that he produces without preamble and holds up to the afternoon light with the reverence of a man handling something sacred.</p>
+    <p>"Where did you get those," you say.</p>
+    <p>"From a shepherd," he says, in the German-accented Spanish that has become his working language over two months in the Andes. "Who was using them to build a wall. He thought I was peculiar for stopping." He turns the sample in the light. The ore is dark reddish-gray, oxidized, with the specific dull gleam of high silver content at the surface. "Where did you learn to read geology," he says. Not accusatory — genuinely curious, the question of one technician to another.</p>
+    <p>"Ancient texts," you say. He gives you the look that look has been getting for eight years. "I know. How much."</p>
+    <p>"I will not speculate until I have opened shafts and assayed properly," he says, which is the correct professional answer and also not the answer you asked for.</p>
+    <p>"Speculate," you say.</p>
+    <p>He looks at the mountain. He has the expression of a man whose professional training is fighting his genuine reaction, and the genuine reaction is winning. "If the oxidized surface ore extends to depth," he says slowly, "and if the vein system I am inferring from the surface structure continues at the angles the surface suggests—" He stops. "I have been in mines for thirty years. I have seen rich mines. I have never seen a mountain."</p>
+    <p>"A mountain," you say.</p>
+    <p>"The ore body is the mountain," he says. "The mountain is not a rock formation with ore in it. The ore is the structure. You could mine this thing for a century." He pauses. "Two centuries."</p>
+    <p>The altitude is affecting you — it always does at this height, a slight compression of capacity, everything requiring a little more effort than it should. You stand at the base of Cerro Rico and you look up at its specific reddish profile against the altiplano sky and you think about all the history packed into this mountain in the world you came from — the millions of lives, the global economic transformation, the silver that ended up in Ming dynasty China, the silver that funded the Thirty Years War, the silver that made Spain briefly the most powerful nation in the world and then, through the specific economics of abundant extraction without investment, paradoxically weakened it.</p>
+    <p>You are holding all of that history in your hands like a thing that can be shaped differently. The shaping requires everything you have learned and everything you have built and every relationship you have cultivated over nine years in a borrowed body in a borrowed century.</p>
+    <p>"We are going to do this differently," you tell Hans Bauer. He looks at you with the attention of a man who has been waiting for you to say something specific and is deciding whether this is it. "The workers rotate every six weeks. They are paid. They are fed from company stores at cost, not profit. The shafts are ventilated according to a system I will show you that will reduce the lung disease by half — not eliminate it, but half. Every death in the mine is investigated and recorded and the findings are used to prevent the next one."</p>
+    <p>He is quiet for a moment. "That will reduce the output," he says. Not an objection — a technical observation.</p>
+    <p>"Yes," you say. "By perhaps fifteen percent. In exchange for a workforce that does not die within five years of starting, which means experienced workers, which means better technique, which means the fifteen percent comes back over a decade and the mine operates for twice as long." You look at him. "The math works. I've done it."</p>
+    <p>He thinks about this with the methodical attention he gives to all technical problems. Then: "The mercury. For the amalgamation."</p>
+    <p>"Huancavelica," you say. "Four days north. The largest mercury deposit in the Americas." You watch his face. "I know. I read it in—"</p>
+    <p>"The ancient texts," he says. "Yes." And for the first time in two months of acquaintance, Hans Bauer smiles — a small, precise, German smile, the smile of a man who has decided that the source of the information does not matter as much as the quality of it, and who has been evaluating the quality for two months and found it consistently reliable. "Show me the ventilation system," he says.</p>
+    <p>You spend four days on the mountain with Hans Bauer, going over the engineering requirements, the shaft placement, the drainage problem that flooding will eventually create and the chain pump design that addresses it, the mercury amalgamation process optimization that increases silver yield per ton of ore by twenty-two percent. He asks questions that get more specific with each day as he builds his model of what you know and adds it to what he knows, and the combination produces something neither of you would have arrived at alone, which is the only honest definition of collaboration.</p>
+    <p>On the fourth evening, sitting outside the crude shelter you have built on the mountainside, looking out over the altiplano as the sun goes down and the temperature drops twenty degrees in twenty minutes the way it does at this altitude — a cold that is clean rather than miserable, the cold of elevation and clarity — Hans Bauer says: "You are going to change what this mountain means."</p>
+    <p>"I am going to try," you say.</p>
+    <p>"Why," he says. Not hostile. The question of someone who wants to understand the motivation, because the motivation determines how reliable the commitment will be when the commitment becomes expensive.</p>
+    <p>You think about how to answer this. You think about the true answer, which is long and involves a century you have read about and the specific grief of knowing what happens when things go wrong and the specific compulsion to try to make them go differently. You think about the version of the true answer that fits in a sentence at altitude in the fading Andean light.</p>
+    <p>"Because I read the ending," you say, "and I did not like it."</p>
+    <p>Hans Bauer looks at you for a long moment. Then he looks back at the altiplano, at the light going gold and then copper and then the dark burnished red of old blood, and he says: "Then let us write a different one."</p>
+    <p>You look at the mountain. The mountain looks back with the absolute indifference of something that will be here long after both of you are gone, long after the Spanish Empire is gone, long after the world you came from has been replaced by whatever comes after it. It does not care what you do with it. It only waits.</p>
+    <p>You begin.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Forty-Six ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 46 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Forty-Six</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Son in the South</h2>
+    <p class="ch-loc"><strong>Cusco · The Inca capital</strong> · 1528</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">Martín-Viracocha</span>
+    <p>His mother's name is Qori Wayra, which means golden wind in Quechua, and she is a daughter of Huayna Capac by one of his secondary wives, which makes her half-sister to both Atahualpa and the still-living Huascar and a woman of genuine Inca imperial blood. She is twenty-four years old, serious, and possessed of the specific combination of political intelligence and controlled affect that seems to be the Andean equivalent of the quality that produced Isabel and Malintzin, as if the altitude and the centuries of sophisticated governance have been selecting for the same kind of person that other pressures select for elsewhere.</p>
+    <p>The arrangement was formalized through Atahualpa, in the second year of your working relationship, with the careful attention to form that both Inca and Spanish protocol required. You are not married to her — you are married to Isabel, which is the formal structure and the political anchor — but the relationship is acknowledged, the child that will come from it will be acknowledged, and the acknowledgment is what matters in both of the legal systems that will govern this world for the next century.</p>
+    <p>The child is born in Cusco in the spring of 1528 and he is, like Martín Quauhtli in Mexico City three years earlier, a baby — small, loud, briefly furious at the world, quickly consoled by warmth. You name him in the room with Qori Wayra, who has opinions, and the negotiation between your intentions and her intentions produces: Martín, for the saint you have already used once and are willing to use again because the repetition is part of the point; and Viracocha, for the Inca creator god whose name is carried by the Inca emperor who reunified the empire in an earlier generation, a name that carries weight in Cusco the way Quauhtli carries weight in Mexico City.</p>
+    <p>Martín-Viracocha. He will grow up speaking Quechua and Spanish and, eventually, enough Nahuatl to read the letters that will arrive from his half-brother in Mexico City. He will grow up knowing both of the worlds that made him, and he will be claimed by both and fully belonging to neither, which is the condition of everyone born at the intersection of histories, and which is not a tragedy but an inheritance — the specific inheritance of people whose bloodlines carry more than one world inside them, who can be the translation between things that would otherwise remain separate.</p>
+    <p>You hold him for an hour on the day he is born, in the rooms of the palace in Cusco that Atahualpa has assigned to your use when you are in the capital — a palace whose walls are lined with the same fitted stone you felt in Cajamarca, stone fitted so precisely that a blade of grass cannot be pushed between the joints, an architecture of absolute patience — and you look at him the way you looked at Martín Quauhtli three years ago, with the specific feeling that does not have a name but that you have come to think of as: <em>here is the proof.</em></p>
+    <p>Proof that the thing you came to do is not an abstraction. Not a strategy. Not a plan laid out on a table in candlelight in Cuba. A person. Two persons now, one in each continent, each carrying in their blood the evidence of every choice you have made in seventeen years of borrowed life, each about to walk into a future you have shaped but cannot see, each entirely themselves and entirely beyond your control, which is exactly what children are supposed to be.</p>
+    <p>You write to Isabel that evening. Long letters are something you have become good at — you have been writing to her from Peru for three years, letters that cover the administrative developments and the mining arrangements and the political negotiations and also, in the evenings when the altitude makes everything a little more honest than it would be at sea level, the things underneath the administration. She writes back with the same combination of the practical and the personal, and her letters are among the things you read most carefully of everything that arrives from Mexico.</p>
+    <p>In this letter you tell her about Martín-Viracocha. You tell her directly, in full, because that is the only way to tell her things, because she is the kind of person who can be managed or deceived once and never again, and you made a decision on your wedding night that the marriage would be built on the actual terms rather than the performed ones.</p>
+    <p>Her reply arrives six weeks later. It is three pages. The first page is administrative — updates on Martín Quauhtli's education, the status of the land grants, a territorial dispute in the east that Cuitláhuac's administration has handled correctly but that she wants you to know about. The second page is personal in the register that is distinctly Isabel's — specific, clear, without performance of feeling but not without feeling, the way she approaches everything she decides to approach honestly. The third page is one sentence:</p>
+    <p><em>He will need to know his brother when the time comes, and I will make sure Martín Quauhtli is ready to know him.</em></p>
+    <p>You fold the letter and put it in your coat pocket and you go back to work.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Forty-Seven ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 47 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Forty-Seven</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">What Pizarro Keeps</h2>
+    <p class="ch-loc"><strong>Peru · The years of administration</strong> · 1526–1530</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-blood">The Partnership</span>
+    <p>Francisco Pizarro is a harder man than you and a simpler one, and the combination makes him both easier to work with and more dangerous, because hard simple men are predictable right up until the moment when the simplicity they have organized their lives around is challenged, and then they become the least predictable thing available.</p>
+    <p>The partnership works for four years because the terms of it are clear and the enforcement mechanisms are real — your legal authority as Governor of New Spain gives you oversight of Peruvian operations that Pizarro's commission alone would not provide, and Atahualpa's cooperation creates a stability that Pizarro's force alone could never have achieved, and the silver coming out of Potosí is enough for everyone, which is the condition under which most partnerships survive. He gets his credit. The histories will record him as the conqueror of Peru, and in the specific sense that he led the expedition and planted the flag and stood in the square at Cajamarca, this is true. That the Cajamarca meeting produced negotiation rather than massacre, that Atahualpa lives rather than dies, that the Inca administrative system continues to function rather than collapsing into the chaos that took decades to resolve in another timeline — these details will be attributed to the partnership, which is accurate, and to your influence specifically, which will be minimized in the official record because minimizing it serves Pizarro's narrative, and you have decided that Pizarro's narrative is the price you pay for the outcome.</p>
+    <p>The partnership fractures in 1530, as you knew it eventually would, over the question of the Huancavelica mercury operation. Pizarro wants to run it the way he would run any extraction enterprise — maximum output, minimum cost, the specific colonial logic that treats human capacity as a resource to be consumed rather than maintained. You have been preventing this through administrative mechanisms for three years, and in 1530 he finds a legal path around one of those mechanisms that your lawyers spend two weeks trying to close.</p>
+    <p>You go to see him in person. He is in Lima, which he has built on the coast in defiance of your advice — you told him the coast was an earthquake risk and that the highland site he was originally considering was better, and he built on the coast anyway because he is a man who makes decisions based on what he can see and the coast has a good harbor and the highland does not — and you find him in the administrative offices of his new capital with the specific quality of a man who has been expecting a confrontation and has been rehearsing his positions.</p>
+    <p>You sit down across from him and you say: "I need you to leave Huancavelica alone."</p>
+    <p>"The operation—"</p>
+    <p>"The operation under your preferred management will kill three hundred workers in the first year," you say. "I know this because I have run the numbers on the ventilation design you are proposing and the shift lengths you are proposing and the provision arrangements you are proposing, and three hundred workers in the first year is the result." You look at him. "And then you will not have three hundred workers in the second year."</p>
+    <p>He is quiet. He has learned, over four years of working with you, that when you cite specific numbers you have done the calculation, and that your calculations are reliable in a way that is faintly unsettling even to him.</p>
+    <p>"The terms of our partnership," he says, "give me operational authority over the mercury—"</p>
+    <p>"The terms of our partnership give you operational authority within the standards framework," you say. "Which I wrote." A pause. "Francisco. I am not trying to take this from you. I am trying to keep it viable long enough for both of us to benefit from it for decades rather than years. The mine that kills its workforce in five years produces less total silver than the mine that maintains its workforce for thirty. That is the complete argument."</p>
+    <p>A long silence. Outside, Lima is being built — the sound of it constant, the specific constructive noise of a city in the early stages of deciding what it will be.</p>
+    <p>"You always have the complete argument," he says, and in his voice there is something that is not quite resentment and not quite respect but contains elements of both — the feeling of a man who has been working next to someone demonstrably more capable than him for four years and who has managed this by getting the credit while the capable one gets the outcomes.</p>
+    <p>"Francisco," you say, and this time you say it differently — not the register of negotiation but the register of something more honest, the register you use when you have decided that what the situation requires is the person rather than the position. "In twenty years, when this operation is still running and the workers are still alive and the silver is still coming out and Peru is still governable — that is when the partnership pays off. Not now. Now is expensive. I know it is expensive. But I have done this before and I know what the bill looks like when you do not pay now and pay later instead, and later is much worse."</p>
+    <p>He looks at you for a long moment. Then he looks out the window at his city being built. "You have done this before," he says slowly. "Mexico."</p>
+    <p>"Mexico," you say.</p>
+    <p>"Which is still standing."</p>
+    <p>"Which is still standing."</p>
+    <p>He is quiet. Then: "All right," he says. The same words Sandoval said on a ship in the Caribbean eleven years ago, in the same register — the words of a man shelving a question he has decided is less important than the direction of travel.</p>
+    <p>You leave Lima the following week. The Huancavelica operation continues under the standards framework. The silver continues to come out of Potosí at a rate that makes the royal fifth alone sufficient to fund most of Charles's European operations. The partnership holds, imperfectly, with ongoing friction and ongoing negotiation, for another five years before you return to Mexico and leave Peru to Pizarro's direct administration — which is not ideal, and which you spend three years building institutional safeguards against before you go, and which produces the less-bad version of the outcomes rather than the good version, which is the best available result when you cannot be in two places at once and cannot be everywhere forever.</p>
+    <p>You are one person wearing a borrowed body. You have always been one person. The reach of one person, however well-prepared, has limits, and the limits are real, and accepting them is not defeat — it is the necessary condition for doing anything at all rather than being paralyzed by the gap between what you could do with infinite resources and what you can actually do with the resources available.</p>
+    <p>The margins. Always the margins. But the margins are where people live.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Forty-Eight ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 48 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Forty-Eight</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Return</h2>
+    <p class="ch-loc"><strong>The Pacific · Mexico City</strong> · 1532</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">Coming Home</span>
+    <p>You sail north in ships that know the Pacific now — your ships and the ones modeled on them, a small fleet that has made this passage enough times to have mapped the currents and the weather patterns and the specific behaviors of the ocean at different seasons. The journey takes three weeks and you spend the first week in the particular decompression of a person who has been operating at full capacity for seven years and has been given the ocean as a space in which nothing is required of them except to be present.</p>
+    <p>You are forty-seven years old in a body that was thirty-three when you inherited it, which means the body is fifty-one by its own count and carries the evidence of that count in the ways that bodies carry evidence — the specific ache in the left knee that has been present since the highland campaign in Peru, the gray that has appeared in the hair at the temples over the last three years, the way the eyes take slightly longer to adjust to low light than they used to. The body is slowing in the incremental way of bodies that have been working hard for a long time, and you observe this with something between neutral acceptance and mild concern, because the work is not finished and the body is the instrument through which the work gets done, and instruments require maintenance.</p>
+    <p>Sandoval is on the dock when you arrive in Veracruz. He looks exactly like himself — no older in the meaningful way, which is to say no less steady, no less present, no less the person who has been holding the structure together in your absence with the same reliable efficiency he has brought to everything for fourteen years. He looks at you when you come down the gangplank and he does his characteristic assessment — head to foot, nothing missed — and then he says: "You lost weight."</p>
+    <p>"The altitude," you say.</p>
+    <p>"Still," he says. "Eat something."</p>
+    <p>This is Sandoval's version of a welcome home, and you receive it as the warmth it is.</p>
+    <p>The road from Veracruz to Mexico City takes three days and you know every part of it now — every village, every ridge, every place where the jungle gives way to highland scrub and the air changes quality and the specific smell of the Valley of Mexico begins to be present in the wind. You know this road the way you know very few things in this borrowed life, not from study but from repetition, from having traveled it so many times in both directions that it has become the physical equivalent of a familiar sentence, something the body knows and moves through without conscious reference.</p>
+    <p>The city. The city from the pass above the valley, which is where you always see it first coming from the east, which has been the first view of it for thirteen years now, which never fails to do the thing it always does — the specific arrest of breath, the recalibration of scale, the reminder that you are approaching something that has no equivalent anywhere in the world you came from or this one.</p>
+    <p>It is larger than when you arrived. This is the first observable difference — the city has been growing in the decade since the epidemic, growing with the specific determination of something that was told it could be destroyed and decided against it, growing in all directions from the island core into the lakeshore and up the hillsides and along the causeways that have been widened and extended, growing in population and in the architectural ambition that population generates. The cathedral is finished — the one beside the great temple rather than on top of it, the doubled skyline that was your specific insistence — and its towers are visible from the pass, white against the blue, rising beside the older red stone of the temple pyramids in the combination that is Tenochtitlan's specific gift to the world's skylines, the most eloquent argument for the idea that two things can occupy the same space without either of them ceasing to be what it is.</p>
+    <p>You come down from the pass in the early afternoon and the valley rises around you and the city comes toward you across the lake, and you ride the causeway for the last time with Sandoval at your left shoulder and the lake silver on both sides, and you arrive at the gate of the palace that was Axayacatl's palace and is now simply yours — not because you own it in the sense of possession but because you have lived here and loved here and worked here and buried people here and planted a garden here and watched the stars from its garden more times than you can count, which is the only ownership that has ever meant anything.</p>
+    <p>Isabel is at the gate.</p>
+    <p>She is thirty years old and she has been governing New Spain for seven years in your absence and the governing shows in the way that competence shows in people who have been trusted with it long enough — not as hardness but as clarity, as a quality of directness in the eyes that comes from having made real decisions with real consequences and having found you are equal to them. She looks at you across the courtyard and she does what she always does, which is assess completely and quickly and then proceed.</p>
+    <p>"You're thinner," she says.</p>
+    <p>"The altitude," you say.</p>
+    <p>"Sandoval said the same thing," she says. "Come inside." And then, because she is Isabel and Isabel does not soften things that don't require softening or harden things that don't require hardening: "I am glad you are back."</p>
+    <p>In the garden, which is the same garden — the same jacaranda tree, now enormous, the same water basin, the same stone benches — your son Martín Quauhtli is sitting with his tutors, being tested in Latin. He is ten years old and he looks up when you arrive and he gives you the look of a ten-year-old whose father has been gone for seven years and who is not entirely sure what the appropriate response is and who decides, after a moment of visible calculation, that the appropriate response is to stand up and walk across the garden and hit you in the stomach with a hug of the specific intensity of a child who has been saving something up for a very long time.</p>
+    <p>You hold him for a long time, longer than a ten-year-old with any dignity would normally allow, and he allows it, because he has also been doing the calculation about what this moment requires and has determined that dignity can wait.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Forty-Nine ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 49 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Forty-Nine</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Last Evening Report</h2>
+    <p class="ch-loc"><strong>Mexico City — the garden</strong> · 1533</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">Malintzin</span>
+    <p>The evening reports have continued for fifteen years, which is longer than most institutions last and longer than most relationships survive, and they have changed in the way that things of long duration change — not in their essential nature but in their texture, in the layered density of what a single sentence can carry when it is spoken between people who have fifteen years of shared context to draw on.</p>
+    <p>She is thirty-three years old, which is the age you were when you opened Hernán's eyes in Cuba and looked at your new hands for the first time. She has a son now — Diego, her son with Juan Jaramillo, who is four years old and who has her quality of complete attention applied to whatever is currently in front of him, which is currently a lizard on the garden wall that he is regarding with the solemn interest of a small scientist. She has land in her own name, confirmed by royal grant through the advocacy you conducted without telling her you were conducting it, because she would have refused it on the grounds that it was charity and it was not charity, it was long overdue recognition of what she contributed to everything that stands. She found out three months after the grant was confirmed, and she said nothing to you about it for two days, and then she said: "The Salamanca texts strike again," and that was the whole of the conversation, which was exactly the right length for it.</p>
+    <p>Juan Jaramillo died last year — a fever, swift, the kind of death that takes good people with no dramatic justification and leaves the living with the specific bewilderment of loss that comes without warning. She grieved privately, in the way she does everything private, and you did not intrude on it, and three months later she appeared at the evening report as she always appeared, and you gave her the report and she told you what you had missed, and that was also exactly the right length for what it was.</p>
+    <p>Tonight the garden is the way the garden is in late autumn — the jacaranda has dropped its leaves and the bare branches are the specific elegant calligraphy of a thing that is fully itself in every season, the water basin reflecting a sky that is clear and cold, the city around you settling into its evening sounds. Diego has been taken inside by his nurse. Martín Quauhtli has been at his lessons until an hour ago and is now presumably asleep, though experience suggests he is probably not asleep and is probably reading the Latin texts he keeps under his mattress as if Cicero is contraband.</p>
+    <p>You go through the week's developments — the administrative questions, the ongoing negotiation with the new viceroy's office, which is an institution you have been managing with the specific care of someone who knows its arrival was inevitable and has spent five years building the legal architecture that makes your position within it secure without being threatening. The viceroy is not you. The viceroy was always going to come. The question was always whether he arrived to find a functioning system that needed his oversight or a power vacuum that needed his intervention, and you have spent five years ensuring it is the former.</p>
+    <p>When the report is done there is the usual silence — the transition silence, the one that separates the professional from whatever comes after it. Tonight the silence is slightly different in quality. Not weighted exactly. Something else.</p>
+    <p>"You are going to be all right," Malintzin says. Not as a question.</p>
+    <p>You look at her. "What do you mean."</p>
+    <p>"The viceroy," she says. "The transition. The — letting go of the parts that cannot be held forever." She is looking at the water basin, at the reflected sky. "I have been watching you think about it for a year. You are going to be all right."</p>
+    <p>"Are you telling me or asking me," you say.</p>
+    <p>"Telling," she says. "You are always all right. You do not enjoy it, but you are always all right."</p>
+    <p>You sit with this for a moment. "Is that what you see."</p>
+    <p>"It is what I have always seen," she says. "A man who adapts. Not because he is flexible — you are not flexible, you are quite stubborn — but because you are honest. You look at what is actually there rather than what you wish were there, and then you work with what is actually there." She looks at you briefly. "It is the most useful quality a person can have and the most exhausting one to live with."</p>
+    <p>"For them or for me," you say.</p>
+    <p>"Both," she says, with the exact quality of precision she has always brought to assessments she has thought about carefully and means completely.</p>
+    <p>A long silence. The garden breathes. The city breathes around the garden.</p>
+    <p>"Do you remember," she says, "the first evening report. The coastal march. The fire and the wine and your terrible Nahuatl."</p>
+    <p>"My marginally improved terrible Nahuatl," you say.</p>
+    <p>"Marginally improved," she agrees, and there is the laugh — the same laugh from the beach at Tabasco, from the first evening on the highland march, from a hundred fires in a dozen places across two continents, genuine and slightly surprised and completely unguarded, the laugh that is hers and only hers and that you have been cataloguing without permission for fifteen years.</p>
+    <p>"The world is always ending and always beginning," you say, quoting her mother's words back to her, which you have been carrying in the palace since the night she told you them.</p>
+    <p>She looks at you. The surprise is real — she did not know you had kept those words. "You remembered that."</p>
+    <p>"I remember everything you tell me," you say. "That was the agreement. You teach, I learn."</p>
+    <p>She is quiet for a moment. Then: "You have learned," she says, and in her voice is the fullness of fifteen years compressed into four syllables, the specific weight of something that has been assessed over a very long time and found, on balance, to have been worth the assessing.</p>
+    <p>"I had a good teacher," you say.</p>
+    <p>She stands. She smooths her skirt with the gesture she always makes when she is moving from one mode to another — the tiny physical punctuation that marks the end of something. She is about to say good night. She has said good night a thousand times in this garden in this particular way. You know what it looks like.</p>
+    <p>But she stops.</p>
+    <p>She stands with her back to you for a moment, and she says something she has not said in fifteen years of evening reports and corrected case endings and cups of wine by fires in a dozen places. She says it quietly, not turning around, in the specific register of someone saying a thing that has been exactly true for a very long time and has simply never been said out loud before, and saying it now because now is the last good time to say it, because after now the city will change and the administration will change and the evening reports will eventually stop, and some things should be said before they stop.</p>
+    <p>She says: "I have been glad you were here. In this world. In this life. Whatever you are and wherever you came from — I have been glad."</p>
+    <p>You do not say anything. There is nothing to say that would be equal to this. You sit in the garden and you receive it with everything you have, and you hold it the way you hold the things that cannot be returned in kind but that should be acknowledged with the full weight of their arrival, and the garden is very quiet, and the city breathes around you, and after a moment she walks back toward the palace and you hear her footsteps and then you don't, and the garden is yours and the night is yours and you sit in it with the specific fullness of a person who has been given something they cannot repay and has decided to spend the rest of their life trying.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Fifty ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 50 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Fifty</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Letter in the Garden</h2>
+    <p class="ch-loc"><strong>Mexico City</strong> · April, 1535</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-gold">The End and the Beginning</span>
+    <p>The letter from Charles arrives on a Tuesday in April when the jacaranda is in full bloom — those impossible purple flowers that fall in a carpet across the garden stones every spring, that collect in the water basin and float there for three days before the wind takes them, that are the most extravagant and most unnecessary thing the tree does and also the most beautiful. You are sitting under it when the courier brings the letter, and a flower falls into your lap as you break the seal, which is either meaningless or the most appropriate thing the universe has arranged today, and you have been in this century long enough to let it be both.</p>
+    <p>The letter is six pages in the royal hand and its formal language covers the following: the Marquessate of the Valley of Oaxaca, confirmed in perpetuity with the largest land grant in the history of New Spain. The mining rights at Zacatecas, Guanajuato, and the Peruvian operations, formalized in the specific legal language that will protect them from administrative challenge for at least a generation. The confirmation of Tlaxcala's permanent tribute exemption, exactly as promised to a blind man in a stone hall seventeen years ago, sealed with the royal stamp and therefore real. A personal commendation from Charles that is warm in a way that royal letters rarely are, warm in the specific way of a young man — he is thirty-five now, no longer the nineteen-year-old emperor you wrote to from Cuba — who has been receiving extraordinary gifts and extraordinary revenues from the same source for sixteen years and has developed something that might, in a different context, be called gratitude.</p>
+    <p>And at the bottom, in a postscript in the royal hand — the same device you used in that first letter to make a thing look spontaneous that was carefully placed — a single question: <em>We are informed by three separate sources that the hospitals you have established in the capital have reduced mortality from infected wounds by a measure that our own physicians find difficult to credit. We would ask that you send us the relevant texts from which this knowledge derives.</em></p>
+    <p>The Salamanca texts. Lost, unfortunately, in a fire.</p>
+    <p>You fold the letter. You hold it for a moment, feeling its weight — the literal weight of six pages of paper in the afternoon light, and the other weight, the accumulated weight of sixteen years and two continents and the specific cost of trying to build something better than what would have been built without you. You think about what you have managed and what you have not managed. You think about the forty-three people who died in the Toxcatl incident and the thousands who did not die in the epidemic because of the protocols and the thousands who lived in mines that were not killing them on schedule. You think about Moctezuma and his three-hour conversations about fiscal policy and Xicotencatl the Elder and his dried marigold and Citlali and her question about what slows the disease rather than what stops it. You think about Rodrigo with his boiled instruments and Hans Bauer with his mountain. You think about Sandoval's <em>all right</em> on a ship in the Caribbean, which is the most useful thing anyone has ever said to you in any world.</p>
+    <p>You think about the evening reports. You think about the laugh that changes the quality of light in a garden.</p>
+    <p>You think about Isabel reading the letter about Martín-Viracocha and writing back one sentence: <em>He will need to know his brother.</em></p>
+    <p>You think about Martín Quauhtli, who is thirteen now and is currently somewhere in the palace engaged in the specific project of becoming himself, which is the only project that matters and the one you can help least with, and you think about Martín-Viracocha in Cusco growing up in the Inca capital with Qori Wayra, who is writing him into both of his worlds with the same patient intelligence she brings to everything. You think about the letter that will arrive from Martín Quauhtli in forty years, when he is a man and you are gone, addressed to a brother he has known only through correspondence, saying something about their father that the father will not be alive to read. You do not know what the letter will say. You cannot read that far ahead even with everything you have carried. You hope it says something good. You have spent sixteen years trying to deserve something good.</p>
+    <p>The jacaranda drops another flower into your lap.</p>
+    <p>Sandoval appears in the garden doorway with the afternoon administrative reports, which is exactly the right thing for Sandoval to do at this moment, because Sandoval has always known the difference between the moment that needs to be left alone and the moment that needs to be interrupted by work, and you are a person who needs to be interrupted by work, because work is what you are, and the letter in your hand has given you the formal recognition that makes the work permanent and protected and safe from the specific administrative vulnerabilities that you have been managing around for sixteen years.</p>
+    <p>"Well?" he says, meaning: what does it say.</p>
+    <p>You hold up the letter. "The marquessate," you say. "The mining rights. Tlaxcala's exemption confirmed."</p>
+    <p>He nods once, the nod that means he has received the information and processed it and filed it and is ready for the next thing. Then he says: "Are you going to sit in the garden all afternoon or are you going to come sign the customs schedule."</p>
+    <p>"I'm going to sit in the garden for ten more minutes," you say, "and then I'm going to come sign the customs schedule."</p>
+    <p>"Ten minutes," he says, as if establishing a contract, and goes back inside.</p>
+    <p>Ten minutes. You sit in the garden and you look at the jacaranda tree that Isabel planted thirteen years ago and that is now enormous, that flowers every April in this specific impossible purple, that drops its flowers on the stone and in the water and into the laps of people sitting beneath it without asking whether this is convenient. You look at the water basin and the sky reflected in it. You look at the wall of the palace, the old stone of Axayacatl's palace reinforced and extended and added to over sixteen years until it is something that contains its history in its surface — here is the original wall, and here is the repair from the epidemic year, and here is the extension from the year Martín was born, the whole of it a palimpsest of everything that has happened in this place, readable by anyone who knows how to look.</p>
+    <p>You have been here for seventeen years. You came in a body that was not yours with knowledge that was not supposed to exist in this century, and you have been spending both of those things — the body and the knowledge — as carefully as you could manage in the direction of outcomes that were better than the ones you read about, and you have not always managed it well and you have never managed it perfectly and there are things you could not change that you carry with you every day and will carry until this borrowed body finally stops borrowing.</p>
+    <p>You are fifty years old in a body that belongs to a dead man, in a century that is not yours, and the afternoon light is extraordinary.</p>
+    <p>The jacaranda drops another flower. You look at it — small, purple, perfect, having no idea it is purple or perfect or that anyone is watching — and you think about the fact that in six hundred years the descendants of Martín Quauhtli and Martín-Viracocha will be living in cities that exist because of decisions made in this garden and in a hundred other gardens and on a hundred other roads and in the margins between every outcome that happened and every outcome that might have, and they will not know your name, most of them, or if they know it they will know the wrong version of it — the version that belongs to the dead man whose body you have been wearing — and this is correct. The work was never meant to produce your name. The work was meant to produce the outcomes. And the outcomes are sitting in the palace being tutored in Latin and Nahuatl and Quechua, and they are in Cusco learning to speak to their father's world, and they are in the preserved skyline of a city that was supposed to be rubble and is instead a doubled monument to the idea that two things can exist in the same space without either of them ceasing to be what it is.</p>
+    <p>You stand. You brush the jacaranda flowers from your coat. You put the letter from Charles in your pocket, close to the heart of this body that was never yours, that you have worn now for seventeen years until it fits, until it is the only body you remember having, until the life in it is the only life you are living and the only life that matters.</p>
+    <p>You walk back into the palace. Sandoval is waiting with the customs schedule. Martín Quauhtli is somewhere being thirteen. Isabel is in her rooms managing the eastern land dispute. Malintzin is — Malintzin is wherever Malintzin is, doing whatever work the day has required of her, which is always exactly the right work, which has always been the right work, which will continue to be the right work long after this particular evening, and you are glad of it, you are more glad of it than of anything.</p>
+    <p>You take the customs schedule from Sandoval and you sit down at the desk and you begin to read it, and outside the garden the jacaranda continues its annual excess, dropping its flowers on the stone in the afternoon light, and the city continues its particular breathing, and the lake holds the sky in its flat silver surface, and the mountain in the Andes holds its silver in the dark, and two boys in two cities carry the blood of everything you tried to build in the compositions of their lives, growing toward futures you cannot see, carrying forward the weight of a world you tried to make slightly less terrible than the one you found, in the specific and imperfect and finally sufficient way of people who do what they can with what they have in the time they have to do it.</p>
+    <p>The borrowed sun moves overhead in its ancient arc.</p>
+    <p>The work continues.</p>
+  </div>
+</article>
+
+</main>
+
+<!-- ── FINALE SECTION ── -->
+<div id="finale">
+
+  <div class="finale-rule"></div>
+
+  <div class="finale-epigraph">
+    <p>Some histories remember what happened.</p>
+    <p>Others remember what could have.</p>
+    <p>The best ones remember both.</p>
+    <br>
+    <cite>— Anonymous, found written in the margin of a copy of Bernal Díaz's <em>True History</em>, undated</cite>
+  </div>
+
+  <div class="finale-rule"></div>
+
+  <span class="cast-title">What Became of Them</span>
+
+  <div class="cast-entry">
+    <span class="cast-name">Malintzin<br><em>Marina</em></span>
+    <span class="cast-fate">Lived to 1551. Her son Diego Jaramillo became one of the first colonial administrators in New Spain to speak three indigenous languages fluently. She continued the evening reports until 1540, when the viceroy's administration absorbed the functions they served. She outlived that administration. She outlived most things.</span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">Gonzalo de Sandoval</span>
+    <span class="cast-fate">Died of fever in Spain in 1528, on his only return voyage, having spent nine years holding things together so that someone else could go build them. He was forty-one years old. He died in the same matter-of-fact register he lived in. The administration of New Spain noticed his absence for a decade.</span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">Isabel<br><em>Tecuichpotzin</em></span>
+    <span class="cast-fate">Governed New Spain's indigenous land holdings for forty years. Outlived her husband and three successive colonial administrators. Died in 1550 with her lands intact, her legal rights confirmed, and her son Martín Quauhtli serving as her deputy in the final decade of her governance. She never once described herself as conquered.</span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">Martín Quauhtli</span>
+    <span class="cast-fate">Became the first colonial governor of New Spain with Aztec imperial blood, appointed 1558. Spoke Latin, Nahuatl, Quechua, and Spanish with equal fluency. Wrote a history of the conquest in Nahuatl that was more accurate than any Spanish account and was suppressed for two hundred years. It survived.</span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">Martín-Viracocha</span>
+    <span class="cast-fate">Met his brother for the first time in 1550, in Mexico City, at a meeting that Martín Quauhtli's letter described as: <em>like recognizing a face you have seen only in a mirror held at the wrong angle.</em> Became the primary liaison between the Inca administrative remnant and the Spanish colonial government. His descendants include a president of the republic and three poets whose names you would recognize.</span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">Xicotencatl the Younger</span>
+    <span class="cast-fate">Died in 1545, in Tlaxcala, of old age, which is not what the histories predicted for him and which he treated with the same suspicious competence he brought to everything else. His father's treaty was honored. He never entirely trusted the Spanish. He was right not to, and right to honor the treaty anyway. Both things were true and he carried them both.</span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">Rodrigo de Cáceres</span>
+    <span class="cast-fate">Founded the first hospital in New Spain in 1522. Trained thirty-seven physicians before his death in 1544, including Citlali, who ran the hospital for twenty years after him and whose methods spread through the indigenous medical network to become the standard of care across central Mexico. He died having completely revised his opinions about Galen.</span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">Citlali</span>
+    <span class="cast-fate">Her name was not recorded in any Spanish administrative document. It was recorded in the indigenous pictographic histories, which is where the real record of this century lives. She trained two hundred healers before her death in 1570. The protocols she distributed during the epidemic of 1520 are estimated, by historians who found the pictographic records in the twentieth century, to have saved between forty and sixty thousand lives. She would have said: <em>some. Enough.</em></span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">Atahualpa</span>
+    <span class="cast-fate">Governed the northern Inca territories as Sapa Inca until his death in 1545, when the disease that had already killed so many finally found him. His civil war with Huascar ended with Huascar's confinement rather than his execution, which Atahualpa described to the end of his life as either the wisest or the most sentimental thing he had ever done. He never decided which.</span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">Hans Bauer</span>
+    <span class="cast-fate">Worked Potosí for eighteen years, implementing the ventilation systems and the worker rotation protocols that reduced the first-decade mortality rate from the historical ninety percent to forty-three percent. He returned to Tyrol in 1545 with enough silver to build a library, which he did, which he named after the ancient texts no one could find. He knew what he was naming it after.</span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">Pedro de Alvarado</span>
+    <span class="cast-fate">Lived to 1541. Was everything he always was — brave, impulsive, occasionally brilliant, occasionally catastrophic. Died in a different campaign, in Guadalajara, having been kept away from situations he would have made worse in fourteen years of specific placement by a man who understood him better than he understood himself. He died in battle, which is what he always wanted.</span>
+  </div>
+
+  <div class="cast-entry">
+    <span class="cast-name">The City</span>
+    <span class="cast-fate">Still standing. Both of them.</span>
+  </div>
+
+  <div class="finale-rule"></div>
+
+  <div class="final-words">
+    <span class="final-orn">✦ &nbsp; ✦ &nbsp; ✦</span>
+    <h2 class="final-title-text">The Borrowed Sun</h2>
+    <p class="final-sub">A novel in five parts about a man who entered history and refused to leave it as he found it, and the people who made that refusal possible, and the city that held.</p>
+    <p class="final-date">
+      Cuba &nbsp;·&nbsp; Mexico &nbsp;·&nbsp; Peru<br>
+      1518 — 1535<br>
+      &nbsp;<br>
+      ✦
+    </p>
+  </div>
+
+</div>
+
+<script>
+  const all = document.querySelectorAll('.chapter, #finale, .cast-entry');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.04 });
+  all.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

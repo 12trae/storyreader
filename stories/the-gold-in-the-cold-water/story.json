@@ -1,0 +1,37 @@
+{
+  "title": "The Gold in the Cold Water",
+  "genre": "Historical fiction · Alternate history",
+  "status": "3 books available",
+  "description": "Being the private account of a boy who woke in Colchis with a stranger's memories and his own. Includes The Names Under the Rock and The Whole Board.",
+  "symbol": "✦",
+  "theme": {
+    "bg": "#0a1418",
+    "panel": "#142a32",
+    "ink": "#e6ddd0",
+    "dim": "#b3a998",
+    "accent": "#e8c877",
+    "glow": "#225866",
+    "glow2": "#554027",
+    "glass": "#142a32dc"
+  },
+  "legacy": [
+    {
+      "file": "cold-water.txt",
+      "format": "diary",
+      "expected": 20,
+      "group": "Book I — The Gold in the Cold Water"
+    },
+    {
+      "file": "names-under-rock.txt",
+      "format": "diary",
+      "expected": 20,
+      "group": "Book II — The Names Under the Rock"
+    },
+    {
+      "file": "whole-board.txt",
+      "format": "diary",
+      "expected": 20,
+      "group": "Book III — The Whole Board"
+    }
+  ]
+}

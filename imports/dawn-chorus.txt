@@ -1,0 +1,866 @@
+const CHAPTERS = [
+  {
+    n:1, month:"September", title:"The Long Way Round", available:true,
+    html:`
+      <p><em>I should say now, before any of this starts, that I don't come out of it well. Not in this chapter, not in most of the ones after it. If you're after a version of me that had it figured out, you're a few years early, that fella doesn't show up in this story. What you get instead is twenty-three, September, and a version of myself I still recognise when I catch my own eye in a dark window, which is more often than I'd like.</em></p>
+      <p><em>Right. Fox and Anchor. Thursday.</em></p>
+      <p>Killian had a theory that the last hour of a night out was the only honest one. Everyone had stopped performing by then. The lads who'd spent the first two hours doing bits for each other had gone quiet, gone soft round the eyes, and the ones still talking were only talking because silence felt like admitting something.</p>
+      <p>He was twenty-three and he'd built his whole week around getting to that hour.</p>
+      <p><em>I want to be clear I believed that theory completely. Full conviction. I'd have argued you into the ground over it. Took me a good while to work out the last hour isn't honest at all. It's just tired, and tired looks a lot like honest if you're squinting and you want it to.</em></p>
+      <p>The Fox and Anchor on a Thursday wasn't much to look at. Sticky floor by the bar, a jukebox that only had about forty songs anyone ever actually played, a landlord called Baz who'd stopped asking anyone for ID around eleven because by then it didn't matter who was still standing. Killian liked it because nobody there wanted anything from him except for him to buy the next round or not, and either was fine.</p>
+      <p>"You're doing the thing," Callum said, not looking up from his pint.</p>
+      <p>"What thing."</p>
+      <p>"The thing where you go quiet and stare at the door like it owes you money."</p>
+      <p>Killian had been staring at the door. He hadn't clocked it as a thing he did until Callum said it out loud, and now he could feel himself doing it, which made it worse, the way scratching an itch on purpose feels different to scratching one you didn't notice.</p>
+      <p>"I'm not staring at the door."</p>
+      <p>"You've necked that pint staring at the door."</p>
+      <p>He had. He put the empty glass down harder than he meant to, and the couple at the next table glanced over and then very deliberately didn't look again. Killian lit a cigarette instead of answering. A cigarette bought you a good fifteen seconds of not having to say anything, and fifteen seconds was usually enough for Callum to lose interest and go back to his phone.</p>
+      <p><em>Callum clocked it before I did, most weeks. He'll come up a lot in this. He's still around now, which is more than I can say for some of the people in this story, and I don't say that to be dramatic. I mean it plainly. Some people you lose on purpose and some you just lose, and it takes years to know which was which.</em></p>
+      <p>Outside, September was doing that thing where it couldn't decide if it was still summer. Warm enough at nine that Killian had left the jacket on the back of his chair, cold enough by midnight that he'd want it and it wouldn't be there. It was his brother's jacket, technically. Aaron had left it behind when he'd moved to Leeds for the job that turned into the girlfriend that turned into the house that turned into Aaron not really coming back except at Christmas. Killian had taken the jacket the way you take custody of a dog nobody else wants, out of guilt mostly, and then it just becomes yours.</p>
+      <p>Ellie showed up around ten, the way she always did, like she'd been standing just out of frame the whole time waiting for her cue.</p>
+      <p>"You look like you've been having a terrible time," she said, dropping into the chair next to him without asking if it was free.</p>
+      <p>"I've been having a brilliant time."</p>
+      <p>"You've got your staring-at-the-door face on."</p>
+      <p><em>Here's the bit I have to be honest about, looking back. I want to tell you Ellie was the innocent one and I was the fool mooning after something that was never on offer, and mostly that's true. But I made choices in the middle of that arrangement I wouldn't stand behind now. Not this month. Later. I'll get to it when we get to it.</em></p>
+      <p>She stole his cigarette, took one drag, gave it back like it was the most natural transaction in the world, and Killian felt the small, stupid lift in his chest that he felt every single time she did something like that, and hated himself a little for feeling it, because he knew exactly what it was and exactly where it went.</p>
+      <p>Nowhere. It went nowhere. That was the whole shape of it.</p>
+      <p>Ellie worked at a solicitor's during the day doing something with property law she described, every time, as "unbelievably boring, ask me literally anything else," and at night she was out four times a week minimum. She had a boyfriend in Bristol that everyone knew about and nobody mentioned, an arrangement so open it had stopped being a secret and become furniture.</p>
+      <p>Killian was not the boyfriend in Bristol. Killian was the bit where she sat close enough that their knees touched and stole his cigarettes and told him things she said she didn't tell anyone else, and then at half past midnight she'd get a taxi home alone, and he'd stand outside the pub and watch the taxi go and feel the whole thing collapse in on itself like a tent with the pole pulled out.</p>
+      <p>"You're doing it now as well," Callum said. "The thing where you watch her go and then look like someone's died."</p>
+      <p>"Nobody's died."</p>
+      <p>"I know. That's what makes it worse."</p>
+      <hr/>
+      <p>They ended up at Priya's after last orders. Priya's flat above the chippy on Cardigan Street, six or seven of them crammed into a living room built for four, someone's speaker playing the kind of music that made Killian's chest do something complicated. Not sad exactly. Homesick, for a home that didn't exist yet.</p>
+      <p>He was on the second can, sitting on the arm of a sofa, when he noticed the window had gone that particular shade of grey-blue that meant the sky had started deciding something without asking anyone in the room.</p>
+      <p><em>This next part I've never explained properly to anyone who wasn't there for it, and half the people who were there thought I was being dramatic, or precious, or hungover in advance. I wasn't. It's just a thing I've had as long as I can remember having feelings about time at all, and the easiest way I can put it is this.</em></p>
+      <p>It wasn't the sun. He'd worked that much out for himself, lying awake turning it over more times than he'd admit. Some day next week he'd be up at eleven in the morning, sun blazing, and feel nothing but pleasantly warm. It was specifically this sun. The one that arrived while he was still out. The one that meant the night had beaten him, had gone on longer than he had anything left to give it, and now here it was, coming up anyway, indifferent, lighting up a room full of people who'd stopped being fun about forty minutes ago and hadn't noticed yet.</p>
+      <p>Every time the sky did that colour he heard the same sentence in his head, flat and unimpressed: <em style="display:inline;border:none;padding:0;">that's another one gone, then.</em></p>
+      <p>"You off?" Ellie asked, from somewhere near the window, and he realised he'd already got one arm in the jacket.</p>
+      <p>"Yeah. Early start."</p>
+      <p>It wasn't true. He had a 9-to-5 at the warehouse that didn't care what time he showed up so long as he showed up. He'd learned a long time ago that "early start" was a lie nobody questioned, whereas "I get weird about sunrise" was a lie nobody would let him get away with.</p>
+      <p>"You always do this," she said, not unkindly. "Vanish right when it's getting good."</p>
+      <p>"That's when it stops being good, though. That's the bit where everyone's pretending it's still good."</p>
+      <p>She looked at him for a second longer than the conversation needed, like she was deciding whether to say something real, and then the moment passed the way it always did.</p>
+      <hr/>
+      <p>The walk back took him over the canal bridge, and that was always the worst part, because the bridge had a clear view east and the sky was doing the full performance. A low band of orange-pink under grey, the kind of colour people would stop and photograph if they'd woken up early for it on purpose, instead of stumbling into it backward, unwashed, a cigarette going stale in the corner of his mouth.</p>
+      <p>He stopped in the middle of the bridge anyway. He always told himself he wouldn't and always did.</p>
+      <p>"That's another one gone, then," he said, out loud, to nobody, because it was 6 a.m. and the only thing listening was the water.</p>
+      <p><em>I want to say I knew, standing there, that I'd get better at this. I didn't. I want to say I could see the fights coming, the ones I started, the ones I deserved to lose. I couldn't see any of it. All I had that morning was the cold and the guilt and a girl who wasn't going to text back, and twenty-three years of thinking that was just what a life was supposed to feel like at six in the morning.</em></p>
+      <p><em>It wasn't. It took me a long time and a few people I hurt to work that out. But that's later. This bit's still just the beginning.</em></p>
+      <p>He text Ellie <em style="display:inline;border:none;padding:0;">home</em> from bed, three words including the full stop, and she didn't reply, because she never did, and he lay there anyway, waiting, until the guilt turned into something heavier and pulled him under.</p>
+    `
+  },
+  {
+    n:2, month:"September", title:"The Number I Shouldn't Have", available:true,
+    html:`
+      <p><em>Give it a fortnight after that first night I told you about, maybe less. I want to say I'd learned something in the meantime. I hadn't. If anything I'd got worse, because now I had a theory about myself and a theory is a dangerous thing to hand a twenty-three-year-old with a phone and four pints in him.</em></p>
+      <p><em>This is the first one where I raised my voice. Not the worst one. Nowhere near. But it's the first, and first ones matter, because they're the ones that tell you what you're capable of before you've had the decency to feel bad about it.</em></p>
+      <p>Killian had a phone full of numbers he shouldn't have used past midnight, and Friday nights had a way of narrowing that list down to one.</p>
+      <p>He'd meant to have two pints. Two pints and home, an early one, the kind of night that made the next morning feel like a reward instead of a debt. That plan had lasted until Callum text him a location and a single word, <em style="display:inline;border:none;padding:0;">now</em>, and Killian had learned a long time ago that resisting a summons like that took more willpower than he had lying around on a Friday.</p>
+      <p>The place was called Delgado's, which nobody could explain, because there was no Delgado and never had been, just a bar with good lighting and bad prices that had opened under someone's uncle's name and kept it out of stubbornness. Callum was already three pints in when Killian got there, holding court with two lads from work about a five-a-side match that had apparently ended in a fight nobody involved could adequately explain the cause of.</p>
+      <p>"There he is," Callum said. "Man who left early last week like a coward."</p>
+      <p>"I had an early start."</p>
+      <p>"You've never had an early start in your life."</p>
+      <p><em>He wasn't wrong. I want that on the record early, since I spend a lot of this book explaining myself and I'd rather just say it plainly here: Callum could see through the early-start line from about four hundred yards. Everyone probably could. I just liked having something to say that wasn't the truth.</em></p>
+      <p>By eleven Killian was four pints in and doing the thing he always did at four pints, which was thinking about Ellie in a way that felt, in the moment, like clarity, and would look in the morning like exactly what it was. He'd got his phone out twice already and put it away twice, which he counted as a victory, the same way a man on a diet counts not eating the second biscuit while holding the first one.</p>
+      <p>"You're doing the maths," Callum said, watching him over the rim of his glass.</p>
+      <p>"What maths."</p>
+      <p>"The maths where you work out if it's a reasonable hour to text her. It's never a reasonable hour. That's not a maths problem, that's just you wanting to text her."</p>
+      <p>"I'm not going to text her."</p>
+      <p>He text her at ten past midnight. Four words, no punctuation, the kind of message that reads like nothing if she doesn't want it to be anything and reads like everything if she does: <em style="display:inline;border:none;padding:0;">you out tonight then.</em></p>
+      <p>She didn't reply in the twenty minutes it took him to finish his pint, and Killian did the thing he always did when she didn't reply fast enough, which was to construct an entire theory of what she was doing instead. She was with the Bristol boyfriend, visiting for once. She was asleep, sensible, the way normal people were at midnight. She was reading it and deciding, actively, in real time, that she wasn't going to bother.</p>
+      <p>He text again. <em style="display:inline;border:none;padding:0;">forget I said that.</em> Then, ninety seconds later, because forgetting was never actually on the table, <em style="display:inline;border:none;padding:0;">no but are you</em></p>
+      <p>"Give us the phone," Callum said.</p>
+      <p>"I'm not giving you my phone."</p>
+      <p>"Give us the phone, you're doing the thing where you send four messages that all contradict each other and then act surprised when nobody wants to sort through them."</p>
+      <p><em>This is the part where I have to slow down, because it's easy from here to make it sound like Callum was the reasonable one and I was just a lad having a laugh, three texts deep, no harm done. That's not what it was. I want you to understand I wasn't drunk-texting a stranger. I was drunk-texting someone I'd built an entire private mythology around, and every message I sent was a little transaction where I was asking her to prove, again, that the mythology was real. That's not romantic. I know that now. At the time I'd have told you it was the most honest I ever got.</em></p>
+      <p>Killian didn't give him the phone. That was the first thing that went wrong.</p>
+      <p>"Mate. Phone."</p>
+      <p>"It's my phone, Cal."</p>
+      <p>"I know it's your phone, I'm not trying to nick it, I'm trying to stop you sending a fifth message to a girl who's got a fella in Bristol and hasn't replied to the first four."</p>
+      <p>"She's not with him properly. Everyone knows that."</p>
+      <p>"Everyone knows what she's told everyone, which isn't the same thing, and you know that too, you've just decided not to know it tonight."</p>
+      <p>There it was. Killian felt the specific heat that arrived right before he said something he'd regret, a heat he'd later learn to recognise and, much later still, learn to sit with instead of act on, but not yet, not this Friday, not with four pints and a girl who wasn't answering doing the work in his chest that four pints and an unanswered message do.</p>
+      <p>"Don't do that," he said, louder than the bar needed.</p>
+      <p>"Do what?"</p>
+      <p>"That thing where you say something that sounds like advice but it's actually just you telling me I'm an idiot."</p>
+      <p>"I never said idiot." Callum barely got the second word out before Killian talked over him.</p>
+      <p>"You didn't have to, Cal. It's in how you said it. It's always in how you say it."</p>
+      <p>"Alright, calm down." He raised both hands, which only made it worse.</p>
+      <p>"Don't tell me to calm down." Killian's voice had climbed a full register without his permission. "That's worse than idiot. That's you deciding I'm being mental over a text message."</p>
+      <p>"You are being mental over a text message. You've sent four." Callum wasn't backing off now either.</p>
+      <p>"So what if I have. What's it to you. Since when do you clock how many texts I send anyone."</p>
+      <p>The two lads from the five-a-side match had gone quiet, the specific quiet of people trying to look like they're not listening while listening very carefully. Callum's face had changed, not angry exactly, something closer to tired, and it was the tired that landed harder than anger would have.</p>
+      <p>"I clock it," Callum said, quieter now, which made Killian feel worse than shouting would have, "because I'm the one who has to watch you do this every single week and then watch you pretend on Monday that it didn't happen. That's what it is to me."</p>
+      <p>Killian didn't have an answer for that. He had a lot of things in his chest that wanted to be an answer, none of them true, all of them designed to make him feel less like he'd just been caught out in front of two strangers and his best mate.</p>
+      <p>"Whatever," he said, which was the worst possible thing to say and he knew it while he was saying it, and he necked the rest of his pint and went outside for a cigarette he didn't need, mostly to have somewhere to put his face.</p>
+      <p><em>I owe Callum an apology in this book that I never quite got round to giving him properly in life, so I'll give it here instead, for what it's worth from a bloke telling a story a few years too late. He wasn't having a go. He was watching a mate build a habit out of a girl who was never going to close the loop, and he said so, and I made him sound like the villain of the evening because that was easier than being the fool of it. That's the first fight in this book but it's not really a fight. It's just the first time I made someone else carry the weight of a thing that was mine.</em></p>
+      <p>Outside, the sky hadn't started yet, not properly, but there was a texture to the dark that told him it was later than he wanted it to be. His phone buzzed. Ellie, finally, three words: <em style="display:inline;border:none;padding:0;">always out, why.</em></p>
+      <p>Not <em style="display:inline;border:none;padding:0;">you alright.</em> Not anything that asked how he was, or noticed he'd sent four messages, or gave him anything to hold onto except the bare fact that she'd looked at her phone and decided that was worth typing.</p>
+      <p>He stood there a long moment with the cigarette burning down between his fingers, unsmoked, and felt the whole night collapse into something smaller and stupider than it had felt an hour ago. Then he went back inside, because going back inside was easier than going home and sitting with what he'd just done to Callum over a girl who couldn't manage four words that meant anything.</p>
+      <p>Callum didn't say anything when he sat back down. Just pushed a fresh pint across without being asked, which was its own kind of forgiveness, the kind that doesn't need saying out loud because saying it out loud would make both of you have to look at it directly.</p>
+      <p><em>He always did that. Forgave first and let the conversation about it happen later, if it happened at all. I didn't deserve how easy he made that, most weeks. I'm not sure I deserve it in the writing of this either, but here we are, he's getting a chapter with his name on it and a fair shake, which is more than I gave him that Friday.</em></p>
+      <p>They didn't talk about it again that night. They talked about the five-a-side fight instead, and the two lads' increasingly unlikely version of events, and by two in the morning it was almost like it hadn't happened, except for the small flat feeling in Killian's chest that told him it had, and that it would again, because he hadn't actually learned anything, he'd just run out of things to say.</p>
+      <p>He walked home alone that night, no bridge this time, a different route that kept the sky mostly behind the rooftops until he was nearly at his door, and he told himself that counted as a win.</p>
+      <p><em>It didn't, really. Avoiding the view isn't the same as not doing the thing that makes you need to avoid it. But I was twenty-three, and twenty-three-year-olds are extremely good at confusing the two.</em></p>
+    `
+  },
+  {
+    n:3, month:"September", title:"A Voice Raised Twice", available:true,
+    html:`
+      <p><em>This is the one I've rewritten in my head more than any other, trying to find a version where I come off better. There isn't one. I've looked, more times than I'd like to admit, lying awake running the tape back with better lines in my mouth, and every version still ends the same way.</em></p>
+      <p>He knew Marcus was coming up before anyone told him directly, which should have told him something about how closely he was still tracking Ellie's life without her permission. It came the way most things came that autumn, sideways, through Priya, who mentioned it the way you'd mention weather, no weight attached to it at all.</p>
+      <p>"Marcus is up this weekend," she said, stacking glasses at her own kitchen sink while Killian sat on the counter doing nothing useful. "First time in a while. Ellie's made an actual effort, apparently. New dress and everything."</p>
+      <p>"Good for her."</p>
+      <p>"You've gone a funny colour."</p>
+      <p>"I haven't gone any colour, Priya, I'm just tired."</p>
+      <p><em>I want to be honest that I spent the two days between hearing that and the Friday itself doing something I'd have denied under oath at the time: rehearsing. Not a speech, nothing so obvious. Just a version of myself I planned to perform, easy, unbothered, a man who had somewhere better to be if it came to it. I did not have anywhere better to be. I never did, that whole autumn. That was rather the point of me.</em></p>
+      <p>The warehouse shift on the Friday dragged in a way it never usually did, and Killian caught himself twice checking the clock with an urgency that had nothing to do with wanting the day over and everything to do with wanting to get to the pub early enough to have a table, a drink already in him, some small structural advantage before Marcus walked in and took up all the air in the room the way tall, easy men always seemed to.</p>
+      <p>He needn't have bothered rushing. Marcus and Ellie arrived together at half nine, and Killian watched from his table with Callum as the whole pub did the thing pubs do for a couple who look good together, a slight lift in the noise, a few heads turning, and felt something in his chest curdle before either of them had said a word to him.</p>
+      <p>The Bristol boyfriend had a name, it turned out, properly attached to a face now instead of an abstraction Killian had spent months constructing in his head. Marcus was tall, had an easy laugh that didn't feel performed, and a hand that stayed at the small of Ellie's back like it had been there a thousand times before, because it had.</p>
+      <p>"You didn't say he was coming up," Killian said, when he got Ellie alone by the bar for thirty seconds that felt engineered rather than accidental, both of them reaching for the same gap at the taps.</p>
+      <p>"Why would I say that. It's not a thing I report to you."</p>
+      <p>"I just thought."</p>
+      <p>"You thought what, Killian."</p>
+      <p>He didn't have an answer that wouldn't have exposed the whole architecture of what he'd built in his head over the last month, so he said nothing, and the nothing sat between them until Marcus called her name from across the room, easy, unbothered, a man who had never once had to wonder where he stood with anyone.</p>
+      <p><em>Callum clocked it building all night. He told me after, once things had calmed down enough for either of us to talk about it properly, that he'd known from the second Marcus walked in that it was going to end badly, the same way you can watch weather coming in over hills and know, with total certainty, that nothing you say is going to stop the rain.</em></p>
+      <p>By eleven Killian was drunk in the specific, focused way that isn't about enjoying yourself anymore, the kind of drunk that narrows the world down to one grievance and polishes it until it shines. He watched Marcus tell a story to a table of Killian's own friends, watched them laugh at the right places, watched Ellie's hand find Marcus's knee under the table like it belonged there, and something in him that had been fraying for weeks came apart at once, quietly at first, the way a seam gives before the fabric actually tears.</p>
+      <p>"You alright?" Callum asked, low, just for him, somewhere around half ten.</p>
+      <p>"Never better."</p>
+      <p>"You've had a lot."</p>
+      <p>"I've had exactly what everyone's had."</p>
+      <p>Callum didn't push it further, though Killian could see him watching, could see him doing the same maths Killian himself was too far gone to do properly: how many more drinks, how much longer in the room, how likely the whole thing was to end somewhere ugly.</p>
+      <p>It happened at closing. Ellie came to say goodbye, the way she always did, making the rounds of the table with a warmth that cost her nothing and meant nothing in particular, and something about the ordinariness of it, the fact that she could kiss Marcus's cheek and then turn and say "night, Killian" in the exact same tone, like he sat in the same category as the barman, broke something loose in his chest that came out as words before he'd decided to say them.</p>
+      <p>"That's it, is it. Night, Killian. Same as every week."</p>
+      <p>"What's that supposed to mean?"</p>
+      <p>"It means I've spent months being whatever it is I am to you, and you get to just say night, Killian, like I'm the coat check."</p>
+      <p>The pub had gone quieter around them in the way pubs do when they sense something is about to happen, conversations trailing off mid-sentence, a general reorientation of attention toward the two of them at the bar.</p>
+      <p>"That's not fair," Ellie said, her voice dropping, aware now of the audience in a way Killian, past caring, wasn't.</p>
+      <p>"None of it's fair. None of it's ever been fair, Ellie, you don't get to keep something on the side for months and then act shocked when the side starts talking back."</p>
+      <p>His voice had climbed without him choosing it, loud enough that heads turned properly now, loud enough that Marcus appeared at Ellie's shoulder with a face that had stopped being easy, replaced by something careful and assessing.</p>
+      <p>"Everything alright here?"</p>
+      <p>"Fine," Ellie said, too fast. "Fine. Killian's had a lot to drink."</p>
+      <p>"I've had exactly as much as everyone else."</p>
+      <p>"Then maybe that's the problem," she said, and there was something final in how she said it, a door closing somewhere Killian couldn't see yet but would feel the draft from for weeks.</p>
+      <p>She left with Marcus's hand at her back again, and Killian stood in the middle of the pub with every eye in the place finding somewhere else to look, that particular English talent for collective, pointed not-noticing, and Callum steered him outside by the elbow before he could make it worse, though Killian genuinely could not, in that moment, have told you what worse would even look like.</p>
+      <p><em>Here's what I didn't understand yet, standing on that pavement with my ears ringing from my own volume: I hadn't defended myself in there. I'd attacked someone for not loving me the way I'd decided, privately, without her input, that she should. That's not heartbreak. That's entitlement wearing heartbreak's coat, and it took me years to tell the two apart, years I didn't have yet that Friday, stood outside a pub I'd have to walk back into next week and pretend none of it had happened.</em></p>
+      <p>The sky was doing its early version of the thing, not full dawn yet, just that first thinning at the edges that told him it was coming whether he was ready or not.</p>
+      <p>"You need to go home," Callum said. Not unkind. Just tired, the way he'd get more and more of, over the weeks that followed, a tiredness Killian was slow to recognise as a cost he was extracting from someone who hadn't signed up to pay it.</p>
+      <p>"I know."</p>
+      <p>"You said some stuff in there."</p>
+      <p>"I know, Cal."</p>
+      <p>"I'm not having a go. I just don't think you know how it sounded from out here."</p>
+      <p>Killian didn't ask how it sounded. He thought he already knew, and he was right, and knowing didn't stop him lying awake three hours later running the whole thing back, editing it, trying out versions where he'd said something smaller, something that wouldn't have needed the whole pub to hear it, none of which changed a single word of what had actually left his mouth.</p>
+      <p><em>That's another one gone, then. I didn't even make it to the bridge that morning. I said it lying flat on my back looking at a ceiling crack shaped like nothing, and it meant the same thing it always meant, except now it had Ellie's face attached to it, and Marcus's hand on her back, and my own voice, too loud, in a pub that used to be the one place that didn't want anything from me. I lay there a long time working out that I'd turned that too, in the end, into somewhere I couldn't quite look anyone in the eye.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:4, month:"October", title:"What Nadia Knew", available:true,
+    html:`
+      <p><em>October now. The nights had started arriving earlier, which suited me fine that particular autumn, because it meant more hours where I didn't have to explain to myself why I was still awake, and fewer hours where the daylight sat there asking questions I didn't want to answer.</em></p>
+      <p>He didn't go back to the Fox and Anchor for the best part of a fortnight. It wasn't a decision so much as a slow drift, the kind you only notice in hindsight, each night finding some other reason to end up somewhere Ellie wasn't, until the avoiding had become its own kind of routine, as reliable as the thing it was replacing.</p>
+      <p>The Slate was newer than the Fox and Anchor and tried harder for it, exposed brick and a cocktail list nobody in Ashcombe really understood but ordered from anyway to seem like they did, the kind of place that had opened eighteen months back and still hadn't decided whether it wanted to be a wine bar or a proper pub, so it split the difference badly and somehow made it work.</p>
+      <p>Killian ended up there on a Tuesday, alone, which he told himself was about wanting quiet and was actually about not wanting to run into anyone who'd been at the Fox and Anchor the week before.</p>
+      <p>Nadia worked the bar most weeknights. She clocked him for a regular before he'd earned the title, before he'd even been in more than twice, which he liked more than he probably should have, a small flattering attention that cost her nothing and did something to him anyway.</p>
+      <p>"You're the one who comes in and sits at the end and doesn't talk to anyone," she said, the second time, sliding a drink to him he hadn't ordered.</p>
+      <p>"I talk to people."</p>
+      <p>"You talk to your phone. Different thing entirely."</p>
+      <p>"What's this, then." He nodded at the drink, something dark and unfamiliar in a glass that didn't match anything else on the shelf behind her.</p>
+      <p>"On the house. You look like you need cheering up and I'm bored on a Tuesday, so it's really more for me than you, if I'm honest."</p>
+      <p>"That's a strange kind of honest."</p>
+      <p>"It's the only kind I bother with. Life's too short for the other sort."</p>
+      <p><em>I should say plainly, since I've been slow to say plain things about myself in this book, that I liked Nadia straight away, and not for any of the reasons I'd have given you at the time if you'd asked. I told myself it was because she was sharp, funny, didn't perform for anyone, the exact qualities I'd have listed if you'd stopped me on the street and asked why. All true, as far as it went. But underneath that, if I'm honest now in a way I wasn't then, I liked that she wanted something from me immediately, openly, instead of making me guess. After months of Ellie's careful ambiguity, guessing had worn me down to nothing, and Nadia's directness felt, that first week, like being handed a glass of cold water after a long walk in heat.</em></p>
+      <p>He kept going back. Not every night, but often enough that it stopped being a decision and started being a habit, three weeks of Tuesdays and Thursdays that built into something with its own shape, its own private jokes, its own particular electricity that Killian mistook, for a while, for something simpler and healthier than it actually was.</p>
+      <p>What he didn't clock for another two weeks, because he wasn't looking, because looking would have meant admitting he was doing the exact same thing again just with a different name attached, was that Nadia had her own version of the Bristol boyfriend, closer to home and considerably more complicated for it.</p>
+      <p>"You knew," Priya said, one evening at her flat, not a question, more a statement of fact she was mildly surprised he needed confirming.</p>
+      <p>"I didn't know."</p>
+      <p>"Killian. Everyone knows about Nadia and Josh. It's not exactly a secret, it's just not spoken about much because it's exhausting to explain to people who haven't watched it unfold in real time."</p>
+      <p>"Explain it, then."</p>
+      <p>"On and off for two years. Mostly on. He works at the print place on Filbert Street, they've known each other since college, and currently it's off, but currently off with Nadia and Josh has a shelf life, historically speaking, of about six weeks before one of them cracks."</p>
+      <p><em>I want to tell you I heard that and made a sensible decision. I didn't. I heard a challenge, a woman who wanted something enough to keep going back to it even when it was bad for her, and some broken part of my chest thought, well, that's not so different to me, is it. That's not attraction. That's recognition. I mistook one for the other for a long time that autumn, and it cost me considerably more than it should have.</em></p>
+      <p>"Does she know I know?"</p>
+      <p>"Does it matter?"</p>
+      <p>He thought about it, actually thought about it, standing in Priya's kitchen with a can going warm in his hand, and found, to his own quiet discomfort, that it didn't. That the knowing changed nothing about whether he'd go back to The Slate on Thursday, whether he'd sit at the end of the bar and wait for her shift to slow down enough that she'd come and talk to him properly, whether he'd let whatever this was keep building on a foundation he now knew, for a fact, was cracked.</p>
+      <p>He went back to The Slate on Thursday.</p>
+      <hr/>
+    `
+  },
+  {
+    n:5, month:"October", title:"The Wrong Kind of Honest", available:true,
+    html:`
+      <p>By the second week of October, Killian had built something with Nadia that didn't have a name and that he actively avoided naming, because naming it would have required him to be honest about two things at once, and he only had the stomach for one on any given night.</p>
+      <p>The first thing was that whatever was happening with Nadia had stopped being a distraction from Ellie and started being its own weather system, with its own late nights, its own small arguments about nothing that mattered, its own particular way of making him feel wanted and unsettled in the same hour, sometimes in the same sentence.</p>
+      <p>The second thing, the one he was worse at admitting even to himself, was that he was still checking his phone for Ellie's name every single day out of some reflex he couldn't quite kill, and some private, unkillable part of him was keeping that door open there even while he was walking through a different one with Nadia most nights of the week.</p>
+      <p>"You've got a face on you," Nadia said, one night, lying on top of the covers in her flat with a cigarette she wasn't meant to smoke indoors, according to a sign on her own fridge that she'd written herself in marker pen and then ignored consistently ever since.</p>
+      <p>"What face."</p>
+      <p>"The one where you're somewhere else entirely. I've seen it a few times now. You go quiet, and your eyes do this thing where they're looking at me but not actually seeing me."</p>
+      <p><em>She saw it faster than Ellie ever had, in three weeks what Ellie hadn't managed to clock in three months, if she'd ever tried to clock it at all. That should have told me something important about the difference between the two of them. Instead I just thought, again, incorrectly, that it meant Nadia understood me better, when actually it just meant she was paying closer attention, which is a different kindness altogether and I didn't deserve either version of it that particular October.</em></p>
+      <p>"I'm here," he said, which was the wrong kind of honest, technically true and completely useless as an answer to what she'd actually asked.</p>
+      <p>"You're here in the bed. I didn't ask about the bed, Killian."</p>
+      <p>He didn't answer that properly, just reached for the cigarette and took a drag he didn't really want, buying himself a few seconds the way he always did, and she let it go, didn't push it, which he took at the time for ease and understands now, from a safer distance, as her own version of avoidance, two people equally unwilling to look directly at what they were doing, both of them choosing the easier lie of silence over the harder truth of an actual conversation.</p>
+      <p>They talked instead about smaller things. Her shifts, the print place Josh worked at that she brought up and then visibly regretted bringing up, a film neither of them had seen but both had opinions about anyway. It was easy in the way that avoiding something is always easy in the moment and expensive later.</p>
+      <p><em>We were, I think, using each other to avoid two entirely different people. Her, Josh, four streets away and one phone call from undoing whatever this was. Me, Ellie, and increasingly, though I couldn't have said this then with any real clarity, myself, the version of me that had raised his voice in a pub full of people and hadn't yet reckoned properly with what that meant. That's not nothing, what Nadia and I had. It's not love either. It's two people standing in the wreckage of other things, mistaking company for repair, and it can feel, for a while, remarkably like the real thing if neither of you looks too closely.</em></p>
+      <p>He left before it got light, same as always, dressing quietly in the dark while she pretended to be asleep, and Nadia didn't ask him to stay, and he told himself that was because she understood him, some unspoken agreement between two people who got what the other needed. He understands now that some evenings she was doing the exact same maths he was, counting down to the point where staying would mean something neither of them was ready to mean, and that the not-asking was its own kind of protection, hers as much as his.</p>
+      <hr/>
+    `
+  },
+  {
+    n:6, month:"October", title:"Furniture", available:true,
+    html:`
+      <p>It ended the way these things tend to end, which is badly, and in public, and with more people knowing about it than either party would have chosen given the option.</p>
+      <p>Ellie found out about Nadia from Priya, who told her without particularly intending harm, the way information moves through a friend group with its own logic, indifferent to who it lands on hardest or when. Priya mentioned it in passing, the way she'd mentioned Marcus's visit weeks before, no weight attached, and had no way of knowing the weight it would land with on the other end.</p>
+      <p>Ellie, in turn, found Killian at Delgado's on a Wednesday that had no business being memorable and made itself one anyway.</p>
+      <p>"You could've told me," she said, no preamble, dropping into the seat across from him like she still had the right to, which, he supposed, some part of him had never quite told her she didn't.</p>
+      <p>"Told you what. We're not together, Ellie. You made that extremely clear a few weeks back, in front of a full pub, if memory serves."</p>
+      <p>"I'm not saying we're together. I'm saying you could've told me you'd moved on to someone else instead of letting me hear it from Priya like everyone else's business, like I'm just another name on the list of people who get informed after the fact."</p>
+      <p><em>Here's the thing I couldn't see in the moment, too busy being wounded to do the maths properly: she wasn't upset because she wanted me, not really, not in any way she'd have admitted even to herself. She was upset because she'd got used to being the centre of something, even something she didn't want the full responsibility of, and losing that centre stung regardless of what she actually felt for me underneath it. I didn't understand that distinction for a long time. I thought her anger meant something it didn't, and I built a whole evening's worth of cruelty on that misunderstanding.</em></p>
+      <p>"You don't get to be upset about this," Killian said, feeling the old heat rising, the same heat from the Fox and Anchor, arriving faster this time, like it had learned the route. "You don't get to have it both ways, Marcus in the room and me on the side and then act like I owe you a report the second I stop waiting around for scraps."</p>
+      <p>"I never asked you to wait around."</p>
+      <p>"You never asked me not to, either. That's the whole problem, Ellie. You never asked me anything. You just let me be there, whatever I was, furniture, and now the furniture's gone and got its own life and you don't like it, you don't like that the thing you left in the corner of the room started moving on its own."</p>
+      <p>It was the cruellest thing he'd said to her, crueller than the pub even, because it was aimed with more precision this time, cold rather than drunk, and he watched it land, watched something close in her face that had been open, however carefully, for months, watched the last of whatever goodwill had survived the Fox and Anchor finish draining out of her expression.</p>
+      <p>"Fine," she said, standing, gathering her coat with hands that weren't quite steady. "Have Nadia. Have whatever this is. Good luck explaining Josh to yourself when it falls apart, because it will, and you'll have absolutely nobody to blame but yourself for walking into it with your eyes open."</p>
+      <p>She was right, though neither of them knew yet how right, or how soon.</p>
+      <p><em>That was the last real conversation Ellie and I ever had, in any sense that mattered. We saw each other after, at parties, at the edges of things, mutual friends' birthdays where we'd end up in the same room by accident of geography, and it was always polite, always brief, always conducted like two people who used to know each other's weather and had since moved to entirely different climates, checking in on nothing, expecting nothing, offering nothing. I think about the furniture line more than almost anything else in this book. It was true when I said it and it was also the ugliest thing I could have chosen to make true. Both things sat in the same sentence, the same breath. That's most of what I got wrong at twenty-three, if I'm looking for a single sentence to hang the whole of it on.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:7, month:"October", title:"Rosa, Cardigan Street", available:true,
+    html:`
+      <p>Priya's flat again, because Priya's flat was where Ashcombe's late nights eventually washed everyone up sooner or later, a Thursday in the back half of October with rain doing something serious against the windows, the kind of rain that made the short walk from the bus stop feel like an achievement.</p>
+      <p>Rosa was sitting on the floor by the radiator when Killian arrived, not because there wasn't a seat, he clocked later, plenty of the sofa still free, but because she liked the floor, liked being slightly outside the main current of the room while still fully in it, close enough to the warmth to matter.</p>
+      <p>She had a way of watching a conversation that made it look like she was deciding whether it deserved her joining in, a kind of quiet, unhurried attention that Killian found himself drawn to before he'd even properly registered why.</p>
+      <p>"You're the warehouse one," she said, when Callum introduced them, like Killian was a fact she'd already been told and was now confirming against the evidence in front of her.</p>
+      <p>"That obvious?"</p>
+      <p>"Callum talks about you. Fondly, mostly. Occasionally with real concern, which I've learned to take as a more reliable measure of how someone actually feels about a person than the fondness alone."</p>
+      <p>"That's fair. Probably accurate too, knowing the last few months."</p>
+      <p>She laughed at that, short, genuine, not performed for the room the way some laughs at Priya's parties were, calibrated for an audience rather than the actual joke.</p>
+      <p><em>I want to describe Rosa properly and I'm aware, writing this, that I'm going to fail, because the honest truth is I didn't understand her fully for months, and some of what I understood I got from Callum, and some I got from her directly, in pieces, over weeks, and some I never got at all and had to make peace with not getting, which is its own kind of lesson I was slow to learn. But that first night, what I clocked was this: she wasn't performing anything. Not availability, not mystery, not damage, not any of the roles I'd half-consciously watched other women perform that autumn without quite naming it as performance. She just was whatever she was, in front of everyone, unguarded in a way that had nothing to do with being careless, and it made most other people in the room look, by comparison, like they were reading from a script somebody else had handed them.</em></p>
+      <p>They talked for two hours, mostly about nothing, a shared dislike of a film everyone else in the room had loved that led to a proper argument, good-natured but real, about whether style could ever fully substitute for substance, an argument about whether Ashcombe's canal was scenic or just wet that somehow ran another twenty minutes longer than either topic had any right to.</p>
+      <p>Killian noticed, somewhere in the second hour, that he hadn't checked his phone once, hadn't thought about Ellie, hadn't thought about Nadia, hadn't done the calculation he usually did about how much longer he could stay before the sky started its thing and the guilt came looking for him.</p>
+      <p>He noticed because Priya's window had gone that particular grey-blue, and for the first time in longer than he could remember, the noticing didn't come with the usual weight attached to it, no immediate scramble for his coat, no rehearsed excuse forming on his tongue.</p>
+      <p>"You've gone somewhere," Rosa said, watching him watch the window, the same quiet attention she'd been giving the whole room all night, now narrowed down to just him.</p>
+      <p>"Just clocked the time."</p>
+      <p>"And?"</p>
+      <p>"And nothing. First time in a while nothing's happened when I clock it."</p>
+      <p>She looked at him a second longer than the conversation strictly needed, the way people do when they're deciding whether to ask the obvious follow-up question, and then, mercifully, didn't, just let it sit there between them as something true he'd offered without fully meaning to.</p>
+      <p><em>I didn't tell her about the dawn thing properly for weeks after that, not the full shape of it. I want to be honest about why: it wasn't caution, exactly, though it looked like caution from the outside. It was that some part of me had already decided, that first night, that she mattered enough that I didn't want to hand her the weirdest, most exposed part of myself before I'd earned the right to. With Ellie I'd have blurted it out for effect, a bid for sympathy dressed up as vulnerability. With Rosa I actually wanted to protect it, keep it safe until it meant something to hand over. That was new. I didn't have a name for it yet either, not that October.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:8, month:"October", title:"Half a Good Idea", available:true,
+    html:`
+      <p>The trouble with starting something new while the wreckage of the old thing was still smoking was that Killian kept bringing the wreckage with him, uninvited, into rooms where it didn't belong and hadn't been asked for.</p>
+      <p>He and Rosa had been seeing each other, loosely, undefined in the way early things often are by mutual, unspoken agreement, for two weeks. Two weeks of the canal path, of a cinema trip that turned into an argument about the ending that turned, somehow, into one of the better nights of his autumn, of small ordinary time that felt, to Killian, entirely unlike anything he'd built with either Ellie or Nadia.</p>
+      <p>Then Nadia text him at half past eleven on a Tuesday, four words that undid a fortnight of careful new footing in about four seconds flat: <em style="display:inline;border:none;padding:0;">miss you. you around?</em></p>
+      <p>He didn't answer straight away. He also didn't delete it, which he told himself was about not wanting to be rude to someone who'd been, in her own complicated way, kind to him, and which was, in fact, about not wanting to close a door he still, some ungenerous corner of him, wanted to know remained open.</p>
+      <p>Rosa was there when it came through. Not looking at his phone, nothing so dramatic or so obviously wrong on his part, just sitting across from him at his own kitchen table over cheap pasta he'd made badly, and she watched his face do something small and complicated when the message landed, a flicker he hadn't managed to suppress in time, and she was sharp enough, unlike anyone he'd been with before her, to just ask about it directly instead of letting it fester unspoken.</p>
+      <p>"Who's that."</p>
+      <p>"Nobody."</p>
+      <p>"Killian. I watched your whole face change. Don't tell me nobody, that's an insult to both of us."</p>
+      <p><em>This is the bit where I had a choice, a real one, clean as they come, and I want to record honestly that I made half of the right decision and got the other half completely wrong. The right half: I told her the truth, that it was Nadia, that there was history there, recent, unfinished in the way these things are unfinished when you leave without actually closing anything properly. The wrong half: I told it like a story about my past, tidy and over, a chapter closed, when the truthful version was that some part of me was still standing with one foot out the door, and I knew it, and I let her believe otherwise because the truth would have cost me something I wasn't ready to pay yet, not that Tuesday, not over cold pasta.</em></p>
+      <p>"It's over," he said. "Was over before you and me started properly. Just loose ends still tying themselves off, that's all that was."</p>
+      <p>"Loose ends that text you at half eleven asking if you miss them."</p>
+      <p>"I didn't answer."</p>
+      <p>"That's not the same as it being over, Killian. Not answering isn't the same as it being finished. You know that, don't you."</p>
+      <p>She wasn't wrong, and something in her face told him she already half-knew that his tidy version wasn't the whole truth, was giving him the chance to be honest about it properly rather than actually believing the story he was handing her. He wasted the chance. Doubled down instead, told her again it was nothing, watched her decide, visibly, in real time, to let it go for now rather than push somewhere he clearly didn't want to go with her.</p>
+      <p><em>She let me have that lie because she liked me enough to want it to be true. I understand that now as one of the more painful kindnesses anyone did for me that autumn, because it meant the cost of it, when it eventually came due weeks later, landed on her twice as hard for having chosen to trust the smaller, easier version of the truth I'd handed her across that kitchen table. I'm getting ahead of the story again. I do that. Forgive me. This next part still hurts to tell in the right order, and some nights I still catch myself wanting to skip to the bit where it doesn't.</em></p>
+      <p>The rain had properly set in by then, the kind that meant something about the season had shifted for good, no more warm nights left in reserve anywhere, just the long wet run toward winter stretching out ahead of them both. Killian walked home that night turning Rosa's question over and over in his head, half a good idea already curdling into something he didn't have the courage yet to call what it actually was, or to fix while fixing it would still have been simple.</p>
+    `
+  },
+  {
+    n:9, month:"October", title:"The Long Way Round Again", available:true,
+    html:`
+      <p><em>Some chapters earn their title honestly. This one's doing something on purpose, calling back to the first, because what happened on this particular morning felt, at the time, like the first real crack of daylight I'd let myself stand in without running, and it's taken me most of this book to get to a chapter I can say that about.</em></p>
+      <p>They'd been at a gig, a small one, a band from Leeds playing a room above a pub that held maybe eighty people and had all eighty of them sweating by the second song, the kind of venue where the ceiling was low enough that the bass came up through the floor as much as it came out of the speakers.</p>
+      <p>Rosa knew half the setlist before it started, mouthed along to the parts she didn't sing out loud, elbowed Killian in the ribs at the good bits like she needed a witness to how good they were, and Killian spent most of the night watching her rather than the stage, which he'd have found embarrassing to admit to anyone except, apparently, this book, years later, with nothing left to lose by admitting it.</p>
+      <p>After, they ended up on the canal path instead of anywhere with a roof, because Rosa said she wanted air and Killian, who would have followed her onto a motorway at that point if she'd asked nicely enough, didn't argue, just fell into step beside her, jacket collar up against a wind that had teeth in it now the way it hadn't a month before.</p>
+      <p>"You always leave before it gets light," she said, somewhere around four, not accusing, just noting, the way she noted most things, like she was building a file on him she hadn't decided yet whether to keep, or what she'd do with it once she had.</p>
+      <p>"Not always."</p>
+      <p>"Every single time I've been out past four with you. Callum mentioned it too, actually, before I'd clocked it myself. Says you've got a thing about sunrise. Wouldn't tell me more than that, said it wasn't his to tell."</p>
+      <p><em>I could have laughed it off. I'd built an entire toolkit for laughing it off, years of practice, early starts and vague gestures at work in the morning, a whole repertoire of ways to make a real thing sound like nothing. Something about the canal, the cold, her not pushing, made me want to try the truth instead, just to see what it cost me, whether I could afford it.</em></p>
+      <p>"It's not the sun," he said. "I've worked that bit out, at least. It's more that when it comes up and I'm still out, it feels like proof. Like the night's just handed in a report on how I spent it, and the report's not good, and there's nothing I can do about the marking once it's in."</p>
+      <p>Rosa didn't laugh, which he'd half expected, some defensive part of him already braced for it, and didn't do the thing Ellie would have done, which was file it away as an interesting fact about him to bring up later at a moment designed to needle. She just walked a few more steps, quiet, considering it properly, giving it the weight it apparently deserved.</p>
+      <p>"That's not mad," she said, eventually. "That's just guilt with bad timing. Everyone's got a version of it, somewhere. Some people get it about money, waking up to a bank balance that judges them. Some about their mams, a phone call they didn't make. Yours just comes with a sunrise attached, that's all. Doesn't make it mad. Just makes it yours."</p>
+      <p><em>Nobody had ever put it that plainly to me before. Guilt with bad timing. I turned that phrase over for years afterward, long past the point where it would have done either of us any good for me to have understood it sooner, turned it over the way you turn over a stone you've been meaning to move for ages, surprised every time by what's underneath.</em></p>
+      <p>The sky started its slow work over the rooftops on the other side of the water, and Killian felt the old reflex arrive right on schedule, the tightening in his chest, the urge to move, to get ahead of it, to be somewhere with a door shut before the colour fully changed and made a verdict of itself.</p>
+      <p>He stayed anyway.</p>
+      <p>"You don't have to prove anything," Rosa said, watching him not-move, correctly reading exactly what it was costing him to stay put, the effort of it written somewhere in his shoulders she'd apparently learned to read already.</p>
+      <p>"I know."</p>
+      <p>"You look like you're bracing for something."</p>
+      <p>"I am. I just don't know what yet."</p>
+      <p>Nothing happened. That was the whole of it, the entire event: nothing happened. The sun came up over the water, orange going gold going the pale ordinary blue of an actual morning, gulls starting up somewhere further along the towpath, and Killian stood there with his hands in his pockets and Rosa beside him and felt the guilt arrive on schedule and then, for the first time he could remember, felt it pass through him instead of settling, like weather that had somewhere else to be.</p>
+      <p><em>It came back the next week. I want to be honest about that, since I've spent a lot of this book earning the right to be honest and I'm not about to stop now for the sake of a tidy chapter ending. The dawn thing didn't cure itself in one morning on a canal path because a clever woman said something true about guilt. But I'd stood in it once and lived. That matters more than I understood at the time. You can't unknow that you survived something, even if you go back to being afraid of it the very next week, even if the fear outlasts the proof that it was survivable.</em></p>
+      <p>"Come on," Rosa said, when the cold finally got the better of both of them, taking his hand without making a thing of it. "I want proper breakfast, not a story about how brave we were standing on a bridge."</p>
+      <p>"That's fair. I was quite proud of the bridge bit though."</p>
+      <p>"You can be proud of it over eggs."</p>
+      <hr/>
+    `
+  },
+  {
+    n:10, month:"November", title:"A Better Kind of Trouble", available:true,
+    html:`
+      <p>November arrived properly in the first week, not gently, a hard drop in temperature that put everyone's coats on for good and turned the evenings into something you had to brace for rather than drift into, the kind of cold that made the walk to the bus stop feel like a small negotiation each morning.</p>
+      <p>Things with Rosa had settled into a shape that felt, to Killian, entirely unfamiliar: steady. Not boring, nothing about Rosa was boring, she still argued with him about films and still made him laugh at moments he wasn't expecting to laugh, but steady in the sense that he stopped doing the anxious arithmetic he'd done constantly with Ellie, stopped waiting for the other shoe, mostly because Rosa simply told him things instead of making him guess at them, which turned out to be a kind of relief he hadn't known he was missing.</p>
+      <p>"I'm not good at this either, before you think it's just you," she told him one night, both of them wedged into his single bed because her flatmate had people round and the noise had chased them out of her flat entirely. "I've got my own reasons for liking things that don't ask too much of me too fast. Everyone's got a reason. Mine's just mine."</p>
+      <p>"What reasons?"</p>
+      <p>"Not tonight reasons. Someday reasons, maybe, if we get there."</p>
+      <p><em>I didn't push. That felt, at the time, like restraint, like respect, the two things I most wanted to believe I was capable of after the autumn I'd had so far. Looking back I think it was also relief, because not pushing her meant she wouldn't push me either, and there were things in my own ledger, Nadia foremost among them, that I still hadn't settled and had no intention of bringing up unprompted, not while the not-bringing-up was still working for me.</em></p>
+      <p>Nadia text again that week. Just once, just three words, nothing urgent on the surface of it: <em style="display:inline;border:none;padding:0;">thinking of you.</em> Killian looked at it for a long moment in the warehouse car park on his lunch break, cold enough that his breath fogged the screen, standing between two delivery vans with a sandwich going stale in his other hand, and then he did something he'd have called progress at the time and would now call the bare minimum: he didn't reply, and he didn't tell Rosa either.</p>
+      <p><em>Both halves of that decision felt, separately, defensible, and I want to be honest that they felt that way for weeks, not just in the moment. Not replying to Nadia: good, healthy, the right call, exactly what anyone would advise. Not telling Rosa I hadn't replied: that's where I want you to notice the seam, because that's where the whole thing eventually came apart. A secret doesn't have to be a lie to do damage. Sometimes all it needs to be is something you decided, alone, wasn't worth mentioning, and kept deciding that, week after week, until the not-mentioning became its own kind of debt, quietly compounding somewhere I wasn't looking.</em></p>
+      <p>He deleted the message. That felt, in the moment, like closing something, a small decisive act he could point to if anyone ever asked. It wasn't closing anything. Deleting a message doesn't delete the fact that you read it, considered it, and chose silence over honesty with the person who actually deserved to know, and Killian, if he'd been honest with himself that lunch break, would have admitted that some quiet, unexamined part of him liked knowing Nadia was still out there thinking of him at all, liked it more than he had any right to, given everything.</p>
+      <hr/>
+    `
+  },
+  {
+    n:11, month:"November", title:"What He Didn't Say", available:true,
+    html:`
+      <p>Rosa's own someday reasons came out in pieces over the following fortnight, not as one confession but as a slow accumulation Killian had to earn the right to, the way trust actually works when two people are doing it properly instead of performing it for each other for effect.</p>
+      <p>Her last serious thing, two years back, had ended badly enough that she'd taken almost a year off from anything resembling it, not out of heartbreak exactly, more out of a hard-won wariness about her own judgement, a caution she'd built brick by brick and wasn't about to hand over lightly.</p>
+      <p>"I picked someone who lied constantly," she told him, one night, matter of fact, no self-pity in it, just the flat delivery of someone who'd told the story enough times to have worn the rawest edges off it. "Small stuff mostly. Where he'd been, who he'd seen, what he'd actually spent the evening doing. Nothing you could ever really catch him on, just enough wrongness in the details that I spent a year feeling mad for noticing things that turned out, every single time, to be true."</p>
+      <p><em>I remember exactly where I was sitting when she told me that. I remember, more shamefully, exactly what I was thinking while she told me: not sympathy, not even properly listening at first, but a cold little flare of recognition, because I had, at that exact moment, an unmentioned text message and an unmentioned decision not to mention it, sitting in my own chest like a stone I'd swallowed and was hoping might just dissolve on its own if I ignored it long enough.</em></p>
+      <p>"That sounds rubbish," he said, which was true and also nowhere near enough, a sentence that cost him nothing and gave her nothing either.</p>
+      <p>"It was. I got good at spotting it after, though. The small wrongness. The gap between what someone says and what their face does while they're saying it. You'd be amazed how much a face gives away, once you've been burned enough to start actually watching for it."</p>
+      <p>He should have told her about Nadia right then. He had, by his own later reckoning, at minimum four separate clean openings over the following two weeks, moments where the truth would have cost him something manageable, an awkward evening, maybe a few days of her being cool with him, nothing that wouldn't have healed given time and honesty in roughly equal measure.</p>
+      <p>He didn't take any of them.</p>
+      <p><em>I've turned this over more than almost anything else in this book, trying to find the version of myself who had a good reason. I don't think I do. I think I liked how things were going too much to risk it, and I mistook that liking for a reason to protect it with silence, when actually the silence was the thing putting it at risk the whole time, quietly, the way damp gets into a house long before anyone notices the damage it's doing behind the plaster. That's the trouble with wanting something enough: it makes you stupid about exactly the wrong details, the ones that matter most.</em></p>
+      <p>They fell asleep that night with the radiator ticking and Rosa's hand loosely in his, and Killian lay awake a long while after, listening to her breathing even out, thinking about faces giving things away, and wondering, with a discomfort he didn't examine too closely, what his own face had been doing while he'd sat there saying nothing.</p>
+      <hr/>
+    `
+  },
+  {
+    n:12, month:"November", title:"The Good Stretch", available:true,
+    html:`
+      <p>If you'd asked Killian, at any point during the back half of November, to name the best fortnight of that whole autumn, he wouldn't have hesitated, wouldn't have needed a second to think about it.</p>
+      <p>Aaron came down from Leeds for a weekend, the girlfriend and the house and all of it left behind for two days, and Killian watched his brother meet Rosa across a kitchen table and clock, within about ten minutes, that something had shifted, some visible easing in Killian he hadn't seen in years, if Aaron's face was any judge of it.</p>
+      <p>"She's good for you," Aaron said, later, the two of them alone with cans in the cold outside Killian's flat, breath fogging between them, streetlight doing its orange thing on the wet pavement. "You seem less like you're waiting for something bad to happen. You used to have that look all the time, even as a kid. Waiting-for-the-other-shoe look. Don't have it tonight."</p>
+      <p>"I am less like that. I think. Some days."</p>
+      <p>"Good. You spent a long time doing the thing where you dated the worry instead of the person, if that makes sense. Whoever you were with, you were really just there with the worry, and they were incidental to it."</p>
+      <p><em>Aaron had a way of saying the truest things sideways, wrapped in something that sounded almost like a joke, so you could take it or leave it depending on how brave you were feeling that particular evening. I took it that weekend. I wish, more than almost anything else in this book, that I'd kept taking it, kept that particular kind of listening going past the two days he was actually here to say it to my face.</em></p>
+      <p>Rosa met Callum properly too, the three of them at Delgado's on the Saturday, and Killian watched with something close to disbelief as the two people who knew him best in entirely different registers got on immediately, Callum's piss-taking meeting its match in Rosa's flat refusal to be rattled by any of it, giving as good as she got within about four minutes of being introduced.</p>
+      <p>"He tell you about the sunrise thing?" Callum asked her, at one point, grinning, half expecting to have found new material to work with.</p>
+      <p>"Ages ago," Rosa said, unbothered, and Killian felt something warm and unfamiliar settle in his chest at the fact that she'd told the truth without checking with him first, that there was nothing between them anymore that needed managing, no careful choreography around what could and couldn't be said in front of which audience.</p>
+      <p>"Bet he didn't tell you about the time he cried at a nature documentary about migrating birds," Callum tried, undeterred.</p>
+      <p>"He did, actually. Very moving, apparently. Something about the ones that don't make it."</p>
+      <p>Killian put his head in his hands, laughing despite himself, and thought, not for the first time that fortnight, that he had never before watched two people he loved get on this easily, without him having to manage or translate or smooth anything between them.</p>
+      <p><em>Nothing except the one thing. I want to flag that even here, in the middle of what I'm calling the good stretch, because that's the honest shape of it: the good stretch and the unmentioned text message were happening at the same time, in the same fortnight, sometimes in the same afternoon. Good things and the seeds of their own ending don't take turns, whatever the tidier version of this story might want you to believe. They happen together, tangled up in each other, and you only get to see the shape of it afterward, when it's too late to matter, when the seeing changes nothing about what already grew.</em></p>
+      <p>The last Sunday of that fortnight, they walked the whole length of the canal in proper cold, breath visible, hands jammed in pockets until Rosa took his out of his and held it instead, cold fingers finding his, and Killian thought, with a clarity that frightened him slightly, that this was the first time in his adult life he'd wanted a single ordinary afternoon to simply not end, to just keep going, unremarkable and entirely enough.</p>
+      <p>It ended anyway. They all do. He just didn't know yet how badly the next one was going to.</p>
+      <hr/>
+    `
+  },
+  {
+    n:13, month:"November", title:"Someone Else's Coat", available:true,
+    html:`
+      <p><em>I've put off writing this chapter longer than any other in the book. Not because I don't remember it. Because I remember it too well, in more detail than I've ever wanted to, and writing it down means living it again on the page, which is its own particular punishment.</em></p>
+      <p>Rosa was away that weekend, her sister's birthday, a family thing three hours north that Killian hadn't been invited to yet and understood, without resentment, that he wasn't supposed to be, not this early, not until whatever this was had earned that kind of introduction properly.</p>
+      <p>He told himself he was fine with a weekend alone. He wasn't built for weekends alone, not really, not that autumn, not with the particular restlessness that had defined his whole year so far, and by Saturday night he was at The Slate out of nothing more complicated than habit and restlessness, the two things that had got him into every piece of trouble this book has catalogued so far, working together the way they always did.</p>
+      <p>Nadia was working. Of course she was working. He knew her shifts without meaning to have memorised them, some part of his brain keeping the schedule current without his permission.</p>
+      <p>"Stranger," she said, when she clocked him at the end of the bar, and something in her voice had the particular warmth of a door that had never actually been shut, just left unlatched, waiting for exactly this kind of Saturday.</p>
+      <p>"Been busy."</p>
+      <p>"I heard. Priya mentioned you'd got serious with someone. Good for you, genuinely, I mean that."</p>
+      <p>"Something like that. Yeah. It's good. She's good."</p>
+      <p>"Good for you," she said again, and he believed, at the time, that she meant it, and maybe she did, but meaning it and being immune to an old pull are two entirely different things, and neither of them were immune to anything by midnight, three drinks in on both sides, old jokes finding their old rhythm without either of them meaning to fall back into it.</p>
+      <p><em>I'm not going to dress this up with more atmosphere than it deserves. It wasn't a slow seduction, some inevitable current neither of us could resist, whatever a more forgiving version of this story might want to claim on my behalf. It was two people who knew each other's old shape too well, three drinks in, alone in a back office at closing time because Nadia said she needed help carrying stock and he said yes without thinking twice about why she'd need help with something she did alone every other night of the week. And it was a kiss that lasted longer than either of us could have pretended was accidental, and it was me leaving twenty minutes later with my coat done up wrong and a feeling in my chest like I'd swallowed glass.</em></p>
+      <p>He didn't stay. He wants that recorded, though he's aware, writing it now, that it changes nothing about what happened, only the shape of how badly, a distinction that mattered enormously to him that night and matters considerably less now, looking back at it plainly.</p>
+      <p>Outside, the sky was nowhere near light yet, properly black, proper November cold, and Killian stood on the pavement doing his coat up correctly with hands that wouldn't quite cooperate, fumbling the buttons twice, and felt, for the first time that autumn, a version of the dawn-guilt that had nothing to do with the sun at all. It was just guilt, plain and total, arriving early because it had somewhere worse to be than waiting for sunrise.</p>
+      <p><em>I want to tell you I went home and sat with it, worked out immediately what I'd done and resolved to tell Rosa the moment she was back. I did go home. I did sit with it, most of that night, awake, coat still on, sitting on the edge of my own bed like a man waiting for a verdict that hadn't been handed down yet. But I didn't resolve anything. I just felt sick, and tired, and afraid, and told myself, the way you do when you're twenty-three and haven't yet learned that delay is its own decision with its own consequences, that I'd work out what to do about it later.</em></p>
+      <p>Later arrived faster than he expected. It always does.</p>
+      <hr/>
+    `
+  },
+  {
+    n:14, month:"November", title:"The Thing Callum Saw", available:true,
+    html:`
+      <p>Callum had been at The Slate that night too, it turned out, a fact Killian didn't discover until three days later, in the worst possible way, standing in his own kitchen with his best mate's face doing something he'd never seen it do before, not even at Delgado's months back.</p>
+      <p>"I wasn't going to say anything," Callum said, standing just inside the doorway like he hadn't decided yet whether he was staying. "I told myself it wasn't my business. I've been telling myself that for three days and I can't do it anymore, it's eating me alive not saying it."</p>
+      <p>"Say what, Cal."</p>
+      <p>"Don't." His voice had an edge Killian had never heard directed at him before, not even that Friday at Delgado's months back. "Don't make me say it like you don't know exactly what I'm about to say. I was at The Slate. I was in the corner with the lads from work, you didn't clock me, too busy. I saw you go in the back with her. I saw what your face looked like when you came out. I've known you twelve years, Killian. I know that face."</p>
+      <p>The kitchen went very quiet, the kind of quiet that has weight to it. Killian's first instinct, shameful even in the moment, was to reach for a version of events smaller than the truth, the same reflex that had failed him with Rosa about the text messages, failing him again now on a considerably larger scale.</p>
+      <p>"It wasn't what you think."</p>
+      <p>"It's exactly what I think, or you'd have said something by now instead of letting me find out by accident and sit on it for three days feeling sick about whether to tell you I knew."</p>
+      <p><em>This is the fight I raised my voice in that I regret more than any other in this book, worse even than Ellie at the Fox and Anchor, because this time the person on the receiving end hadn't done anything except tell me the truth I'd been too much of a coward to tell myself, and had, if anything, protected me for three whole days before he couldn't manage it any longer.</em></p>
+      <p>"You don't get to stand there and judge me, Cal. You don't know what it's like." Killian's voice was climbing again, the same reflex from Delgado's, louder now, filling the small kitchen. "You don't know what it's like to have someone who gets you the way she does, who's always just there, always been there, and you're stood here acting like I planned it, like I went out looking for it."</p>
+      <p>"I don't care what it's like!" Callum's voice cracked up loud enough that a neighbour's dog started barking through the wall. "I don't care what it's like, Killian, because it's not about you right now, it's about Rosa, who doesn't know, who's up north at her sister's having no idea that the bloke she trusts kissed someone else the second her back was turned, and you're stood here trying to make me feel bad for telling you I saw it, like I'm the one who's done something wrong here!"</p>
+      <p>Killian had no answer for that because there wasn't one worth giving. He'd built a version of the last four months where he was, on balance, mostly the wronged party, mostly the one trying his best against a run of bad luck he hadn't asked for, and Callum's flat, furious, entirely accurate account of what he'd actually done had just taken a wrecking ball to the whole structure of that story, left nothing standing that he could point to as an excuse.</p>
+      <p>"What do you want me to say," Killian said, quieter now, the fight gone out of him as fast as it had arrived, leaving something hollow behind it.</p>
+      <p>"I want you to tell her. Not because I'm going to, though God knows I've thought about it the last three days, lying awake going back and forth on it. Because you owe her that, and because I'm not going to be the one carrying a secret about my mate that's this size. That's not a mate thing to ask of me, and I won't do it, not even for you."</p>
+      <p><em>He was right. He was right about all of it, and I knew he was right even as I stood there wanting, badly, for there to be some angle I hadn't considered that would make this smaller than it was. There wasn't one. Some things are exactly as big as they look, and this was one of them, and Callum, God love him, was the one who finally made me stop looking for a smaller version to hide inside.</em></p>
+      <p>Callum left without finishing his tea, the mug still sitting there going cold on the counter long after the door shut behind him. Killian sat alone in his kitchen for a long time after, phone in his hand, Rosa's name at the top of his recent messages, and could not, for the better part of an hour, make himself press call, watching the cursor blink in the empty text box like it was waiting for him to be braver than he currently had it in him to be.</p>
+    `
+  },
+  {
+    n:15, month:"November", title:"A Door, Shut Wrong", available:true,
+    html:`
+      <p>He didn't call. He told himself, driving to the truth by way of every excuse available to him, that this was a conversation for in person, that Rosa deserved to hear it looking at his face rather than down a phone line, and that was true as far as it went, but it was also, underneath, another few days bought for a coward who wasn't ready, days he spent rehearsing sentences that all sounded worse the more he practised them.</p>
+      <p>She came back on the Tuesday. He went round Wednesday evening, having rehearsed an opening line so many times it had stopped meaning anything by the time he actually said it out loud, the words gone smooth and useless with overuse, like a coin rubbed featureless in a pocket.</p>
+      <p>"I need to tell you something, and I need you to let me get through it before you say anything."</p>
+      <p>Rosa's face changed before he'd said another word. Some instinct in people who've been lied to before, an early warning system built from bad experience, and Killian watched it fire in real time, watched her whole body shift half an inch back from him without her seeming to notice she'd done it.</p>
+      <p>"Killian."</p>
+      <p>"Please. Let me get through it."</p>
+      <p>He told her. All of it, the text message weeks back that he'd deleted and not mentioned, the second one, the night at The Slate, the back office, the coat done up wrong on the walk home. He didn't dress it up and he didn't excuse it, which was, he'd think later, the one thing he got right in the whole telling, the only decision in the entire sequence he could look back on without wincing.</p>
+      <p><em>I want to record her face here and I find I can't, not properly, because I was too busy watching my own hands, unable to look at her directly while I said it, tracing the grain of her kitchen table with one finger like it might tell me something useful. I remember the silence after more than I remember her expression. It went on long enough that I started to think, absurdly, that maybe silence was going to be the whole response, that she'd just let it sit there unanswered forever, and some cowardly part of me almost preferred that to whatever was coming.</em></p>
+      <p>"Get out," she said, finally. Quiet. Quieter than he'd braced for, which somehow made it worse, made the whole kitchen feel colder than the actual temperature accounted for.</p>
+      <p>"Rosa, I'm not trying to."</p>
+      <p>"I said get out." Her voice found its volume then, all at once, the quiet breaking into something with real force behind it, something that had clearly been building the whole time she'd sat there silent. "You don't get to stand in my kitchen and tell me you kissed someone else and then also expect me to manage your feelings about telling me. Get out of my flat."</p>
+      <p>"Can we just talk about this properly?"</p>
+      <p>"There's no just, Killian!" She was properly shouting now, the kind of volume that would have embarrassed him to produce in front of neighbours except he understood, watching her, that she'd earned every decibel of it and he hadn't earned the right to mind, not tonight, maybe not for a long time. "I told you about the last one. I told you exactly what it did to me, the small lies, the not-quite-truths, and you sat there and nodded like you understood and then you did the exact same thing to me within a month. Do you understand how that lands? Do you have any idea?"</p>
+      <p><em>I didn't, not fully, not that night. I understood the fact of what I'd done. I didn't yet understand what it had cost her specifically, on top of the general cost anyone would carry, because I hadn't listened closely enough, months earlier, to what she'd actually told me about the shape of her own wound, had heard it as information rather than as a warning I was somehow, impossibly, about to walk straight into. I was too busy being moved by her honesty, that night on the canal path, to do anything useful with it when it mattered.</em></p>
+      <p>He left. There wasn't anywhere else the conversation could have gone, and some small, still-functioning part of him knew that pushing further would only make it worse, though knowing that didn't stop the walk home from being one of the longest of his life, cold enough that his eyes stung, though he'd have struggled, honestly, to separate that from the rest of it, from the general wreckage of feeling that had nothing to do with temperature at all.</p>
+      <p>The door hadn't slammed. That was almost the worst part. She'd shut it firmly, deliberately, the click of something being decided rather than the bang of something breaking, and Killian stood on the step a moment after, listening to a door that hadn't even needed to slam to tell him exactly how finished it was, how thoroughly and calmly she'd already made up her mind before he'd even finished talking.</p>
+      <hr/>
+    `
+  },
+  {
+    n:16, month:"November", title:"Everything Owed", available:true,
+    html:`
+      <p>The week after didn't have a shape he could describe as anything other than grey. He went to the warehouse and did his shifts without incident, clocking in and out on time, lifting what needed lifting, which felt, in a bleak way, like the only part of his life still functioning on schedule, the only part still making sense.</p>
+      <p>He didn't hear from Rosa. He didn't text her, either, having worked out, slowly, painfully, over several long evenings alone in his flat, that whatever right he'd had to her attention had been spent entirely and wasn't coming back on credit, no matter how badly he wanted to believe otherwise at two in the morning.</p>
+      <p>Nadia text once, on the Thursday, three words he didn't have the stomach to read past the preview: <em style="display:inline;border:none;padding:0;">you ok? heard.</em> He deleted it without opening it properly, the first time all autumn he'd managed that particular discipline, and felt no pride in it at all, only the flat recognition that discipline arriving this late helped nobody, least of all Rosa, who'd already paid the price for all the times it hadn't arrived in time.</p>
+      <p><em>This is the part of the story where I'd like to tell you I fell apart in some cinematic way, stopped eating, stopped sleeping, gave everyone around me a clean, visible signal that I understood the size of what I'd lost. It wasn't like that. It was quieter and worse. I just went hollow for a while, did the minimum required of me each day, ate standing up at the counter because sitting down to a proper meal felt like more effort than it was worth, and felt, underneath the hollowness, a low, constant hum of a bill finally coming due after months of running up a tab I hadn't let myself look at properly.</em></p>
+      <p>Callum came round on the Friday, first contact since the kitchen argument, and Killian braced for another round of the same fury, deserved as it would have been, standing there ready to take it.</p>
+      <p>It didn't come. Callum just sat on the sofa, quiet, coat still on like he hadn't decided yet how long he was staying, and after a while said, "You look rough."</p>
+      <p>"Feel rough."</p>
+      <p>"Good. You should."</p>
+      <p>"I know, Cal."</p>
+      <p>"I'm not having a go anymore. I said what I needed to say the other week. I just wanted to check you weren't doing anything daft, sat here on your own not eating properly and not talking to anyone."</p>
+      <p><em>That was Callum's whole nature, distilled into one visit: furious when it mattered, and then, once the fury had done its job, simply present, without needing an apology to make the presence conditional on one. I didn't deserve it. I've said that a lot in this book about a lot of things. I mean it every time I say it, and I meant it most of all that Friday, watching him sit there in his coat, having every reason to still be angry and choosing, instead, to just be there.</em></p>
+      <p>"I lost her, Cal."</p>
+      <p>"You did. You lost her because of something you did, not something that happened to you, and I need you to actually sit with that distinction instead of just being sad about the outcome, because I've watched you be sad about outcomes all autumn without once properly reckoning with the causes that got you there."</p>
+      <p>It landed harder than anything Rosa had said, oddly, because it wasn't delivered in anger, just plain fact from someone who'd known him long enough to have earned the right to say it plainly, without cruelty, which somehow made it cut deeper than cruelty would have.</p>
+      <p><em>Guilt with bad timing, Rosa had called it, back on the canal path in what already felt like a different season entirely, a different version of himself standing on that bridge. I understood, sitting there with Callum, that the guilt had never actually been about the sunrise at all. The sunrise was just the hour it liked to visit, the appointment it kept most reliably. The thing itself had been waiting the whole time for something worth actually earning it, and now it finally had one.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:17, month:"November", title:"The Shouting Kind of Sorry", available:true,
+    html:`
+      <p>He tried once, properly, two weeks later. Not a text, not a call. He went to her flat on a Sunday afternoon, sober, sun barely up over the rooftops in the thin grey way November light arrived those days, and knocked, standing there rehearsing nothing this time, having decided the rehearsed version was part of what had gone wrong before.</p>
+      <p>Rosa opened the door and didn't invite him in, which told him most of what he needed to know before either of them said anything, standing there in the doorway with the cold coming in around both of them.</p>
+      <p>"I'm not here to ask for anything," he said. "I just wanted to say it properly. I'm sorry. Not the kind of sorry that wants something back for it. Just sorry."</p>
+      <p>"Okay," she said. Not cold, exactly. Just closed, the door of her held at the same firm angle as the actual door in her hand, neither one giving an inch.</p>
+      <p>"That's it? Okay?"</p>
+      <p>"What do you want me to say, Killian?"</p>
+      <p>"I don't know. Something. Anything other than okay."</p>
+      <p>And here was the part he hadn't expected, the part that surprised him even as it was happening: his voice climbed again, the old reflex, frustration finding volume the way it always had, except this time it wasn't defensive, wasn't trying to win anything, just raw and unplanned and entirely misdirected at a woman who owed him nothing further, certainly not the specific shape of forgiveness he'd apparently, shamefully, still been hoping to receive when he'd told himself he wasn't here to ask for anything.</p>
+      <p>"I came here and said sorry properly, actually properly, and you're just going to stand there and give me nothing back?"</p>
+      <p>"I don't owe you a reaction that makes you feel better!" Her voice matched his then, loud enough that a neighbour's curtain twitched somewhere down the row, both of them standing on her doorstep like something out of a play neither had rehearsed. "You don't get to apologise and then get angry when the apology doesn't produce the result you wanted. That's not an apology, that's a transaction, and I'm not doing it with you, not today, not like this."</p>
+      <p><em>She was right, and I knew she was right even as I stood there red-faced on her doorstep on a Sunday morning, and the knowing didn't stop the shame arriving about four seconds too late to prevent the shouting, same as it always had, all autumn, every single time, the pattern repeating itself with a precision that would have been almost funny if it hadn't been my own life.</em></p>
+      <p>"I'm sorry," he said again, quieter now, the fight draining out as fast as it had come, same pattern as the kitchen with Callum, same pattern as the pub with Ellie, a shape he was only now, standing on this particular doorstep, beginning to properly recognise as his own, repeating, unbroken, until something forced him to look at it directly instead of past it.</p>
+      <p>"I know you are," Rosa said. "I believe that you're sorry, Killian. I do. But sorry isn't the same as different, and I don't know yet if you're different, and I'm not going to find out standing on my own doorstep listening to you raise your voice at me for the second time in a month."</p>
+      <p>She shut the door. Gently, again, no slam, which had somehow become worse than a slam could ever have been, a door closing with the calm certainty of someone who has already done all her deciding somewhere else, in private, and has nothing left to work out in front of him.</p>
+      <hr/>
+    `
+  },
+  {
+    n:18, month:"November", title:"What Was Left", available:true,
+    html:`
+      <p>December was two weeks off and Killian could feel it in the mornings now, proper cold, the kind that got into a coat regardless of how many layers were under it. Aaron's jacket had started to feel less like a costume and more like the only thing keeping actual warmth in, worn thin at the elbows in a way that felt, some mornings, like a fair description of himself too.</p>
+      <p>He didn't go out for a full week after the doorstep. Not out of any grand resolution, nothing so tidy as a decision to change. He just didn't have it in him, the specific energy required to sit in a pub and perform being fine, and for the first time in longer than he could remember, he let himself simply not do it rather than forcing his way through the performance anyway, night after night, for an audience that had never actually asked for the show.</p>
+      <p><em>This is the part of the story that doesn't photograph well, if that makes sense. There's no scene here, no argument, no dramatic gesture. Just a lad sitting in his own flat most evenings, working out, slowly and without much grace, that the pattern he'd been living in for three months hadn't been a series of separate bad nights. It had been one long bad night, stretched out, wearing different faces, dressed up each time to look like something new when it was really the same thing coming back around.</em></p>
+      <p>Callum came round most evenings that week, not to talk him through it exactly, just to be present, the two of them watching television neither of them properly followed, cans going warm on the coffee table, and somewhere in the middle of that ordinary, undramatic company, Killian found himself saying something he hadn't planned to say out loud.</p>
+      <p>"I think I did the same thing to Rosa I was scared Ellie was doing to me."</p>
+      <p>Callum didn't say anything for a moment, letting it sit, the telly murmuring on in the background, neither of them looking at it anymore.</p>
+      <p>"Go on."</p>
+      <p>"I kept a door open. The whole time. Even when I meant every good thing I said to her, I kept this one door cracked, just in case, just so I wouldn't have to fully commit to anything that could actually hurt if it went wrong. And I called that self-protection. But it's not protection, is it. It's just a smaller kind of lying, dressed up nicer."</p>
+      <p>"No," Callum said. "It's not protection. Took you a while to get there, mind."</p>
+      <p>"Feels a bit late to have got there."</p>
+      <p>"Maybe. Or maybe it's exactly on time, and you're just annoyed it wasn't early enough to save the bit you wanted saved. Two different things, on time and early enough. You've been mixing them up your whole life, far as I can tell."</p>
+      <p><em>I've thought about that distinction more than almost anything else Callum ever said to me. On time and early enough aren't the same thing. I'd spent three months confusing them, thinking that if a lesson didn't arrive before the damage, it didn't count as arriving at all, that anything learned too late was worthless. That's not true. It just means the lesson has a different job now: not preventing the wreck, but making sure you actually learn to read a chart before the next one comes.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:19, month:"November", title:"Frost on the Canal", available:true,
+    html:`
+      <p>He went back to the bridge on a Friday near the end of November, alone, the first proper frost of the year silvering the railings, his breath a solid, visible thing in front of him with every step, the whole towpath quiet in a way it never was in September, most of the summer crowd long gone indoors for the season.</p>
+      <p>The pub crowd had thinned that week, most people already half into their Christmas plans, and Killian had found, without quite deciding to, that he preferred the walk home alone lately, no Ellie's taxi to watch pull away, no Nadia's shift to time his arrival around, no Rosa's hand finding his in the cold. Just the canal, and the cold, and the particular silence of a city easing itself toward winter, streetlights doing their orange work along the water.</p>
+      <p><em>I want to be honest that I thought about texting Rosa that night. I had the message half-written twice, deleted both times, not out of nobility exactly, more out of a hard-won, recent understanding that a message sent for my own comfort, to close a loop I wanted closed on my own schedule, wasn't a kindness to her at all. It was just the same old habit wearing a new, more patient looking coat, dressed up nicer than before but still fundamentally about what I needed rather than what she did.</em></p>
+      <p>He stood on the bridge and watched the sky begin its slow work, the same performance it always put on, orange bleeding up under grey, and waited for the familiar guilt to arrive on schedule, the way it always had, reliable as anything in his life had been that autumn.</p>
+      <p>It came. Quieter than before, though, less like a verdict and more like a companion he'd finally stopped arguing with, an old friend he understood now he'd be walking alongside for longer than one autumn, maybe for good, maybe just in this specific shape until he'd earned the right to a different one, a lighter one, further down the road.</p>
+      <p>"That's another one gone, then," he said, out loud, to the water, same as the first morning of this whole book, and heard, this time, something different underneath the familiar words. Not just loss. Something closer to accounting. A tally being kept honestly, for once, instead of hidden from himself in the noise of another night out, another drink, another distraction.</p>
+      <p><em>Three months. That's all it had been, start to finish, though it had felt, living through it, like something closer to a full year, the way any stretch of your life does when you're twenty-three and everything is still happening to you for what feels like the first time. September to November. A jacket that used to be my brother's. A girl who became furniture and then stopped being anything to me at all. A girl I used to avoid feeling something else, feeling anything real. A girl who saw straight through me and stayed anyway, for a while, until I gave her a reason not to.</em></p>
+      <p><em>I'm not going to tell you, from wherever I'm standing now telling you this, that I fixed myself completely by the time the frost set in properly. That would be a tidier story than the one I actually lived, and I promised you at the start I wasn't going to give you the tidy version, whatever it cost me to keep that promise all the way through.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:20, month:"November", title:"Dawn, Again", available:true,
+    html:`
+      <p><em>Last one. For now, anyway. I've thought about how to end this more than any other part of the telling, and I've landed on giving it to you the way it actually happened, rather than the way a better storyteller might have shaped it for you, with a neater bow on it than real life tends to offer.</em></p>
+      <p>The first of December fell on a Sunday, and Killian spent the Saturday night before it at the Fox and Anchor, same table, same jukebox with its same forty songs, Callum across from him same as the very first page of this whole account, like the autumn had come full circle back to where it started, if not quite where either of them had expected to land.</p>
+      <p>"You seem different," Callum said, somewhere around midnight, not a question exactly, more an observation he'd been sitting on for a while before deciding to say it.</p>
+      <p>"Do I?"</p>
+      <p>"Bit. Quieter, maybe. Not sad-quiet. Just quiet. Like you're actually in the room instead of half out the door already, working out your excuse for leaving."</p>
+      <p>Killian turned his glass a half circle on the table, thinking about how to answer that honestly, a habit he was still building, still clumsy at, three months into actually trying, still getting it wrong more often than right.</p>
+      <p>"I think I'm working some stuff out," he said. "Slowly. Badly, probably, if you asked most people involved."</p>
+      <p>"Most people involved would probably say that, yeah."</p>
+      <p>"Cheers, Cal."</p>
+      <p>"I'm not being funny. I mean it as a compliment, in its own way. Working something out badly still beats not working it out at all. You've been doing the second one for years, long as I've known you."</p>
+      <p><em>He wasn't wrong, and I'd stopped, by December, resenting him for being right, which felt, in its own small way, like the actual beginning of something, more than any specific decision I could point to, more than any resolution I'd made lying awake at three in the morning.</em></p>
+      <p>His phone buzzed near one in the morning, as he was pulling his coat on to leave, same coat, still his brother's, still slightly too big through the shoulders in a way he'd stopped minding months ago, had almost started to think of as the right fit. He looked at the screen expecting nothing in particular and found Rosa's name there, first time in three weeks, and felt his whole chest do something complicated before he'd even read the words.</p>
+      <p><em>just saw a dog that looked exactly like the one from that film we hated. thought you'd want to know.</em></p>
+      <p>Nothing more than that. No opening, no closing, no indication of what it meant beyond the bare fact of itself: she'd seen something, and thought of him, and decided, for whatever reason, on whatever terms, to tell him so, unprompted, after three weeks of nothing.</p>
+      <p>He stood in the doorway of the Fox and Anchor for a long moment, cold air on one side, warm noise on the other, phone lit up in his hand, and didn't know, in that moment, and doesn't fully know now, telling you this, what it meant, or what came after, or whether it meant anything at all beyond a woman noticing a dog and having, apparently, not entirely deleted his number, still carrying some small space for him somewhere.</p>
+      <p><em>I could tell you what happened next. Some day, maybe, I will. But I said at the start of this book that I don't come out of it looking good, and I meant that as a promise about honesty, not as a promise about endings, and the honest truth is that this part of the story hasn't finished happening yet, not in any way I'm willing to tidy up for you before it has, not even now, with all this distance between me and the lad standing in that doorway.</em></p>
+      <p>Outside, the sky over Ashcombe hadn't started its slow work yet, still properly dark, still hours off whatever it was going to do that particular Sunday morning. Killian put his phone away, unanswered for now, not out of strategy this time, just because he genuinely didn't know yet what the true thing to say back was, and for the first time in longer than this whole story had covered, he was willing to wait until he did, rather than filling the silence with whatever came easiest.</p>
+      <p>He stepped out into the cold. Somewhere behind him, the pub door swung shut, and somewhere ahead, invisible yet, the dawn was already on its way, the same as it always had been, the same as it always would be, whether or not, this particular morning, he decided to be there to meet it.</p>
+    `
+  },
+  {
+    n:21, month:"December", title:"Just Friends", available:true,
+    html:`
+      <p><em>Second book, if you're keeping count, though nobody warned me at the time that a life could have volumes like this, one bleeding straight into the next without so much as a chapter break to catch your breath. Winter now. Ashcombe under a sky that had stopped bothering with orange most evenings and gone straight to a flat, early dark instead, streetlights doing all the work the sun used to.</em></p>
+      <p>The dog text sat unanswered for four days before Killian worked out what to say back, drafting and deleting a dozen versions that all sounded either too eager or too cold, landing eventually on something smaller than he wanted it to be and bigger than he meant to let on: <em style="display:inline;border:none;padding:0;">made me laugh. hope you're well.</em> Rosa replied within the hour, which felt, after three weeks of nothing, like a door swinging open faster than his hand was ready for it.</p>
+      <p>They met for coffee, not a pub, which told him something before either of them had said a word, a daytime place near the canal with mismatched chairs and a till that only took cash, the kind of neutral ground two people choose when they've already decided, separately, what the meeting is and isn't going to be, and Killian spent the walk over rehearsing a version of himself that could sit across from her and behave, could take whatever shape she'd decided to offer without grabbing for more.</p>
+      <p>"You look well," she said, when he sat down, and he couldn't tell if she meant it as observation or as the opening line of something more careful.</p>
+      <p>"Feeling a bit more like myself. Slowly."</p>
+      <p>"Good. That's good, Killian. I've been worried, in a background sort of way. Not enough to text every day, but enough that it sat there."</p>
+      <p>"I don't want to pretend the autumn didn't happen," she went on, both hands around a mug she wasn't drinking from, her eyes fixed somewhere just past his shoulder like the words were easier to find there. "But I also don't want to just cut you out completely. Callum would never forgive either of us, for one thing, and for another, I don't actually want to. I liked you. Some of that doesn't just switch off because you did something stupid."</p>
+      <p>"So what does that leave."</p>
+      <p>"Friends. Properly, not the kind of friends people say when they mean something else and both know it. I need you to actually mean it if you say yes, not just say it to keep a door open you're not entitled to anymore."</p>
+      <p><em>I said yes. I want to be honest that I said it too fast, before I'd let myself feel the actual size of what I was agreeing to, because saying yes quickly felt, in the moment, like proof I could handle it. I could not, in fact, handle it. Not yet. Not for months. But I didn't know that yet either, sitting there with a coffee going cold, watching her decide, in real time, to give me a smaller, safer version of herself than the one I'd lost, and mistaking my own relief at being let back in at all for actual readiness.</em></p>
+      <p>"Friends," he agreed. "I can do friends."</p>
+      <p>"Good. Because I mean it, Killian. I'm not doing the thing where I say friends and then get funny about you actually living like we're friends. If I mention someone, if I'm seeing someone, I need you to be able to hear that without it being a whole thing. That's the actual test of it, not the coffee, not this conversation. The test comes later, when there's something to hear."</p>
+      <p>He should have clocked the specific shape of that sentence, the way she'd chosen "if" instead of "if ever," a door she'd already half-opened in her own head weeks before he was invited to know about it. He didn't clock it, not properly, too relieved at being let back into her orbit at all to notice the size of what she'd just quietly warned him about, nodding along like she'd said something ordinary instead of something that would matter enormously in about six weeks' time.</p>
+      <p>"I can do that," he said, and believed it, the way you believe most things you haven't been tested on yet, the way a man believes he can swim right up until the water actually closes over his head.</p>
+      <hr/>
+    `
+  },
+  {
+    n:22, month:"December", title:"The Space Where She Was", available:true,
+    html:`
+      <p>Being friends with Rosa turned out to have a shape Killian hadn't anticipated: better than nothing, worse than what he actually wanted, a kind of low, constant ache that lived just under the surface of otherwise ordinary conversations about films and work and whether the canal ever froze properly in a bad enough winter, conversations that would have felt like nothing at all with anyone else and felt, with her, like small acts of endurance.</p>
+      <p>They text most days. Nothing that would have looked, from the outside, like anything other than what it claimed to be. She'd send him something funny she'd seen, some overheard nonsense from the bus or a picture of a dog that had nothing to do with the first one, he'd send back something equally unremarkable, and underneath every single exchange sat a question neither of them asked out loud: whether either of them believed this was sustainable, or whether they were both just pretending, for different reasons, that it was.</p>
+      <p>"You're doing the thing," Callum said, one evening at Killian's flat, watching him check his phone for the third time in ten minutes, the telly murmuring away unwatched between them.</p>
+      <p>"What thing."</p>
+      <p>"The thing where you're 'just friends' with someone and treat every single text like it might mean something it doesn't. I've watched you do it for a fortnight now. It's doing you no good, mate, and I don't think it's doing her any good either, watching you hang on every message like it's got a hidden second meaning buried in the punctuation."</p>
+      <p><em>Callum had a gift, that whole winter, for saying the exact thing I most needed to hear and least wanted to, usually within the same ten seconds, and I want to record, in fairness to him, that I resented him for it far more than the observations themselves deserved, snapping at him more than once for simply being right at an inconvenient moment.</em></p>
+      <p>"I'm not hanging on anything. We're friends. Friends text."</p>
+      <p>"Friends don't reread the last message six times looking for a full stop that means something. I've seen you do that. Actually watched you do it, sat right there on that sofa, thumb hovering like you were defusing something."</p>
+      <p>Killian didn't have an answer, because Callum wasn't wrong, and the not having an answer had become its own kind of tell that winter, a silence that told on him louder than any denial would have, filling the gap where a proper defence should have been.</p>
+      <p><em>The truth, which I couldn't have said out loud to Callum that evening even if I'd wanted to, was that I'd built the friendship on a private, unexamined hope that it was a waiting room rather than an ending, that if I did the friends bit well enough, patiently enough, some door would eventually open back onto what we'd actually had. I didn't say that to anyone. I barely let myself think it in full sentences, kept it folded up small somewhere I didn't have to look at it directly. But it was there, underneath every text, the whole shape of my winter resting on a hope I hadn't earned the right to have.</em></p>
+      <p>The city had gone properly dark by half four most days now, streetlights on before Killian even finished his shift, and something about the early dark made the whole autumn feel more distant than the calendar said it should, like a different life he'd lived once and was now watching from slightly outside it, a film he'd seen but couldn't quite place himself inside anymore.</p>
+      <p>"You need to actually meet someone else," Callum said, later that same evening, gentler now. "Not to get over her. Just because you're twenty-three and sitting in your flat waiting for texts isn't a personality, mate. You had one once. I liked it better."</p>
+      <hr/>
+    `
+  },
+  {
+    n:23, month:"December", title:"Home for Christmas", available:true,
+    html:`
+      <p>Aaron came down again for the actual holiday this time, Leeds traded for four days at their childhood house, a semi on a street that hadn't changed much except for which neighbours' cars sat in which driveways, and their mother's absence sat in every room the way it always did that time of year, three years on now and still somehow the loudest thing in the house, louder at Christmas than at any other point on the calendar.</p>
+      <p>"Dad's not calling till Boxing Day," Aaron said, the two of them peeling vegetables at the counter, the radio doing something festive and unconvincing in the background, tinsel their mother had bought years ago still coming out of the same box every December because neither of them had the heart to buy new. "Time difference, apparently. Or that's what he says. Moscow's only three hours ahead, it's not exactly the excuse he makes it sound like when he says it."</p>
+      <p>"You still annoyed at him about that?"</p>
+      <p>"I'm not annoyed. I've just stopped expecting anything different, which isn't the same as being fine about it, but it's easier to carry around day to day. You learn to travel light with some people. Doesn't mean you don't notice the weight when it's actually there in the room."</p>
+      <p><em>My father had been in Moscow for work reasons neither Aaron nor I fully understood or particularly wanted to, some consultancy thing that had started as eighteen months and quietly become indefinite, the kind of arrangement that never gets formally extended, just drifts, and the distance between us had less to do with actual kilometres than with a kind of long, slow drift that had started well before he ever left the country. Christmas made that drift more visible than the rest of the year usually allowed. It has a way of doing that, Christmas. Showing you exactly who's actually in the room and who isn't, no matter how many phone calls get promised for Boxing Day.</em></p>
+      <p>"How's the thing with Rosa," Aaron asked, careful, the way he always was about it, having heard the whole shape of the autumn in pieces over several phone calls Killian hadn't fully wanted to make but had needed to anyway, needing someone outside Ashcombe who could hear it without the complication of also knowing everyone involved.</p>
+      <p>"We're friends now. Properly, apparently."</p>
+      <p>"That going alright?"</p>
+      <p>"Going. Not sure alright's the word I'd pick. Some days it's fine. Some days it feels like holding my hand over a candle and calling it warming up."</p>
+      <p>Aaron didn't push it, just nodded, the particular nod of someone who'd had his own version of a complicated winter once and knew better than to offer advice nobody had asked for outright. "You'll work it out. Or you won't. Either way, you don't have to have it solved by January the first, whatever you've decided that deadline means to you. I know you. You'll have made some private promise to yourself about it without telling anyone, and then you'll feel like a failure when the first of January doesn't magically sort it."</p>
+      <p><em>He was righter than he knew, saying that, because I had, without ever admitting it to anyone including myself, quietly decided that some version of resolution was owed to me by New Year, that a fresh calendar page ought to come with a fresh version of my own feelings attached, tidied up and ready to present. Life doesn't actually work on that schedule. I found that out slowly, the hard way, same as everything else that winter, same as everything in the book before this one.</em></p>
+      <p>Christmas Day itself passed the way it always did, too much food, a film nobody watched properly, their mother's absence handled the way the family had learned to handle it, sideways, in jokes rather than statements, a photo of her on the mantelpiece that neither of them mentioned directly but both, at different points in the day, quietly stood in front of for a moment longer than necessary, and Killian went to bed that night feeling, for the first time in weeks, something that wasn't quite peace but sat somewhere in its neighbourhood.</p>
+      <hr/>
+    `
+  },
+  {
+    n:24, month:"January", title:"New Year, Same Bridge", available:true,
+    html:`
+      <p>New Year's Eve found him back at the canal bridge, though not entirely by accident this time, some part of him drawn there on purpose, wanting to stand in the same spot at the turn of the year and see what, if anything, had actually changed since September, since that first cold morning that had started this whole account.</p>
+      <p>Callum found him there just before midnight, having correctly guessed where he'd gone when he wasn't at the party, tracking him down with the easy certainty of someone who'd known him twelve years and could predict his sulking geography without needing to ask.</p>
+      <p>"Everyone's asking where you are."</p>
+      <p>"I needed a minute."</p>
+      <p>"On the bridge. Course you did." Callum leaned on the railing next to him, breath fogging in the cold, fireworks starting up somewhere further into the city, small and scattered, nothing organised, just people setting off whatever they'd bought from the corner shop, brief blooms of colour over rooftops that were dark and unremarkable again a second later. "You thinking about the whole autumn, or just being dramatic for the sake of it?"</p>
+      <p>"Bit of both, probably."</p>
+      <p>"Fair enough. Got room for one more person's dramatics up here, or is this a solo booking?"</p>
+      <p><em>That was Callum's way, that whole winter, of checking on me without making it a whole conversation about checking on me, and I want to say clearly, since I've spent two books now cataloguing what I got wrong, that Callum got nearly everything right, every single time, and rarely got any credit for it beyond me eventually, belatedly, writing it down in a book he might never even read properly.</em></p>
+      <p>They stood there a while in silence, the good kind, the kind that doesn't need filling, and Killian found himself thinking about the version of himself who'd stood on this same bridge in September, twenty-three and certain the dawn was a verdict, and wondering whether that version of him would recognise the one standing here now, slightly less certain of everything, which felt, oddly, like progress rather than loss.</p>
+      <p>Midnight arrived with the scattered fireworks properly going now, the whole sky over Ashcombe lit up in cheap, brilliant colour for about four minutes, and Killian felt something in his chest that wasn't resolution exactly, more a kind of quiet acknowledgement that the year turning over didn't actually fix anything, just gave him a new number to write on things, a fresh page that still had all the same handwriting underneath it if you looked closely enough.</p>
+      <p>"Come on," Callum said, once the fireworks had thinned back out to nothing. "Party's not going to drink itself, and I'm not spending my whole New Year's on a bridge with you being philosophical. Bit of that goes a long way."</p>
+      <p>He met Freya three hours later, back at the party Callum finally dragged him to, a New Year's gathering at a flat above a bookshop that smelled permanently of old paper and cheap wine. She was laughing at something across the room when he first clocked her, head thrown back properly, unselfconscious in a way that caught his attention before he'd even worked out why, a laugh that filled a room without seeming to try.</p>
+      <p>"You're the one who was on the bridge at midnight," she said, finding him near the drinks table an hour later, "Callum's mate. He mentioned you. Said you like a dramatic moment."</p>
+      <p>"That's slander."</p>
+      <p>"Is it, though? You were literally on a bridge. At midnight. On New Year's. I don't think I need to build much more of a case than that."</p>
+      <p><em>I liked her immediately, in a way that felt, that first conversation, entirely uncomplicated, no ghosts standing behind her the way they'd stood behind everyone else that autumn. That should have been a relief. In some ways it was. In other ways, ways I wasn't honest with myself about for weeks, it also felt like exactly the kind of easy escape route a person reaches for when they haven't actually finished feeling the thing they're trying to escape.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:25, month:"January", title:"Freya", available:true,
+    html:`
+      <p>She worked in publishing, an actual proper job with actual proper hours, something Killian found himself slightly in awe of after a warehouse shift pattern that had governed his life for two years without him ever quite choosing it on purpose, clocking in and out to a rhythm that had nothing to do with what he actually wanted from any given day. She lived across the city, in a flat share with two people who worked in theatre and talked, apparently, exclusively about theatre, which Freya found both hilarious and exhausting in roughly equal measure, and which gave her an endless supply of stories that made Killian laugh more than he had in months.</p>
+      <p>"You're quieter than I expected," she told him, their third proper date, a walk along a different stretch of the canal than his usual one, deliberately different, he realised later, some part of him steering them away from ground that already had ghosts standing on it, choosing a version of the water with no history attached.</p>
+      <p>"Quieter than what?"</p>
+      <p>"Than the bridge-at-midnight guy Callum described. I was expecting more brooding, honestly. A bit more staring meaningfully into the middle distance."</p>
+      <p>"I can brood on request, if it's important to you. Give me a minute to find my angle."</p>
+      <p>She laughed at that, properly, the same unselfconscious laugh from the bookshop party, and Killian felt something in his chest loosen slightly, a tension he hadn't fully clocked he was carrying until it eased, like a held breath he'd forgotten he was holding.</p>
+      <p><em>Freya was, in almost every way that mattered, good for me, in the plain, uncomplicated sense of the word. She didn't have Ellie's careful ambiguity or Nadia's old unfinished business or the particular weight Rosa carried into every room with her, earned honestly but heavy all the same. Freya was just herself, funny and direct and entirely unburdened by anything I'd dragged into the autumn before her. I want that on record, because what happened later wasn't her fault, not any part of it, and I've spent long enough since then making sure I understand that properly, making sure I don't let the shape of how it ended rewrite what she actually was to me while it lasted.</em></p>
+      <p>Things moved quickly with Freya, quicker than they had with Rosa, without either of them entirely deciding it should. Within three weeks she'd stayed over four times, within four weeks Callum had met her properly and approved, in his own understated way, by simply not making any jokes about her at all, which from Callum counted as a five-star review, the highest compliment his particular sense of humour was capable of paying.</p>
+      <p>What Killian didn't tell her, not in those first weeks, was that some nights, lying next to her while she slept, he found himself doing arithmetic he had no business doing, comparing the shape of this ease against the shape of what he'd had with Rosa, and finding, more often than he was proud of, that the comparison kept landing in a direction that had nothing to do with Freya's actual worth and everything to do with his own unfinished business, a debt he hadn't paid off just because a new person had walked into the room.</p>
+      <p><em>I didn't tell her that. I told myself it didn't matter, that a person can hold two feelings at once and still be present, still be decent, in the relationship actually in front of them. That's true, as far as it goes. What I didn't yet understand, that January, was how much presence costs when half your attention has quietly filed itself under a different name, and how that cost has a way of coming due at exactly the moment you can least afford it.</em></p>
+    `
+  },
+  {
+    n:26, month:"January", title:"A Name She Mentioned", available:true,
+    html:`
+      <p>It came up sideways, the way these things always seemed to with Rosa, no announcement, no bracing herself, just a name dropped into an ordinary conversation like it belonged there.</p>
+      <p>"Theo thinks I should just quit and do the course properly," she said, over a text exchange about nothing in particular, a discussion about whether she should finally do the pottery evening class she'd been talking about since October. "He's done a few of those adult ed things himself, says the anxiety about it never survives actually turning up."</p>
+      <p>Killian read the message four times before he worked out which part of him had reacted first, and it wasn't jealousy exactly, not yet, more a kind of cold recognition, the specific feeling of a name arriving that he hadn't been told to expect.</p>
+      <p><em>I want to be precise about this because precision matters here more than almost anywhere else in this book: it wasn't rage. Not that first time. It was smaller and colder than rage, a kind of vertigo, the floor of the friendship tilting slightly under a name I didn't have any history with, didn't have any right to have opinions about, and did anyway, instantly, before I'd even asked who he was.</em></p>
+      <p><em style="display:inline;border:none;padding:0;">who's theo</em>, he text back, and immediately regretted the speed of it, the transparency of a question sent inside ninety seconds of the name first appearing.</p>
+      <p><em>friend from the gym. why</em></p>
+      <p><em>just asking. sounds like he's around a fair bit</em></p>
+      <p><em>he is around a fair bit. is that going to be a thing</em></p>
+      <p><em>no. course not. just making conversation</em></p>
+      <p>It was, of course, going to be a thing, and some part of him had known that even as he typed the denial, watching the three dots appear and disappear twice on her end before she eventually just sent back a single word, <em style="display:inline;border:none;padding:0;">good</em>, that carried more weight than a word that short had any business carrying.</p>
+      <p>Callum, told the whole exchange over pints two nights later, didn't bother hiding his exasperation. "You've got Freya. Actual, real, good-for-you Freya, who by every account likes you an unreasonable amount for reasons I can't fully explain. And you're sat here doing detective work on a bloke called Theo from Rosa's gym."</p>
+      <p>"I'm not doing detective work."</p>
+      <p>"You asked who he was in under two minutes. That's detective work, mate. That's practically forensics."</p>
+      <p><em>He was right, obviously, and I knew he was right even as I sat there defending myself, and the knowing didn't stop the low, persistent hum of it settling into my chest that whole week, a name I hadn't asked for taking up space I hadn't offered it, uninvited and immovable all the same.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:27, month:"February", title:"Meeting Theo", available:true,
+    html:`
+      <p>It happened at Priya's, inevitably, the way most things in Ashcombe eventually happened at Priya's, a February gathering with the heating cranked up too high against the cold outside and everyone's coats piled on the bed in the back room.</p>
+      <p>Theo turned out to be exactly the kind of person Killian had, without admitting it to himself, been dreading: easy, unthreatening on the surface, genuinely funny in a way that made it hard to build a case against him, the sort of bloke who asked follow-up questions in conversation and actually listened to the answers.</p>
+      <p>"You're the warehouse one," Theo said, shaking his hand, an echo of Rosa's own first line to Killian months back that landed like a small, unintentional cruelty. "Rosa's mentioned you. Good things, mostly."</p>
+      <p>"Mostly," Killian repeated, unable to help himself.</p>
+      <p>"She's fair. Doesn't dress things up more than they deserve." Theo said it without any edge at all, no needle in it, which somehow made it worse, because Killian had wanted an edge, had wanted something to justify the low simmer he'd been carrying around for a week.</p>
+      <p>Freya, beside him, caught the whole exchange and read it accurately within about ten seconds, the way she read most things about him accurately, a skill he was starting to find equal parts impressive and uncomfortable.</p>
+      <p>"You alright?" she asked, quiet, just for him, once Theo had drifted off toward the kitchen.</p>
+      <p>"Fine."</p>
+      <p>"You've gone somewhere. I know that look now. I've catalogued it."</p>
+      <p><em>I lied to her that night, not with words exactly, but with the specific silence of a man choosing not to explain a feeling he knew, even as he was having it, reflected badly on him. Freya deserved better than that silence. I understand that clearly now, with all this distance. I understood it considerably less clearly that February, watching Theo laugh at something across the room with an ease that felt, unfairly, like a personal insult.</em></p>
+      <p>Rosa found him later, by the drinks table, the two of them alone for the first time all evening.</p>
+      <p>"You're being weird," she said, direct as ever, no preamble.</p>
+      <p>"I'm not being weird."</p>
+      <p>"You've barely spoken to me all night and you keep watching Theo like he's about to steal something. What's going on."</p>
+      <p>"Nothing's going on, Rosa. I met your mate from the gym. Seems nice."</p>
+      <p>"He is nice. That's not a crime, Killian." Something in her voice had gone careful, the specific carefulness of someone protecting a thing she wasn't ready to name yet. "We're friends. You and me are friends. I'm allowed other friends. I'm allowed to like spending time with them without it being a referendum on you."</p>
+      <p>He knew, hearing that, exactly how thin the word "friends" had become in her mouth when she talked about Theo, and exactly how much thinner it was wearing on him.</p>
+      <hr/>
+    `
+  },
+  {
+    n:28, month:"February", title:"Comparing Notes", available:true,
+    html:`
+      <p>The trouble with carrying an unfinished feeling into a new relationship, Killian was slowly discovering, was that it didn't stay contained to the moments it was actually about. It leaked. It coloured things it had no business colouring.</p>
+      <p>He caught himself doing it constantly now, small unfair comparisons that Freya never asked for and didn't deserve: the way she laughed compared to the way Rosa laughed, the way she argued about a film compared to the specific, thorough way Rosa built an argument brick by brick until you couldn't find the gap in it. None of it was fair. All of it was happening anyway, quietly, in a part of his head he wasn't proud of and didn't know how to switch off.</p>
+      <p>"You went quiet again," Freya said, one evening, the two of them cooking badly together in her kitchen, flour on the counter and a recipe neither of them was following properly. "You do that a lot when we're doing something nice. It's a strange time to disappear."</p>
+      <p>"Sorry. Just tired."</p>
+      <p>"That's what you always say. I don't think it's tired, Killian. I think you go somewhere else in your head, and I don't know where, and I'm starting to think I don't want to know, because I've got a fairly good guess and I don't like it."</p>
+      <p><em>This was the moment I could have told her something true, and I didn't, again, the same pattern I'd apparently learned nothing from in the previous book, same silence dressed up as tiredness, same door left quietly ajar behind me while I stood in a different kitchen with a different woman who deserved my full attention and wasn't getting it.</em></p>
+      <p>"There's nothing to know," he said, which was a lie constructed entirely out of technically true words, the worst kind, the kind that let him sleep at night by pretending he hadn't actually lied.</p>
+      <p>Freya didn't push it further that evening, just went quiet herself for a while, stirring something on the hob with more attention than it needed, and Killian understood, watching her, that he was doing to her exactly what had been done to him back in September, keeping a door cracked that she had every right to expect shut, and that understanding it didn't stop him from continuing to do it.</p>
+      <p><em>I want to be honest that I knew, even then, precisely what I was doing. I'd read this chapter before, lived it from the other angle, watched Rosa's face do the same careful, cautious thing Freya's was doing now. Knowing the shape of your own mistake in advance doesn't stop you making it. If anything, that winter taught me, it just means you make it with a fuller, more useless kind of guilt attached, watching yourself do the thing you already know the ending to.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:29, month:"February", title:"Freya Notices", available:true,
+    html:`
+      <p>It came to a head on a Thursday, nothing dramatic in the setup, just an ordinary evening at Killian's flat that tipped, without warning, into something neither of them had planned for.</p>
+      <p>Freya's phone buzzed with a message from her flatmate, something about theatre tickets, and in reaching for her own phone to reply, her eyes caught Killian's screen lying face-up on the sofa between them, lit up with a name neither of them had said out loud in weeks: Rosa, a message preview reading <em style="display:inline;border:none;padding:0;">tell theo I said thanks for the recommendation, actually really good</em>.</p>
+      <p>"You still talk to her every day," Freya said. Not a question.</p>
+      <p>"We're friends. I told you that from the start."</p>
+      <p>"You did. I believed you, mostly, because I wanted to. But I don't think 'friends' covers whatever this is, Killian, and I think you know that better than I do, because you're the one who goes somewhere else in your head every time her name comes up, not me."</p>
+      <p><em>I want to defend myself here, the way I wanted to defend myself in the moment, and I find, writing it down now, that I don't have the material to work with. She was right. Every word of it.</em></p>
+      <p>"That's not fair," he said anyway, the reflex arriving before the thought had properly finished forming. "You're making it into something it isn't."</p>
+      <p>"Am I? Because from where I'm sitting, I've been dating a bloke who's still half in love with someone else, who talks to her every single day, who went a weird colour the second a name called Theo showed up, and who's never once, not once, actually told me any of that himself. I had to work it out by watching you flinch."</p>
+      <p>Her voice hadn't risen, which somehow made it land harder than shouting would have, a calm, careful dismantling of a story he'd been telling himself for two months.</p>
+      <p>"I'm sorry," he said, and meant it, though the meaning it didn't change a single fact she'd just laid out.</p>
+      <p>"I believe you're sorry. I don't think sorry fixes it, though. I think I need you to actually work out what you want, properly, before you're in another kitchen with another person going quiet on them too."</p>
+      <p><em>She left not long after that, not a slammed door, nothing so final in the moment, just a quiet, sad kind of leaving that somehow felt worse than anger would have. I sat in my flat a long time after, phone in my hand, two names sitting in it that I'd managed, through some genuinely impressive act of self-deception, to convince myself I was handling well.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:30, month:"February", title:"What Callum Won't Say Anymore", available:true,
+    html:`
+      <p>Callum's patience, that had survived so much of the autumn before, finally ran out on a Sunday afternoon in Killian's kitchen, the two of them alone, Killian having just finished recounting the Freya conversation in a voice that still, even now, was trying to find an angle where he came out reasonably.</p>
+      <p>"Stop," Callum said, holding up a hand. "Just stop for a second. I need you to actually hear what you just told me, not the version you're narrating, the actual thing that happened."</p>
+      <p>"I am hearing it."</p>
+      <p>"You're not, mate, or you wouldn't still be looking for the bit where you're the injured party. Freya worked out you were still hung up on Rosa before you'd told her, because you couldn't be honest enough to say it yourself, and now you're sat here telling me about it like it's a mystery how she found out, like she did something wrong by paying attention."</p>
+      <p><em>This was the conversation I'd been dreading without knowing I was dreading it, the one where Callum finally stopped softening things for my benefit, and I want to record that some part of me had been waiting for it for weeks, the way you wait for a verdict you already know is coming.</em></p>
+      <p>"What do you want me to do about it, Cal. I can't just switch off how I feel about Rosa because it's inconvenient."</p>
+      <p>"I'm not asking you to switch anything off. I'm asking you to actually be honest, with yourself first and then with whoever you're seeing, instead of dragging people into a mess you haven't sorted through yet and then acting surprised when the mess costs them something. You did it with Rosa and Nadia last year. You're doing the exact same shape of thing now, just with different names in it."</p>
+      <p>Killian didn't have an answer, the same silence that had become such a familiar tell over the past year, and Callum, watching him not answer, seemed to deflate slightly, some of the fight going out of his voice.</p>
+      <p>"I love you, you know that. I've watched you do this twice now, though, the same pattern, and I'm getting tired, if I'm honest, of watching you hurt people because you won't sit still with your own feelings long enough to actually know what they are before you let them loose on someone else."</p>
+      <p><em>That landed harder than anything Freya had said, oddly, because it wasn't delivered as an accusation about one specific night. It was a pattern, laid out plainly by someone who'd watched the whole thing twice now and had run out of patience for pretending it was a one-off. I didn't have a defence for a pattern. You can defend a single bad night. You can't defend a shape that keeps repeating.</em></p>
+      <p>"I don't know what to do about Theo," Killian admitted, quieter now. "I don't know what to do about any of it. I just know it's there, this thing about him, and I can't seem to make it go away by being reasonable about it."</p>
+      <p>"Then stop trying to make it go away and start actually asking yourself what it means. Properly. Not at two in the morning feeling sorry for yourself. Actually sit with it, sober, in daylight, and work out if you're jealous because you still want her, or jealous because you're used to being wanted and you're not used to not being first choice anymore."</p>
+      <p>Killian didn't have an answer for that either, not that Sunday, and the not-having-one sat with him for a long time after Callum left, the flat quiet in a way that felt, for the first time in weeks, honest rather than merely empty.</p>
+    `
+  },
+  {
+    n:31, month:"February", title:"The Announcement", available:true,
+    html:`
+      <p>It happened at Callum's birthday, of all places, a night that was supposed to belong to someone else entirely, the whole group crowded into a private room above a pub that Callum had booked months back, streamers up, a cake Priya had made badly and proudly.</p>
+      <p>Rosa and Theo arrived together, nothing unusual in that on its own, they'd been arriving together to things for weeks now. What was different was the way Rosa found Killian early in the evening, pulled him slightly aside with a look on her face he recognised, later, as someone bracing to deliver news kindly.</p>
+      <p>"I wanted you to hear it from me before anyone else says something," she said. "Theo and I are together properly now. As of last week. I didn't want you finding out sideways, the way you found out about him in the first place."</p>
+      <p><em>I want to record, in fairness to her, that this was the kind and correct way to handle it, exactly what a good friend does, and I want to record, in fairness to myself, that knowing it was the kind and correct way didn't do a single thing to soften what it did to my chest in that moment, standing in a room full of streamers with a birthday cake somewhere behind me.</em></p>
+      <p>"Right," he said. "Good. That's good, Rosa. I'm happy for you."</p>
+      <p>He wasn't happy for her, not in that moment, not in any way he could have made convincing, and some of that must have shown, because her face did something careful and watchful, checking whether the thin version of composure he was performing was actually going to hold.</p>
+      <p>It held for about forty minutes. It came apart when Theo, entirely without malice, entirely reasonably, put his arm around Rosa's shoulders during a toast to Callum, an ordinary gesture that any couple in the room might have made, and something in Killian's chest that had been building all evening simply gave way.</p>
+      <p>"Must be nice," he said, louder than the room needed, loud enough that conversations nearby actually stopped, "getting the version of her that stuck around properly. Some of us had to make do with the practice run."</p>
+      <p>The room went the particular quiet that rooms go when something has just happened that everyone will discuss for weeks afterward. Rosa's face drained of colour. Theo's arm dropped from her shoulders, not defensively, just naturally, the gesture no longer making sense in the new atmosphere.</p>
+      <p>"Killian." Callum's voice, sharp, from across the room, his own birthday forgotten in an instant.</p>
+      <p>"What. I'm just saying. Nice for some, having a practice run before the real thing shows up."</p>
+      <p><em>I have turned this moment over more than almost any other in either book, trying to find some version of myself in it who wasn't simply cruel for the sake of being heard. I don't find one. I was cruel, publicly, at my best friend's birthday, to a woman who had done nothing wrong except tell me the truth kindly, and to a man who had done nothing wrong except be decent to someone I still wanted.</em></p>
+      <p>"That's enough," Rosa said, quiet, which somehow cut through the room louder than shouting would have. "Don't do this here. Don't do this to me at Callum's birthday, in front of everyone, because you couldn't handle hearing it once."</p>
+      <p>She left within the hour, Theo's hand at her back, an echo Killian would recognise for weeks afterward as a mirror of Marcus at the Fox and Anchor, except this time he was the one who'd caused the exit, the one who'd turned someone else's evening into a scene.</p>
+      <hr/>
+    `
+  },
+  {
+    n:32, month:"February", title:"Freya's Turn to Leave", available:true,
+    html:`
+      <p>Freya heard about it before Killian ever got the chance to tell her himself, the story travelling through the group with the particular speed that public humiliations always seem to acquire, arriving at her flat share within a day, delivered secondhand by a mutual friend who hadn't even been there but had heard it three times removed and still got the shape of it right.</p>
+      <p>"Is it true," she asked, when he finally called her, her voice flat in a way he hadn't heard from her before.</p>
+      <p>"Which part."</p>
+      <p>"Don't do that. Don't make me list it out like a charge sheet. Did you say what people are saying you said, at Callum's birthday, in front of everyone?"</p>
+      <p>He didn't answer straight away, and the silence answered for him, the same silence that had told on him with Callum weeks before, doing the same work now with considerably higher stakes attached.</p>
+      <p>"Yeah," he said, eventually. "I did."</p>
+      <p><em>I want to record that Freya didn't shout, didn't raise her voice at all, and that the quiet, tired disappointment in how she actually did respond has stayed with me longer than any shouting match in either of these books, because shouting, I'd learned by then, was at least a kind of engagement. What Freya gave me instead was something closer to a door closing that had already, quietly, been swinging shut for weeks.</em></p>
+      <p>"I told you I needed you to work out what you wanted before you were in a kitchen with someone else going quiet on them," she said. "I didn't think it would be this fast, or this public, or this cruel to someone who, from every account I've heard, didn't do anything except finally tell you the truth kindly. I actually liked you, Killian. I think you should know that, since I don't think you ever really let yourself believe it while it was happening."</p>
+      <p>"Freya, I'm sorry, I know that doesn't fix anything."</p>
+      <p>"I know you're sorry. I believed you were sorry the last time too, with the kitchen thing. I don't think sorry is the problem anymore. I think the problem is that you're still fully in it, whatever it is with Rosa, and I don't think you even know how to see that about yourself, let alone fix it, and I can't be the person who waits around while you work it out on someone else's time."</p>
+      <p><em>She was right, comprehensively right, and there was nothing left in me that Sunday evening to argue with any of it. I'd done to Freya, in a compressed and public way, everything I'd done to Rosa the autumn before, kept a door open that wasn't mine to keep open, let someone build something real with me while half my attention sat filed under a different name, and the difference this time was that Freya saw the whole shape of it clearly enough to leave before it cost her as much as it had cost Rosa.</em></p>
+      <p>"I hope you work it out," she said, at the end, and there was no cruelty in it, which somehow made it worse than cruelty would have. "I mean that. I just can't be part of the working out anymore."</p>
+      <hr/>
+    `
+  },
+  {
+    n:33, month:"February", title:"The Long Nights", available:true,
+    html:`
+      <p>February settled into something grey and relentless after that, short days that felt shorter for having nothing in them worth marking, and Killian found himself doing the thing he'd sworn off after the autumn before: drinking more than the evenings needed, staying out later than any of the nights actually warranted, treating the whole exercise less like enjoyment and more like a task that needed completing before he could reasonably go to bed.</p>
+      <p>He stopped going to the Fox and Anchor for a while, unable to sit in the same room where the birthday scene lived on in everyone's memory, and started drifting instead to pubs further out, places where nobody knew the story yet, where he could sit at the end of a bar and be, briefly, just a man having a drink rather than the man who'd humiliated his friend at a birthday party.</p>
+      <p><em>I want to describe this stretch honestly rather than dramatically, because the honest version is duller and truer than the version I'd have told you at the time. There was no single rock-bottom night, no cinematic collapse. There was just a lot of ordinary, grey evenings, one after another, each one slightly worse than the last in some small way I could have measured if I'd been keeping better track, which I wasn't, because keeping track would have meant admitting how far the slide had actually gone.</em></p>
+      <p>Callum text most days, brief, careful messages that Killian mostly didn't answer properly, one-word replies that closed conversations rather than opening them. Priya text once, gently, asking if he wanted to talk, and he told her he was fine, the same lie he'd been telling everyone including himself for weeks.</p>
+      <p>The dawn thing came back in full force during this stretch, worse than it had been in months, arriving most mornings now instead of just the ones where he'd properly overdone it, a low, constant hum of guilt that had stopped waiting for sunrise specifically and started simply living in him at all hours, background radiation he'd forgotten how to read as anything other than normal.</p>
+      <p><em>Rosa didn't text at all during this stretch, and I understood why, and understanding it didn't make the silence any easier to sit inside. I'd used up whatever right I'd had to her patience in one public, cruel sentence at Callum's birthday, and the friendship, such as it had been, was simply gone now, no dramatic ending required, just a door that had quietly locked itself somewhere I hadn't been paying attention.</em></p>
+      <p>He missed a warehouse shift for the first time in two years, slept through his alarm after a night that had gone later than any of the ones that had got him in trouble the autumn before, and stood in his kitchen the next morning with a written warning from his supervisor and a feeling that the whole structure of his life, the parts he'd managed to keep steady even through the worst of Rosa and Ellie and Nadia, was starting, finally, to actually give way underneath him.</p>
+      <hr/>
+    `
+  },
+  {
+    n:34, month:"February", title:"Cal Steps Back", available:true,
+    html:`
+      <p>It was Callum, in the end, who forced the reckoning Killian had been avoiding, arriving at the flat unannounced on a Wednesday evening and finding him three cans in already, curtains still shut from the day before.</p>
+      <p>"This isn't like the autumn," Callum said, standing in the doorway, not sitting down, a deliberate choice Killian clocked even through the fog of the evening. "The autumn, you were a mess because you'd hurt people and you knew it and you were sitting with that. This is different. This is just you disappearing into it, mate, and I don't know how to keep pulling you back out."</p>
+      <p>"I don't need pulling out of anything."</p>
+      <p>"You missed a shift. You've stopped answering anyone properly. You said something genuinely cruel to Rosa in front of forty people at my birthday, my birthday, Killian, and I had to spend the rest of my own party managing the fallout instead of actually enjoying turning twenty-four."</p>
+      <p><em>This was the sentence that finally cut through, not because it was crueller than anything else he'd said, but because it was the first time Callum had made it about the actual cost to himself, rather than a general concern for my wellbeing, and something about that specificity landed in a way the general concern never quite had.</em></p>
+      <p>"I'm sorry, Cal. I am. I don't know what's happening to me lately."</p>
+      <p>"I think you do know, actually. I think you've known for months and you keep choosing not to look at it properly, and I'm getting to a point where I can't keep being the person who forces you to look, because it's exhausting, and because some weeks it feels like you take more from this friendship than you give back to it."</p>
+      <p>The silence that followed that was the worst one yet, worse than any that had come before it in either book, because for the first time, Killian understood that Callum's patience, which he'd relied on without ever properly earning it, might actually have a bottom, and that he might be closer to finding it than he'd ever let himself believe.</p>
+      <p>"What do you need from me," Killian asked, finally, quietly.</p>
+      <p>"I need you to actually get help, properly, not just talk to me about it over cans like I'm qualified to fix it, because I'm not, I'm just your mate, and I'm tired, and I don't know how to be the only thing holding this together anymore."</p>
+      <p><em>He left that night without the usual softness, without the fresh pint pushed across the table that had always, somehow, signalled forgiveness before either of us had to say the word out loud. This time he just left, and the flat felt different with him gone, quieter in a way that had nothing to do with volume.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:35, month:"February", title:"Showing Up Uninvited", available:true,
+    html:`
+      <p>He knew, even as he was doing it, that it was a mistake, and he did it anyway, which had become, by that point in February, something close to a pattern he could recognise in real time and still not stop.</p>
+      <p>Theo lived in a flat above a hardware shop on the north side of the canal, a fact Killian had learned weeks earlier and filed away without any conscious plan to use it, until a Friday night that had already gone too far in too many drinks left him standing outside that exact door at half eleven, having walked there without fully deciding to.</p>
+      <p>Theo answered, not Rosa, which threw him slightly, some plan he hadn't consciously made already going wrong.</p>
+      <p>"Killian." No hostility in it, just a wary, careful surprise. "It's late, mate. What's going on?"</p>
+      <p>"I just wanted to talk to you properly. Man to man. See what you're actually about, since Rosa seems so keen."</p>
+      <p>"This isn't the time. You've had a few, I can smell it from here, and I don't think anything good comes from this conversation happening tonight."</p>
+      <p>"That's convenient, isn't it. Easy for you to say, you got the version of her that stuck around."</p>
+      <p>Rosa appeared behind Theo then, having heard the voices, her face doing something complicated when she saw who it was, standing on the step in the cold.</p>
+      <p>"Killian, go home."</p>
+      <p>"I just want to talk."</p>
+      <p>"You don't get to just show up at his flat at half eleven because you've had a drink and decided tonight's the night for a man-to-man. That's not talking, that's a scene, and I've had enough of your scenes to last a lifetime after the birthday."</p>
+      <p><em>I want to record honestly what I was actually feeling, standing on that step, because it wasn't love exactly, not in any way I could defend. It was something closer to a wounded, drunk kind of entitlement, a conviction that I deserved an accounting from someone who owed me nothing, that my hurt feelings entitled me to disrupt an ordinary Friday night for two people who had done nothing wrong except be happy somewhere I could see it.</em></p>
+      <p>"You don't get to do this," Rosa said, her voice shaking now, though whether from cold or anger Killian couldn't tell. "You don't get to keep making me responsible for how you feel. I gave you friendship. I gave you kindness, more than you probably deserved after the autumn. And you've turned it into this, twice now, publicly, and I am done, Killian. I am completely done."</p>
+      <p>He left, eventually, walked home in the cold with nothing resolved and everything considerably worse, and somewhere in the walk back the full weight of what he'd just done arrived properly, no longer softened by drink, just plain and total, the same cold clarity that had found him on the bridge so many mornings before, except this time there was no version of the story where he came out even slightly sympathetic.</p>
+      <p><em>That was the night I finally understood, in a way I hadn't managed to all autumn, that this wasn't bad luck, wasn't a run of difficult women or difficult circumstances. It was me. It had always been me, the thing underneath all of it, and no amount of retrospective narration was going to change what I'd actually done on that doorstep, drunk and entitled, to two people who'd simply wanted an ordinary Friday night.</em></p>
+    `
+  },
+  {
+    n:36, month:"March", title:"The Line", available:true,
+    html:`
+      <p>Rosa didn't text after that Friday, and this time the silence had a different quality to it than the one that had followed his outburst at Callum's birthday, less wounded, more final, the sound of a decision that had already been made rather than a door still deciding whether to close.</p>
+      <p>It was Priya, in the end, who delivered the actual message, a week later, careful in the way people are careful when they've been asked to carry something they'd rather not be responsible for.</p>
+      <p>"She wanted me to tell you clearly, so there's no confusion," Priya said, sitting across from Killian in her own kitchen, unable quite to meet his eye while she said it. "No more friendship. No more texting. She's not angry anymore, she said, or not only angry. She's just done, and she wanted you to hear it plainly rather than let it fade out and leave you room to hope."</p>
+      <p><em>I want to record that this landed harder than anything else in either book, harder than the doorstep argument, harder even than watching her shut the door on me back in the autumn, because this time there was no ambiguity left to hide inside. She hadn't shouted. She hadn't slammed anything. She'd simply, calmly, drawn a line, and asked a mutual friend to make sure I understood exactly where it sat.</em></p>
+      <p>"Does she hate me?"</p>
+      <p>"I don't think it's hate. I think it's tired, Killian. I think you wore out something in her that doesn't come back once it's gone, the way trust doesn't really come back the same shape twice no matter how sorry someone is after."</p>
+      <p>He didn't argue with that, didn't try to find an angle where it was unfair, because for the first time in either book he could see the whole shape of it clearly enough to know there wasn't one. He'd been given, in the space of five months, two separate chances he hadn't earned, and had spent both of them on his own comfort rather than her wellbeing, and there was no version of an apology, however sincere, that could reasonably ask for a third.</p>
+      <p><em>Some debts don't get forgiven just because you finally understand the size of them. I learned that properly for the first time that week, standing in Priya's kitchen with the whole shape of the last five months laid out plainly in front of me, nothing left to misread.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:37, month:"March", title:"Bottom", available:true,
+    html:`
+      <p>The week after Priya's message was the quietest of the whole two books, no drama in it, no scene, just a flat had no reason to make noise about itself, Killian moving through his days on the smallest possible amount of engagement, warehouse shifts and empty evenings and a phone that had gone, for the first time in months, genuinely quiet.</p>
+      <p><em>I've been careful in this account not to dress up my lowest points with more drama than they actually contained, and I want to keep that same discipline here, because the honest truth about hitting bottom, for me, wasn't cinematic. It was just very, very quiet. I sat in my flat most evenings that week and didn't call anyone, and nobody, for the first time in either book, called me either, and the silence had a weight to it I hadn't fully experienced before, the specific weight of consequences finally landing without anyone left to soften them.</em></p>
+      <p>Aaron rang on the Thursday, having heard some version of events from their father, who'd heard some flattened version from Priya's mum, the story travelling the long way round through people who barely knew the details and had still somehow got the shape of it right.</p>
+      <p>"You alright?" Aaron asked, and Killian, uncharacteristically, told him the truth.</p>
+      <p>"No. Not really. I think I've properly messed this one up, Aaron. Not messed up like before. Messed up in a way I don't think gets fixed."</p>
+      <p>"Talk to me."</p>
+      <p>He did, the whole thing, Freya and the birthday and the doorstep, laid out without any of the softening he'd have applied even a month earlier, and Aaron listened the whole way through without interrupting, which felt, somehow, worse than if he'd said something critical.</p>
+      <p>"I'm not going to tell you it's fine," Aaron said, once Killian had finished. "Because it isn't, and you clearly know that, or you wouldn't have told me the whole thing without trying to make yourself look better in it. That's actually new, by the way. You've never told me a story about yourself without narrating your own defence at the same time before."</p>
+      <p><em>That observation sat with me longer than almost anything else anyone said that whole winter. I'd been telling stories about myself, out loud and in my own head, for two entire seasons now, and Aaron was right: every single one of them had come with a built-in defence, some angle where I got to be, at minimum, understandable. This was the first time I'd told one without reaching for that angle, and it frightened me slightly, how much lighter it felt to simply say the true thing without building a case around it.</em></p>
+      <p>"What do I do now?"</p>
+      <p>"I don't know, mate. I genuinely don't. But I think it starts with not needing an answer to that question tonight. You've spent two seasons trying to fix things fast, on your own schedule, because sitting in the mess was too uncomfortable. Maybe just sit in it a while this time. See what it's actually made of, once you're not rushing to patch it over."</p>
+      <hr/>
+    `
+  },
+  {
+    n:38, month:"March", title:"Saying It Properly, For Once", available:true,
+    html:`
+      <p>He went to Callum first, which felt right in a way he couldn't fully articulate, some instinct that the friendship underneath everything else needed tending before anything else could be attempted honestly.</p>
+      <p>"I owe you an apology," Killian said, sitting across from Callum in the same kitchen where so much of both books had played out, no drink in either of their hands this time, deliberately. "Not the kind I've given you before, where I say sorry and then spend the next ten minutes explaining why it wasn't really my fault. Just sorry. Properly. I took more from this friendship than I gave back, for months, and you kept showing up anyway, and I didn't deserve that, and I'm sorry."</p>
+      <p>Callum was quiet for a long moment, studying him. "That's different. You've never said it like that before."</p>
+      <p>"I know. I think I've been apologising for the outcomes and never actually for the causes, like you said. I'm trying to do it properly this time. However late that is."</p>
+      <p>"It's not too late for this one, mate. I wasn't going anywhere, whatever it might have looked like. I just needed you to actually see it, instead of me carrying the whole weight of noticing on my own."</p>
+      <p><em>I want to record how much that sentence meant, sitting in that kitchen, because I'd spent months, quietly, assuming Callum's patience was infinite, an assumption I'd never actually tested honestly until I nearly did test it to breaking. He wasn't infinite. He was just decent, which is a different thing entirely, and decent people still have limits, and I'd come closer to his than I ever wanted to know.</em></p>
+      <p>"I'm going to actually get some help," Killian said. "Properly. Not just talking to you about it over cans. Aaron found someone, a counsellor bloke near where he lives, does video calls. I've booked something. First one's next week."</p>
+      <p>"Good," Callum said, and something in his face eased for the first time in weeks. "That's good, Killian. That's the first properly sensible thing you've told me in months."</p>
+      <p>They sat a while longer, not saying much, the easy silence between them finally, slowly, starting to feel like something restored rather than something merely tolerated, and Killian understood, sitting there, that this particular repair, unlike so much else that winter, had actually worked, because for once he'd done the plain, undramatic thing instead of reaching for a bigger gesture to cover the size of what he'd broken.</p>
+      <hr/>
+    `
+  },
+  {
+    n:39, month:"March", title:"What's Left to Say", available:true,
+    html:`
+      <p>Rosa agreed to see him once, a month later, March technically by then though the cold hadn't got the message yet, a coffee in the same daytime place with the mismatched chairs where they'd first agreed to be friends, a decision that felt, this time, considerably more final in its shape.</p>
+      <p>"I'm not here to ask for anything," Killian said, echoing, without meaning to, his own doorstep apology from the autumn before, and catching the echo himself even as he said it. "I know that sentence didn't mean much last time. I just wanted to say it properly, once, without an audience, without any of the mess I made of it before. I'm sorry. For the birthday. For the doorstep. For all of it, honestly, going back to September."</p>
+      <p>Rosa studied him for a long moment, and he understood, watching her, that she was checking for the old tells, the small wrongness she'd told him once she'd learned to spot, and he made himself sit still under the checking rather than filling the silence the way he always used to.</p>
+      <p>"I believe you're sorry," she said, eventually. "I actually do, this time. You seem different. Quieter, in a way that doesn't feel like performance."</p>
+      <p>"I'm seeing someone. A counsellor. Trying to actually work out why I keep doing this, instead of just being sorry about it after the fact."</p>
+      <p>"Good. That's good, Killian. I mean that." She wrapped both hands around her cup, the same gesture from months before, though everything underneath it had changed. "I'm not coming back as your friend, though. I want to be clear about that, so there's no confusion this time. Not because I'm still angry. Because I don't think it's good for either of us, and because Theo doesn't deserve to keep being a footnote in whatever this is between you and me."</p>
+      <p>"I understand."</p>
+      <p>"Do you, though? Properly?"</p>
+      <p>He thought about it honestly before answering, which felt, in itself, like a small piece of the progress Aaron had been talking about. "I think I'm starting to. I don't think I fully did before, not really, not even when I was saying the words."</p>
+      <p><em>That was the last real conversation Rosa and I ever had, in either book, and I want to record that it didn't feel like an ending in the dramatic sense, no slammed door, no shouted last word. It felt like something closing gently and completely, a door that had been left ajar for months finally, mutually, allowed to shut, and I found, walking out of that coffee shop into the cold, that I was more at peace with it than I'd expected to be.</em></p>
+      <hr/>
+    `
+  },
+  {
+    n:40, month:"March", title:"Still Dark, Still Going", available:true,
+    html:`
+      <p><em>Two books now. Two seasons. I promised you at the start of the first one that I didn't come out of any of this looking good, and I've kept that promise all the way through, even when it would have been easier to soften the edges for my own sake, telling this to you from wherever I'm standing now with all the years since layered over the top of it.</em></p>
+      <p>Callum's flat, a Friday in March, the two of them alone with the telly on low, the specific ordinary evening that had become, over two books, the closest thing to a constant in the whole account.</p>
+      <p>"You seem alright," Callum said, not a question, watching him with the particular attentiveness that had never really left, even at the worst of it.</p>
+      <p>"I think I am. Slowly. The counsellor thing's helping, actually, more than I expected it to. Turns out there's a difference between wanting someone to fix your feelings and actually doing the work yourself. Who knew."</p>
+      <p>"Bit of a revelation, that."</p>
+      <p>"Don't."</p>
+      <p>Callum grinned, the first easy grin Killian had seen from him in weeks, and something in the room eased at it, the two of them settling back into a version of themselves that felt, for the first time since the birthday, genuinely restored rather than carefully managed.</p>
+      <p>His phone didn't buzz that night, no message from Rosa, no message from Freya, no name arriving unbidden to disrupt an ordinary evening, and Killian found, sitting there, that the quiet didn't ache the way it once would have. It just sat there, ordinary, undramatic, a Friday like any other.</p>
+      <p><em>I'm not going to tell you I'd fixed myself by the time that particular winter thawed into something like spring. That would be exactly the tidy ending I promised you, twice now, I wasn't going to give you. What I can tell you is that I'd started, properly, to understand the shape of my own pattern, the door I kept leaving open, the way I mistook wanting to be wanted for actually loving someone, the specific coward's arithmetic that had cost me Ellie and Rosa and Nadia and Freya in turn, each one paying some part of a bill I hadn't understood I was running up.</em></p>
+      <p><em>Whether that understanding held, whether the next season went differently, whether I finally learned to close a door properly instead of leaving it cracked out of habit: that's a different account, if I ever find the nerve to write it. This one, the two books you've just read, is about a lad who spent a year discovering, slowly and expensively, exactly how much damage a person can do while telling himself, the whole time, that he was mostly the one being wronged.</em></p>
+      <p>He walked home that night without needing to time it against the sky, no dawn to outrun, no guilt waiting on a schedule, just an ordinary walk through an ordinary cold, and somewhere behind him, Callum's window went dark as his mate finally turned in, and somewhere ahead, invisible yet, another season was already beginning, the same as it always had, the same as it always would, whether or not, this time, Killian was finally ready to meet it differently.</p>
+      <p><em>That's the whole of it, so far. Make of it what you will. I'm still working out what I make of it myself, most days.</em></p>
+    `
+  },
+];

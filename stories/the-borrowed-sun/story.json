@@ -1,0 +1,50 @@
+{
+  "title": "The Borrowed Sun",
+  "genre": "Historical fiction · Alternate history",
+  "status": "Complete · Five parts",
+  "description": "Being the account of a man who entered history and refused to leave it as he found it. Cuba · Mexico · Peru · 1518–1535.",
+  "symbol": "☀",
+  "theme": {
+    "bg": "#0c0a06",
+    "panel": "#241b10",
+    "ink": "#d4c5a0",
+    "dim": "#b2a383",
+    "accent": "#e8c97a",
+    "glow": "#704423",
+    "glow2": "#4a0e0e",
+    "glass": "#241b10dc"
+  },
+  "legacy": [
+    {
+      "file": "borrowed-sun-1.html",
+      "format": "articles",
+      "group": "Part I — The Shore of Everything",
+      "expected": 10
+    },
+    {
+      "file": "borrowed-sun-2.html",
+      "format": "articles",
+      "group": "Part II — The Republic of Fire",
+      "expected": 10
+    },
+    {
+      "file": "borrowed-sun-3.html",
+      "format": "articles",
+      "group": "Part III — The Floating City",
+      "expected": 10
+    },
+    {
+      "file": "borrowed-sun-4.html",
+      "format": "articles",
+      "group": "Part IV — The Weight of What Cannot Be Stopped",
+      "expected": 10
+    },
+    {
+      "file": "borrowed-sun-5.html",
+      "format": "articles",
+      "group": "Part V — The Mountain of Silver",
+      "expected": 10,
+      "finale": true
+    }
+  ]
+}

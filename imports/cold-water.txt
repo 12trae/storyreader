@@ -1,0 +1,246 @@
+const chapters = [
+  {
+    n: "Entry I",
+    title: "The Wrong Body",
+    place: "A hut above the Phasis · First light",
+    body: [
+      "I woke up drowning in a life that was not mine, and cold. The cold reached me first, before I even understood I had a body again. It came up through a floor of packed earth and river reeds and settled into my spine, and I lay there for a long time not daring to open my eyes, because a part of me still believed that if I kept them shut I would wake in my old bed with a ceiling I recognised.",
+      "I opened them. Rough wooden beams, black with old smoke. A gap in the wall stuffed with wool. Grey light the colour of a knife coming through it. And when I lifted my hand to my face it was not my hand. Smaller. Younger. A scar across two knuckles that I had never earned. Sixteen years old, they had told me it would be. They did not tell me it would feel like being poured into a jug that already had someone in it.",
+      "His name sits in my head next to mine. Khead, the family calls the boy. I know the path down to the water without ever having walked it. I know my mother's voice before she speaks, and I know that the tall man coughing outside is my uncle and that he does not like me much. All of it real, all of it borrowed. I have two sets of memories now and I have to choose, every moment, which one is steering.",
+      "The week before this one I spent in a warm room somewhere I will not name, memorising until my eyes bled. Metallurgy. Fermentation. Double-entry accounts. The way the winds turn over the ocean past India. I built palaces in my mind and filled their rooms with everything I might need, and I walked those rooms until the walls held. I thought I was clever. I did not think about how it would feel to be cold and afraid and to have a mother who is not mine calling me to come and eat.",
+      "So here is the first thing I will write down before I forget I ever doubted it. I am not going to survive this by being clever. Clever comes later. First I have to become the boy well enough that no one looks at me twice. First I have to learn to be Kead."
+    ]
+  },
+  {
+    n: "Entry II",
+    title: "The Sound of the Mountains",
+    place: "The high pasture · Morning",
+    body: [
+      "I walked up above the treeline today with the excuse of finding a lost ewe, and I have to write about it while it is still on my skin, because nothing in the room where I studied prepared me for it.",
+      "The air changes as you climb. Lower down it is wet and green and smells of woodsmoke and animals. Then the trees thin, and the beeches give way to pine, and the pine gives way to nothing but grass and grey rock, and the air turns thin and clean and so cold it has an edge, like drinking from a spring that hurts your teeth. Each breath went in sharp and came out white. My chest ached in a way that felt almost good, the way your muscles ache after real work.",
+      "And the quiet. That is the part I keep returning to. It was not empty quiet. It was full. Wind moving over stone, far off. A bird I could not name. Water somewhere under the grass, running down toward the sea I could not yet see. I stood on a shoulder of the mountain and turned in a slow circle and the Caucasus stood up all around the north of me, white on top, blue-grey below, so big that my eye kept sliding off them because there was nothing to measure them against.",
+      "I am from a world of screens and clocks and I had forgotten, if I ever knew, that a person could feel this small and not mind. I minded a lot of things this morning. I did not mind that.",
+      "The ewe found her own way home. I came down slower than I went up, and I understood something I will need. These mountains are not scenery. They are the reason this place is rich. The gold comes down out of them in the water. The metal comes out of their sides. The passes through them are the roads that everything valuable travels. A man who wants to become somebody here has to love the mountains and use them at the same time, and I am not sure yet whether those two things can live in one person without one poisoning the other."
+    ]
+  },
+  {
+    n: "Entry III",
+    title: "Gold in the Fleece",
+    place: "The stream at the valley mouth · Cold and bright",
+    body: [
+      "Now I have seen it with my own eyes, the thing the Greeks tell stories about, and it is both smaller and stranger than the legend.",
+      "My uncle took me down before dawn to the place where a fast mountain stream slows and widens over gravel. Along the bed they had pinned sheepskins, wool side up, weighed down with stones, left there through the melt season. This morning we pulled them out. Heavy with cold water, freezing my fingers to the bone so that I could not feel the ends of them by the time we were done. We carried them up the bank and shook them and combed them out over a wooden trough, and there, caught in the greasy wool, were flecks. Not nuggets. Not a fortune. Dust. Bright, unmistakable, gold dust, dozens of tiny specks that the fleece had trapped as the water carried them down out of the high rock.",
+      "So that is the Golden Fleece. A sheepskin used as a net for the gold the river gives up. The truth of it is more wonderful to me than the myth, because it is real, and because I understand exactly why it works and, more useful, where it fails.",
+      "The wool catches the biggest flakes. The finest dust, the part that would make a patient man rich over years, runs straight through and back into the water and away to the sea. My uncle does not know this. Nobody standing on this bank knows it. I know it, because I spent an evening one week and a lifetime ago reading about how you settle fine particles out of moving water, and about how a sluice with riffles will hold what a fleece lets go.",
+      "I am not going to say a word yet. A boy who suddenly knows how to double the gold from a river is a boy people ask questions about. But I have measured the fall of the stream with my eye, and I have counted the days of the melt, and I have begun, very quietly, to plan."
+    ]
+  },
+  {
+    n: "Entry IV",
+    title: "What a Coin Is Worth Here",
+    place: "The village · A grey afternoon",
+    body: [
+      "I made a mistake today and it taught me more than a good day would have.",
+      "There is a market of sorts where the valley track meets the road to the coast. I went down with a little gold dust twisted into a scrap of cloth, thinking of it the way I think of money, as a number, a thing you exchange for other things at a rate everyone agrees on. I quickly learned that almost nobody here thinks that way. A woman traded me a basket of smoked fish for a measure of my uncle's wine and neither of them touched metal at all. Gold changed hands only twice the whole afternoon, and both times there was an argument about how much a pinch was, weighed against a bead, weighed against a length of good linen.",
+      "This is the thing I had read but not felt. Colchis is rich, but it is not a place of money the way Alexandria will one day be, with banks and credit and a coin that means the same at both ends of the sea. Here wealth is grain in a jar, wine in a jar, a healthy goat, a bolt of the fine Colchian linen the Greeks prize, a knife of good iron, and near the coast the Greek colonists' silver coins starting to seep in. Value is thick and physical and local, and it does not compound on its own the way a number in a ledger does.",
+      "For a moment this discouraged me. Then I saw it the other way around. In a place with no banks, the person who understands weight, and credit, and the idea that a promise can itself be traded, is not one clever man among many. He is the only one. Every merchant on this coast is doing sums in his head that I can do on a wax tablet, faster and without cheating myself.",
+      "I bought the fish. I overpaid, on purpose, to make a friend of the fish woman, whose name is Deda and who knows everyone. The gold was cheap for that."
+    ]
+  },
+  {
+    n: "Entry V",
+    title: "The Coast and the Greek Ships",
+    place: "Phasis, the trading town · Sea wind",
+    body: [
+      "I have seen the sea, and I have seen the men who cross it, and I understand now where the real money sleeps.",
+      "It is a full day's walk down the river valley to where the Phasis meets the Black Sea and the Greeks have built their town of Phasis on the mud flats. The mountains fall away behind you as you go, and the air turns from that thin cold edge to something heavier, salt and tar and rotting fish and cut timber. I did not love it the way I love the high pasture. But I stood on the wharf and watched a Greek galley come in, low and sharp, oars lifting together, and I felt the pull of it in my chest all the same.",
+      "Here is what I watched, and what I could not stop thinking about. Everything this coast produces comes down to this mud to be sold. Timber for their ships. Linen and hemp. Wax and honey. Raw iron and gold from the interior. And human beings, sold in the market by men who caught them in the mountains, which is the ugliest thing I have looked at yet and which I will have to decide, and soon, how I am going to live beside without becoming.",
+      "The Greeks want all of it. They pay in silver, in wine and oil of their own, in worked goods, in fine pottery. And between the mountain that makes the goods and the ship that carries them away, there is a gap. A man stands in that gap. Right now it is filled by a handful of rough traders who do it badly, on memory and muscle, cheating and being cheated.",
+      "I do not want to pan gold my whole life, freezing my hands off for dust. I want to stand in that gap. I want to be the man both the mountain and the sea have to come through. But a sixteen-year-old with a scarred hand and a borrowed name cannot walk onto this wharf and become that. Not yet. I need something to sell that nobody else can, and I need it to be small, and valuable, and mine."
+    ]
+  },
+  {
+    n: "Entry VI",
+    title: "The First Secret Worth Keeping",
+    place: "The hut, by firelight · Late",
+    body: [
+      "I have decided what my first thing will be, and I am almost afraid to write it down, as if writing it makes it real enough to fail at.",
+      "Wine.",
+      "It is nearly the perfect beginning, and I did not have to invent it. This land already makes wine. It may be the oldest wine country on the earth. My own borrowed family buries clay vessels in the ground and ferments the grapes in them, skins and all, and the result is strong and sour and cloudy and nothing a Greek would pay real silver for. The Greeks are wine snobs. They mix theirs with water and argue about it like priests. To them our wine is peasant drink.",
+      "But I know things the vintners here do not. I know that wild yeast is a gamble and that a clean vessel and a controlled ferment give you a wine that tastes the same twice. I know that keeping the air off the wine as it works stops it turning to vinegar. I know how to rack it off the sediment so it runs clear instead of cloudy. None of this needs a single tool that does not exist here. It needs a clay jar, patience, cleanliness, and a boy who understands what is happening inside that jar while everyone else thinks it is the work of gods or luck.",
+      "If I can make even a few jars of wine that a Greek merchant will taste and sit up straight at, I have my small, valuable, portable thing. Wine travels. Wine keeps. Wine is drunk by exactly the men I need to know, the captains and the traders with silver. A good jar of wine is a letter of introduction that gets drunk.",
+      "My mother thinks I have taken a sudden strange interest in the family vines. She is pleased. She thinks the boy is finally growing up. In a way she is right, though not in any way she would understand."
+    ]
+  },
+  {
+    n: "Entry VII",
+    title: "Clean Jars, Cold Cellar",
+    place: "The vineyard slope · Harvest",
+    body: [
+      "The work has started, and it is humbler and harder than the plan felt in my head, which is how I am learning to tell a real plan from a daydream.",
+      "I could not simply announce that everyone had been making wine wrong for a thousand years. A boy who says that gets beaten, at best. So I have been sly. I asked my uncle if I could have the two worst vessels, the cracked and unwanted ones, and the grapes from the far corner of the slope that nobody bothers with, to make my own poor boy's batch and learn on. He laughed and let me. He thinks it a child's game.",
+      "So in secret I have been doing everything differently. I scrubbed those jars with sand and boiling water until my arms shook, then smoked them out, until they were cleaner than anything on this hillside has ever been. I picked only the sound grapes and threw out every rotten one, which horrified the old woman who helps, because here they throw it all in together. I have sealed the jar to keep the air out, leaving only a small way for the breath of the ferment to escape, and I have buried it deep on the cold north side of the slope where the earth stays cool, so the wine works slow and clean instead of fast and hot.",
+      "Now I wait, and waiting is its own lesson. There is a version of me, the one who lived among clocks, who wants it done now, today, proven now. That version is useless here. The wine will take the time the wine takes. The gold will come with the melt, not before. The mountains do not hurry and neither, I am learning, can I.",
+      "I climbed up to the cold air again this evening while the jar sleeps in the ground. I needed it. There is a particular blue that the snow on the high peaks turns just after the sun has gone, when the valley is already dark but the summits still hold the light, a cold blue with no warmth in it at all, and I stood and watched it drain off the top of the world and I felt, for the first time since I woke in this body, something that was not fear. Something closer to hope. Then I got cold enough that hope lost to shivering, and I came down."
+    ]
+  },
+  {
+    n: "Entry VIII",
+    title: "The Taste That Changed the Price",
+    place: "The hut · Winter has come",
+    body: [
+      "I opened the jar today. My hands were not steady.",
+      "I had told no one what I truly expected, because I was not sure of it myself. All my knowledge is only knowledge until the thing in the jar agrees with it. I broke the seal, and the smell came up, and it was right. Not the sour cloudy reek of the family wine. Clean. Sharp with fruit. A little of the earth it slept in.",
+      "I racked it off carefully into a cup, leaving the sediment behind, and it ran clear and dark, the colour of garnet held to firelight. I drank. And reader, whoever you are, whoever I am writing this for, it was good. Not perfect. Young, a little thin, I can already see three things to do better next year. But it was a wine a Greek could drink without watering it into oblivion, and that puts it a hundred years ahead of anything on this coast.",
+      "I gave my uncle a cup without telling him it was the boy's game batch. I watched his face. He is not a man who shows much. He drank, and he stopped, and he looked into the cup, and then he looked at me with an expression I had not seen him wear before. Not warmth. Something more valuable than warmth. Interest.",
+      "\"Where did you buy this,\" he said.",
+      "\"I made it,\" I said. \"From the bad jars and the far corner.\"",
+      "He did not believe me at first. Then, slowly, he did, and I saw the arithmetic move behind his eyes, the same arithmetic that has been moving behind mine. He is not a clever man but he is not a stupid one either, and he has spent his whole life watching Greek silver walk onto other men's ships. I will need him. I cannot do the next part alone, and a boy needs a grown man to stand in front of him in a world like this. The trick will be to lead him while letting him believe he leads me."
+    ]
+  },
+  {
+    n: "Entry IX",
+    title: "A Partner and a Problem",
+    place: "The hut · Deep winter",
+    body: [
+      "My uncle is in. That is the good news and it is also, I am realising tonight, the first real danger, because a partner who does not understand what he is partnered with is a leak in the hull.",
+      "We have agreed, he and I, to make wine properly next season and to take it down to the Greeks at Phasis ourselves rather than selling it up the valley for nothing. He talks about it like a man who has discovered a vein of silver, loudly, at night, after too much of the very wine we are trying to be discreet about. I have had to tell him plainly, boy to grown man, which is not easy in this world, that if he talks the whole valley will be making clean wine within three seasons and our advantage will be gone.",
+      "He did not like being told. There was an ugly moment. But he is a poor man who has been given a glimpse of not being poor, and that hunger is stronger than his pride, so he swallowed it. I need to be careful with him. I need to make him rich enough, fast enough, that he never has reason to wonder too hard about where a sixteen-year-old learned all this. Men do not question good fortune closely while it is still arriving. It is only when it stops that they start to ask what it was really made of.",
+      "The other problem is bigger and I have no clean answer to it. To do anything at scale here, to move goods, to hold land, to trade on the coast, you eventually run into the trade in people. It is woven into everything. The men who control the mountain routes deal in captives alongside iron and gold as if there were no difference. I told myself, in that warm room a week and a lifetime ago, that I would simply have nothing to do with it. Standing here in the actual world, I see that having nothing to do with it and doing anything at all may turn out to be two things I cannot both have.",
+      "I do not know yet what I will do when it comes to me directly, and it will come to me directly. I am writing it down now, while my hands are clean, so that later, when they may not be, I cannot pretend I did not see it coming. Whatever else this diary becomes, I want it to at least be honest about that."
+    ]
+  },
+  {
+    n: "Entry X",
+    title: "The Sluice in the Dark",
+    place: "The gold stream · Before the melt",
+    body: [
+      "While the wine sleeps I have been building my other secret, and this one I built at night, alone, which tells you something about how much I trust even my uncle.",
+      "Below the place where the family pins its fleeces, where the stream drops over a lip of rock and the bank curves out of sight of the path, I have made a thing that does not exist yet in Colchis. A sluice. A long wooden channel, floored with cross-bars, that I set into the fall of the water so the current runs through it fast. Behind each bar the water turns and slows for an instant, and in that instant the gold, which is heavier than everything else, drops and lodges while the sand and gravel wash on through. Above the bars I have laid the family's own trick, fleeces, to catch the coarse flakes. Below them, my riffles catch the fine dust the fleeces have always let escape to the sea.",
+      "I tested it with the little water there is before the true melt, and even now, even at a trickle, it held gold that no fleece would ever have kept. When the melt comes in force and the stream runs high and heavy with everything the mountains shed all winter, I think this channel will hold more gold in a week than my uncle's fleeces catch in a season.",
+      "I stood over it in the dark with my breath smoking and my feet numb and I felt like a thief, though I have stolen nothing. The gold was always in the water. I have only stopped letting it get away. Still, there was a coldness in me that was not the night air. This is the moment the plan stops being a boy's game. Clean wine could be luck. A machine for taking gold out of a river that no one here has ever seen or imagined is not luck, and if the wrong man sees it, it is not a gift either. It is a reason to make me disappear.",
+      "I have covered it with brush. I check it before dawn and after dark and never in daylight. The mountains gave me a secret and I am keeping it in the mountains' own way, cold and patient and out of sight."
+    ]
+  },
+  {
+    n: "Entry XI",
+    title: "The Melt",
+    place: "The high valley · Spring, at last",
+    body: [
+      "The melt has come, and I understand now why the ancient peoples of this place worshipped the mountains as living things, because for these few weeks they truly are.",
+      "It begins as a change in the sound. All winter the high country is silent under snow. Then one warm week the whole range begins to speak, a low far-off roar that comes from everywhere and nowhere, the sound of a thousand streams waking at once. The snow that has sat on the peaks since autumn turns to water and comes down. Our little stream, ankle-deep and clear in winter, swells to a brown and shouting thing that moves rocks I could not lift and drowns the willows on the bank.",
+      "And it carries gold. All the gold the mountains have loosened over the frozen months comes down now, in this brief violent flood, suspended in the murk. This is the whole harvest of the year, packed into a few weeks, and if you are not ready to take it as it passes it is gone to the sea until next spring. The fleece-pinners have always known this in their bones. My sluice knows it too, and my sluice is greedier than any fleece.",
+      "I went up to the true high country one morning while the machine did its work below, up to where the melt was born, and I have never been anywhere that made me feel so much at once. The air so thin and cold it scraped. Meltwater running off the snowfields in a hundred silver threads over black rock. A wind that came down off the ice and went straight through my clothes and my skin and into the middle of me, and it should have driven me back down and instead I stood in it and let it, because it felt like being scoured clean. Below and far away, green valleys. Above, the white summits with their scarves of cloud. And under all of it that constant roar of water going down to make men like me rich.",
+      "I came down and pulled the first real clean-out of the sluice and sat looking at what was in my hand and did not speak for a long time. It was not dust anymore. It was a beginning."
+    ]
+  },
+  {
+    n: "Entry XII",
+    title: "Down to the Sea with Something to Sell",
+    place: "The road to Phasis · Early summer",
+    body: [
+      "We went down to the coast at last, my uncle and I, with the mule loaded, and I have had my first taste of the gap I mean to stand in. It did not go the way either of us expected, and the way it went is the whole reason I am writing tonight instead of sleeping.",
+      "We brought two things. Sealed jars of the clean wine, the good batch scaled up, racked clear. And gold, though we showed only a little of it and kept the sluice's true yield hidden even from the mule. My plan was simple. Sell the wine well, use the name it makes us to sell the gold better, and above all be remembered by a Greek captain worth being remembered by.",
+      "The wine did the work. I let my uncle do the talking, as a boy should, and I watched. A Greek trader named Nikias, sharp-faced, bored, expecting the usual coastal swill, took the cup to be polite. Then he tasted it. I have decided that the moment a hard man tastes something better than he expected is my favourite moment in the world, because his whole face forgets to lie for just an instant. He asked where it was from. He asked how much there was. He asked, and this is the one that mattered, whether there would be more next year.",
+      "That question is the door. A single sale is charity. A promise of more, reliably, at a quality he cannot get elsewhere, is a relationship, and a relationship is the beginning of everything. I made sure, through my uncle, that the answer was yes, there will be more, and it will always be this good, and it comes only through us.",
+      "We sold every jar, for Greek silver, more than my uncle has held at one time in his life. On the walk home he was drunk on it, not the wine, the silver, turning the coins over and over. I was quieter. I kept thinking that Nikias will talk. That other captains will hear there is a clean wine coming off the Phasis, and want it, and that want is a thing I can now begin to shape. I did not become a merchant prince today. But today, for the first time, a powerful stranger learned my family's name and had a reason to hope I do well. That is the first brick. There will need to be ten thousand."
+    ]
+  },
+  {
+    n: "Entry XIII",
+    title: "The Weight of Silver",
+    place: "The hut · Midsummer",
+    body: [
+      "We have money now, real money by the measure of this valley, and I am discovering that the first thing money does is make you a target and a fool if you let it.",
+      "My uncle wants to spend. He wants a better house, better clothes, a horse, all the things a poor man dreams of when he stops being quite so poor. I understand the hunger. I have felt the cold floor. But I have had to fight him, gently, on nearly all of it, because I know something he does not, which is that the silver in our jar is not wealth. It is a tool. Spent on a horse to be admired, it is gone. Spent on the next thing that makes more silver, it breeds.",
+      "So I have been steering us to put it where it grows. More jars, better ones, a proper cellar dug into the cold hillside. A second stretch of stream where I can build a second sluice come winter. A little land of our own on the good slope, bought quietly from a neighbour who needed the silver more than the vines. Boring things. Unglamorous things. The kind of thing no one sings about and everyone who ends up rich actually did.",
+      "The other danger is subtler. A family that suddenly has silver, in a place where wealth is visible and physical, gets noticed. The rough men who control the mountain tracks notice. The tax-taking sort who work for whatever lord's writ runs in this valley notice. I have started to think hard about protection, which here does not mean a lock. It means a relationship with someone stronger than the men who might trouble you, freely given before it is needed, so that when trouble comes you are already known to be under a larger shadow. I do not have that shadow yet. Getting it is the next real problem, larger than wine, larger than gold.",
+      "I am sixteen and I am lying awake at night thinking about patronage and protection and the reinvestment of capital, and some nights the strangeness of that sits on my chest until I have to get up and go outside. The night air off the mountains helps. It always helps. It is the one thing in this whole world that asks nothing of me and gives the same cold honest answer every time."
+    ]
+  },
+  {
+    n: "Entry XIV",
+    title: "The Man on the Mountain Road",
+    place: "The upper track · Autumn",
+    body: [
+      "It came to me directly today, the thing I wrote about in winter and dreaded, and I did not do the brave thing, and I did not do the worst thing either, and I am still deciding what that makes me.",
+      "I was up on the track that leads over toward the high passes, scouting a second gold stream, when I met a party coming down. Mountain men, hard, armed, driving goods ahead of them toward the coast. Iron, hides, and roped together at the back, stumbling, four people. Captives. Bound for the market at Phasis, for a Greek ship, for a life I will not pretend I can imagine.",
+      "Their leader knew of me. That is how far the wine has already travelled. He greeted me almost as an equal, one man of business to another, and he offered, casually, as if offering me fish, to cut me in. He needs a man on the coast who can move things quietly and account for silver honestly. He has heard the boy from the wine family is exactly that. He was, in the language of my old world, offering me a partnership, and the product was human beings.",
+      "I did not strike him down. Four of me could not have, and it would have changed nothing for the roped people except to add my body to the road. I did not denounce him. There is no one here to denounce him to who is not already like him. What I did was small and cold and I am not proud of it but I will write it truthfully. I told him I deal in wine and gold and clean accounts, that my trade has no room in it for cargo that has to be watched and fed and can run, and that he would find me a poor and troublesome partner in that particular business. I made my refusal about profit, not about right, because a refusal about right would have marked me as a danger to him, and a boy cannot afford to be a danger to that man yet.",
+      "He shrugged and moved on down the mountain with his iron and his hides and his four silent people, and I stood in the cold clean air I love so much and felt it turn to something I could not breathe. I have decided one thing, up there, that I will hold to whatever it costs me later. I will get strong. Strong enough that one day my refusals can be about right, out loud, and cost the right man something. Until then I will remember every face on that rope, because a person who lets himself forget them is already halfway to holding it."
+    ]
+  },
+  {
+    n: "Entry XV",
+    title: "A Name Reaches the Coast",
+    place: "Phasis · Late autumn",
+    body: [
+      "The wine has done something I planned for and still was not ready to feel. It has made me, a little, known. And being known, I am learning, is a door that opens both ways.",
+      "Nikias kept his word and told others, and this autumn when we came down to the coast there were three captains who wanted our jars, not one. Three buyers for a fixed number of jars is a new and wonderful problem, the first time in my life here that I have been the scarce thing rather than the needy one. I did not simply sell to the highest. I sold to the one best placed to be useful to me for years, and I let the other two go away wanting, because a man who wants what you have next year is worth more than a slightly higher price this year. My uncle thought I was mad to turn silver away. He is starting to stop arguing when I do things that look mad and then turn out not to be. That, too, is a kind of capital I am building with him.",
+      "More important than the sales was a conversation. One of the Greek colonists of Phasis, a settled man named Aristonous who is something between a merchant and a magistrate among his people, invited the wine family to his house. Us. To his house. A year ago we were valley peasants beneath his notice. He is curious about the source of the clean wine, and curious men of standing are exactly the powerful people I need to begin to know. I sat quietly and let my uncle be the head of the family, and I watched Aristonous, and once or twice I caught him watching me, the boy who says little, with a flicker of the same interest my uncle showed over that first cup.",
+      "I have to be careful here in a new way. Among rough valley men my danger was being robbed. Among clever coastal Greeks my danger is being seen through, being understood as the true engine of this family, before I am strong enough to survive being understood. A patron like Aristonous could lift me faster than anything. He could also, if he decided the boy was too clever to be a servant and too low to be a partner, simply take what I have built. Patronage in this world is a knife you hold by the blade.",
+      "Still. A settled Greek of standing knows my family's wine and wants to know its maker. Two seasons ago I woke on a cold floor in a stranger's body with nothing but what was in my head. I am not writing that to boast. I am writing it because on the walk back up the valley, with the mountains going that cold dead blue ahead of me in the dusk, I let myself feel, for about the length of that walk, that this might actually work."
+    ]
+  },
+  {
+    n: "Entry XVI",
+    title: "Iron, and a Larger Thought",
+    place: "The forge village · Winter",
+    body: [
+      "I have been thinking past wine, and past gold, to the thing that could be bigger than both, and it has taken me up into the hills to watch men I did not know my valley held.",
+      "There is a village higher up where they work iron. This whole region is old iron country. The Greeks have stories of a people here who first taught the world to smelt it, and whether or not that is true, the men in that smoky village up the side valley are the real inheritors of it. I went up on the excuse of buying tools and stayed to watch, and I watched the way I now watch everything, looking for the gap between what they do and what could be done.",
+      "The gap is there. Their furnaces run cooler than they need to. They lose iron in the slag that a better draught would save. They make good metal by feel and tradition and luck, and they could make more of it, more reliably, with changes so small I could explain them in an afternoon if it were safe to explain anything to anyone. Gold is glamour and wine is my key to the coast, but iron is volume. Iron is the metal that armies and farmers and shipwrights need in quantity, forever. A man who controls a supply of good iron, and improves how much of it comes out of the same ore and charcoal, is not rich the way a lucky merchant is rich. He is necessary, which is better.",
+      "But I have learned my lesson about walking in and being clever. These are proud men in a hard craft and they would not take a wine-boy's word for how to run their fires, nor should they. So I am playing the long game I am always playing now. I bought their iron. I paid well and on time. I asked humble questions and remembered the answers and asked better ones the next time. I am becoming, in their eyes, simply a reliable customer with silver and good manners, which is exactly the disguise a future partner should wear while the trust is still being built.",
+      "The cold up there was the hard kind, the kind with iron in the wind itself, and standing outside the forge with the heat of it at my back and the frozen mountains black against the stars in front of me, I thought: wine to open the coast, gold to fund it all, iron to make it permanent. Three legs. A stool with three legs does not fall over. I do not have all three yet. But for the first time I can see the shape of the thing I am building, and it is bigger than a rich family. It is the beginning of a house that outlasts me."
+    ]
+  },
+  {
+    n: "Entry XVII",
+    title: "The First Warehouse",
+    place: "Phasis · Spring",
+    body: [
+      "I own a building on the coast now. A poor, small, leaking building, but mine, and I have thought more about this ugly little warehouse than about anything I have written of so far, because I think it is the real turn.",
+      "Up to now I have been a producer who carries his goods down to sell. Every merchant on this coast is that. The change I am making, quietly, is to stop being the man who brings goods to the gap and start being the gap itself. A warehouse on the Phasis wharf means I can hold goods, mine and other men's, until the price is right instead of selling the day I arrive because I cannot carry them home again. It means a Greek captain can leave an order and coin against next season and know there is a fixed place, with a name, that will honour it. It means the valley men who make linen and wax and honey have somewhere nearer than a Greek's whim to bring their goods, through me, on terms I set.",
+      "That last part is the whole game. If I can become the place the interior sells through and the place the sea buys through, then I no longer have to be the richest producer of anything. I take a small, fair, reliable cut of everything that passes, and everything passes. The mountain has to come through me and the sea has to come through me, and I stop being a man with a good year and a bad year and become a fixed thing, like a bridge, that takes its toll whether the traffic is wine or iron or linen or gold.",
+      "I paid for the warehouse partly in gold from the sluice, whose true yield I have still told no one, not even my uncle, who thinks we do well at the fleeces and does not know about the channel in the dark below the falls. I keep that secret because it funds everything and explains nothing, and a source of money that no one can trace is the safest kind of power a young man can hold in a world of jealous eyes.",
+      "It is a leaking shed. I stood in it in the sea wind with the roof dripping and I was as proud of it as a king of a hall. Give me ten years. This shed is going to have stone walls and a locked door and my name over it, and the captains of the Black Sea are going to speak that name before they speak the name of their own gods, because I will owe them fair dealing and they will owe me their whole season. I want a great manor in the high country where the air is clean, yes, one day, with fires and fine things and, if I am honest, someone to share it with, for I am still half a boy and I am not made of accounts alone. But the manor is the reward. This shed is the engine. I have learned which one to build first."
+    ]
+  },
+  {
+    n: "Entry XVIII",
+    title: "Aristonous Makes an Offer",
+    place: "The Greek's house, Phasis · Summer",
+    body: [
+      "The knife I said I was holding by the blade has moved in my hand, and I have had to grip it hard and try not to bleed. Aristonous has made his offer, and it is generous, and it is a trap, and it is also, if I am cleverer than I have ever been, a ladder.",
+      "He sees it now. He has watched two seasons of the wine, the growing warehouse, the way the valley men have started to bring their goods to the boy, and he has done the arithmetic and arrived where I hoped no one would arrive this soon. He knows I am the engine, not my uncle. And so he has offered to take me under his roof and his protection, to make me his agent among my own people, to lend me his standing and his connections across the sea, in exchange for a share of everything, and for my becoming, in a soft word he did not quite use, his.",
+      "Everything in me that is still a frightened boy on a cold floor wants to seize it. His protection would end the danger from the mountain men overnight. His name would open the whole sea to me. I could rise higher in three years under his shadow than in fifteen alone. That is all true and I made myself sit with how true it is before I let myself see the other half.",
+      "The other half is that a man does not lend his whole shadow to a boy he means to let grow into a rival. Aristonous does not want a partner. He wants a gifted servant with the leash long enough that it does not feel like a leash. Once I am under his roof, everything I build is built inside his walls, and the day I am too big to control is the day he owns me or breaks me. I have seen what he is only when he thinks no one clever is watching, and there is iron under the hospitality.",
+      "So I am threading a needle. I have not said no, because no makes an enemy of the most useful man on the coast. I have not said yes, because yes ends the story here with me as a rich Greek's clever creature. I have offered him something narrower instead. A partnership on defined things, the coastal trade in wine, on paper, with terms, where he gains and I gain and neither owns the other, and where I keep the mountain, and the gold, and the iron, and the warehouse, and the valley's trust, in my own hand. I am betting that his greed for the sure thing I offer will, for now, outweigh his appetite for the whole thing he wants. I am sixteen, seventeen soon, negotiating the terms of my own freedom with a man three times my age who has every advantage but one. I understand the future and he does not. I have to hope that is enough. I find out his answer next moon."
+    ]
+  },
+  {
+    n: "Entry XIX",
+    title: "What the Cold Taught Me",
+    place: "The high snowfield · Alone",
+    body: [
+      "I went up alone before the answer comes, higher than I have ever climbed, up onto the snow itself, because I needed to be somewhere that did not care about any of it, and I want to write down what I found there before the world of wharfs and offers and silver takes me back.",
+      "It is a hard climb now, at the edge of what my borrowed body can do. The trees end, then the grass ends, then the last stubborn moss ends, and there is only rock and old snow and a sky so deep and clean it is almost dark blue at the top even at midday. The air up there does not have enough in it. Every step costs two breaths. The cold is total and strange, not the wet cold of the valley but a dry burning cold that numbs your face and makes your eyes stream and your lungs feel scrubbed. Snow that has been there longer than the boy whose body I wear has been alive, packed to ice, blue in its hollows.",
+      "And the silence, up on the snow, is the deepest thing I have ever stood inside. No birds. No water, because up there the water is all still frozen. Just the wind, and my own blood loud in my ears, and the enormous white curve of the range going on and on to the edge of sight, peak after peak after peak, indifferent, ancient, beautiful past anything I have words for even now with the fire in front of me. I have loved mountains my whole life, both my lives. Up there I understood that I had never really seen one until this world put me at the foot of these.",
+      "Here is what the cold gave me, standing in it until I could not feel my hands. Everything I am doing down below, the wine and the gold and the warehouse and the clever needle-threading with Aristonous, all of it is small. Not worthless. But small, and brief, and mine only for a while. The mountains were here for ten thousand years before any of it and will be here for ten thousand after, holding their snow, giving up their thread of gold to the spring, not caring at all whether a boy in a dead man's body becomes a merchant prince or a corpse on a rope. That should have frightened me. Instead it steadied me, the way it always does. If none of it finally matters to the mountains, then the only thing that can make it matter is how I do it. Not whether I win. How I win. Whether the faces on that rope stay in my memory or fall out of it. Whether the shed with my name on it is a fair place or a cruel one.",
+      "I came down half-frozen and clear. The offer, the game, the whole glittering climb ahead of me, I go back to it tomorrow. But I go back to it knowing what it is worth and what it is not, which is the one advantage the cold gives that silver never can."
+    ]
+  },
+  {
+    n: "Entry XX",
+    title: "The Terms Are Struck",
+    place: "Phasis · The turn of the year",
+    body: [
+      "It is done, or the first great piece of it is done, and I am writing this last entry of the season by a fire that is mine, in a room that is mine, still hardly believing the shape my life has taken in the turning of two years.",
+      "Aristonous took the narrow deal. My bet held. Faced with a sure and defined profit on the coastal wine, on fair paper, against the risk of grabbing at everything and finding the boy slippery and the valley loyal to him and not to a Greek, he chose the sure thing. We are partners on the wine trade across the sea, he and I, as near to equals as a settled Greek magistrate and a valley boy can be written to be, and every other leg of what I am building, the gold, the iron I am still slowly courting, the warehouse, the trust of the interior, remains in my own hand. He thinks he has bound a useful young supplier to him. He has, in truth, given a rival his first real foothold on the sea and called it charity. He may understand that one day. By the day he does, I intend to be too well-rooted to pull up.",
+      "My uncle is a wealthy man now by the measure of our valley, and content, and no longer asks where the boy learned all this, because the answer arrives every season in silver and that is answer enough for him. My mother, the borrowed mother I have come to love as if she were my own, because after two years what is the difference, has a warm house and a son the whole valley speaks well of. I have land on the good slope, a growing name on two coasts, a secret machine in a cold stream that funds everything and betrays nothing, and the beginnings, only the beginnings, of the thing I truly want, which is not to be rich, though I will be, but to be the fixed point that the mountain and the sea must both pass through, and to be a fair one.",
+      "There is so much still ahead that it makes me dizzy to look at it. The iron village to win. A stone warehouse to raise where the leaking shed now stands. Patrons more dangerous than Aristonous, in bigger cities than Phasis, whom I have not yet met. The manor in the high clean air I promise myself on cold nights. And the harder things, the human things, the faces on the rope and what I will finally do about the trade that made them, once I am strong enough to do anything at all. I am not that strong yet. I am writing that down again so I do not forget I owe it.",
+      "But tonight the wine is clear, the gold is counted and hidden, the terms are struck, and the snow is coming down outside on the mountains I love past all sense. I woke two years ago drowning in a stranger's life, cold and terrified on an earthen floor. Tonight I am warm, and I am afraid of nothing smaller than the future, and the future, for once, is mine to shape.",
+      "The river is still running. There is always more gold in the cold water. Tomorrow I go and take it."
+    ]
+  }
+];

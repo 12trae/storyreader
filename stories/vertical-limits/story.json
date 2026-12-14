@@ -1,0 +1,24 @@
+{
+  "title": "Vertical Limits",
+  "genre": "Mountaineering · Adventure",
+  "status": "Season 1 available",
+  "description": "From the scree of Olympus to the death zone of the Himalaya — a man learning that the only real summit is the one you find inside yourself.",
+  "symbol": "▲",
+  "theme": {
+    "bg": "#111214",
+    "panel": "#1f2228",
+    "ink": "#ece9e2",
+    "dim": "#c8c4bb",
+    "accent": "#d4854a",
+    "glow": "#435965",
+    "glow2": "#66432e",
+    "glass": "#1f2228dc"
+  },
+  "legacy": [
+    {
+      "file": "vertical-limits.html",
+      "format": "articles",
+      "expected": 20
+    }
+  ]
+}

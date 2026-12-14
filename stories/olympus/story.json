@@ -1,0 +1,24 @@
+{
+  "title": "Olympus",
+  "genre": "Contemporary fiction · Mountain life",
+  "status": "7 seasons available",
+  "description": "Seven seasons on the mountain. One hundred and thirty chapters. The story of a man, a refuge, and the place that made him.",
+  "symbol": "△",
+  "theme": {
+    "bg": "#141510",
+    "panel": "#252820",
+    "ink": "#e8e4d8",
+    "dim": "#c8c4b4",
+    "accent": "#8ac795",
+    "glow": "#3a6848",
+    "glow2": "#635331",
+    "glass": "#252820dc"
+  },
+  "legacy": [
+    {
+      "file": "olympus.html",
+      "format": "articles",
+      "expected": 130
+    }
+  ]
+}

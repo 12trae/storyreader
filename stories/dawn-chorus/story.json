@@ -1,0 +1,24 @@
+{
+  "title": "Dawn Chorus",
+  "genre": "Literary fiction",
+  "status": "40 chapters available",
+  "description": "A novel in forty chapters, told across the months from September to March.",
+  "symbol": "◒",
+  "theme": {
+    "bg": "#0b0d12",
+    "panel": "#181c26",
+    "ink": "#ece5d8",
+    "dim": "#b1a99d",
+    "accent": "#d98b4f",
+    "glow": "#5e3944",
+    "glow2": "#343a59",
+    "glass": "#181c26dc"
+  },
+  "legacy": [
+    {
+      "file": "dawn-chorus.txt",
+      "format": "dawn",
+      "expected": 40
+    }
+  ]
+}

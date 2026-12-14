@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Borrowed Sun — Part Four</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6130;
+    --gold-faint: #2e2410;
+    --ink: #0c0a06;
+    --blood: #8b1a1a;
+    --blood-dim: #4a0e0e;
+    --blood-light: #c47a7a;
+    --text: #d4c5a0;
+    --text-dim: #8a7d5a;
+    --text-faint: #4a4330;
+    --ash: #3a3530;
+    --ash-light: #6a6055;
+    --jade: #2d6b5a;
+    --jade-light: #4a9b85;
+    --obsidian: #1a1825;
+    --silver: #8a9aaa;
+    --silver-dim: #4a5560;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background-color:var(--ink);
+    color:var(--text);
+    font-family:'Crimson Pro',serif;
+    font-size:20px;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  body::after {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.4;
+  }
+
+  /* COVER */
+  #cover {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding:4rem 2rem;
+  }
+  #cover::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 100% 70% at 50% 40%,rgba(58,53,48,.3) 0%,transparent 60%),
+      radial-gradient(ellipse 60% 50% at 20% 80%,rgba(139,26,26,.1) 0%,transparent 55%),
+      radial-gradient(ellipse 40% 40% at 80% 20%,rgba(138,154,170,.06) 0%,transparent 55%);
+  }
+  .ash-grid {
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(106,96,85,.018) 0px,transparent 1px,transparent 80px),
+      repeating-linear-gradient(90deg,rgba(106,96,85,.018) 0px,transparent 1px,transparent 80px);
+  }
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+  @keyframes drift{0%,100%{opacity:.15;transform:translateX(0)}50%{opacity:.25;transform:translateX(8px)}}
+
+  .ash-particle {
+    position:absolute;
+    width:2px;height:2px;
+    background:var(--ash-light);
+    border-radius:50%;
+    animation:drift 6s ease-in-out infinite;
+  }
+
+  .cover-pre {
+    font-family:'Cinzel',serif;
+    font-size:.6rem;
+    letter-spacing:.5em;
+    color:var(--ash-light);
+    text-transform:uppercase;
+    margin-bottom:2.5rem;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards .5s;
+    text-align:center;
+  }
+  .cover-title {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(2rem,5.5vw,4.5rem);
+    color:var(--gold);
+    font-weight:400;
+    line-height:1.2;
+    text-shadow:0 0 60px rgba(58,53,48,.8),0 0 120px rgba(201,168,76,.1);
+    text-align:center;
+    opacity:0;
+    animation:fadeUp 1.8s ease forwards .8s;
+  }
+  .cover-rule {
+    display:flex;
+    align-items:center;
+    gap:1.5rem;
+    margin:2rem auto;
+    width:320px;
+    max-width:90%;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.3s;
+  }
+  .cover-rule::before{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ash))}
+  .cover-rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--ash),transparent)}
+  .cover-gem{color:var(--ash-light);font-size:.7rem}
+  .cover-sub {
+    font-family:'Cinzel',serif;
+    font-size:clamp(.65rem,1.4vw,.8rem);
+    letter-spacing:.2em;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    text-align:center;
+    max-width:520px;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.5s;
+  }
+  .cover-dates {
+    margin-top:3rem;
+    font-family:'Crimson Pro',serif;
+    font-style:italic;
+    font-size:.95rem;
+    color:var(--text-faint);
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.9s;
+    text-align:center;
+  }
+  .part-badge {
+    position:absolute;
+    bottom:4.5rem;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    opacity:0;
+    animation:fadeIn 1.5s ease forwards 2.4s;
+    white-space:nowrap;
+  }
+  .part-badge-top{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.4em;color:var(--ash-light);text-transform:uppercase;display:block;margin-bottom:.3rem}
+  .part-badge-name{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.18em;color:var(--text-dim)}
+  .scroll-hint {
+    position:absolute;
+    bottom:1.8rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Cinzel',serif;
+    font-size:.55rem;
+    letter-spacing:.4em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    white-space:nowrap;
+    opacity:0;
+    animation:fadeIn 1s ease forwards 3s,bob 2.5s ease-in-out infinite 4s;
+  }
+
+  /* PART DIVIDER */
+  .part-div {
+    padding:5rem 2rem;
+    text-align:center;
+    position:relative;
+  }
+  .part-div::before {
+    content:'';
+    position:absolute;
+    left:0;right:0;top:50%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(106,96,85,.4) 30%,rgba(106,96,85,.4) 70%,transparent);
+  }
+  .part-div-inner{display:inline-block;background:var(--ink);padding:0 3rem;position:relative}
+  .part-num{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.5em;color:var(--ash-light);text-transform:uppercase;display:block;margin-bottom:.5rem}
+  .part-name{font-family:'Cinzel Decorative',serif;font-size:clamp(1rem,2.8vw,1.6rem);color:var(--gold-light);font-weight:400}
+
+  /* BOOK */
+  #book{max-width:740px;margin:0 auto;padding:0 2rem 10rem}
+
+  /* CHAPTER */
+  .chapter{
+    margin-bottom:8rem;
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity 1.3s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1);
+  }
+  .chapter.visible{opacity:1;transform:translateY(0)}
+  .ch-head{margin-bottom:3rem;padding-bottom:1.8rem;border-bottom:1px solid var(--gold-faint)}
+  .ch-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem}
+  .ch-num{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.5em;color:var(--gold-dim);text-transform:uppercase;white-space:nowrap}
+  .ch-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-faint),transparent)}
+  .ch-title{font-family:'Cinzel',serif;font-size:clamp(1rem,2.5vw,1.4rem);color:var(--gold-light);font-weight:500;line-height:1.25;margin-bottom:.5rem;letter-spacing:.03em}
+  .ch-loc{font-family:'Crimson Pro',serif;font-style:italic;font-size:.88rem;color:var(--text-faint);letter-spacing:.04em}
+  .ch-loc strong{color:var(--text-dim);font-style:normal;font-weight:400}
+
+  p{margin-bottom:1.7rem;font-weight:300;color:var(--text);text-align:justify;hyphens:auto}
+  .ch-body>p:first-child::first-letter{
+    font-family:'Cinzel Decorative',serif;
+    font-size:4rem;
+    float:left;
+    line-height:.82;
+    margin:.08em .1em 0 0;
+    color:var(--gold);
+    text-shadow:0 0 40px rgba(201,168,76,.35);
+  }
+
+  .pull{
+    margin:2.5rem 0;
+    padding:1.2rem 1.8rem 1.2rem 2.2rem;
+    border-left:2px solid var(--gold-dim);
+    background:linear-gradient(90deg,rgba(201,168,76,.03),transparent);
+    position:relative;
+  }
+  .pull::before{
+    content:'\201C';
+    font-family:'Cinzel Decorative',serif;
+    font-size:4.5rem;
+    color:var(--gold-faint);
+    position:absolute;
+    left:.25rem;top:-.4rem;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull p{font-style:italic;font-size:1.12rem;color:var(--gold-light);font-weight:300;line-height:1.65;margin-bottom:0;text-align:left}
+
+  .pull-ash{
+    margin:2.5rem 0;
+    padding:1.2rem 1.8rem 1.2rem 2.2rem;
+    border-left:2px solid var(--ash);
+    background:linear-gradient(90deg,rgba(58,53,48,.08),transparent);
+    position:relative;
+  }
+  .pull-ash::before{
+    content:'\201C';
+    font-family:'Cinzel Decorative',serif;
+    font-size:4.5rem;
+    color:var(--ash);
+    position:absolute;
+    left:.25rem;top:-.4rem;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull-ash p{font-style:italic;font-size:1.12rem;color:var(--silver);font-weight:300;line-height:1.65;margin-bottom:0;text-align:left}
+
+  .pull-blood{
+    margin:2.5rem 0;
+    padding:1.2rem 1.8rem 1.2rem 2.2rem;
+    border-left:2px solid var(--blood-dim);
+    background:linear-gradient(90deg,rgba(139,26,26,.06),transparent);
+    position:relative;
+  }
+  .pull-blood::before{
+    content:'\201C';
+    font-family:'Cinzel Decorative',serif;
+    font-size:4.5rem;
+    color:var(--blood-dim);
+    position:absolute;
+    left:.25rem;top:-.4rem;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull-blood p{font-style:italic;font-size:1.12rem;color:var(--blood-light);font-weight:300;line-height:1.65;margin-bottom:0;text-align:left}
+
+  .scene{text-align:center;margin:2.5rem 0;color:var(--gold-dim);font-size:.65rem;letter-spacing:.8em;opacity:.6}
+
+  .stamp{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ash-light);border:1px solid var(--ash);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+  .stamp-gold{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+  .stamp-blood{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blood-light);border:1px solid var(--blood-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+  .stamp-silver{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--silver);border:1px solid var(--silver-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+
+  .ch-end{text-align:right;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--gold-faint);font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.3em;color:var(--text-faint);text-transform:uppercase}
+
+  .cliffhanger{
+    margin-top:3rem;
+    padding:1.5rem;
+    border:1px solid var(--ash);
+    background:rgba(58,53,48,.06);
+    text-align:center;
+  }
+  .cliffhanger p{
+    font-family:'Cinzel',serif;
+    font-size:.72rem;
+    letter-spacing:.15em;
+    color:var(--ash-light);
+    text-transform:uppercase;
+    margin-bottom:0;
+    text-align:center;
+    font-style:normal;
+  }
+
+  em{font-style:italic;color:var(--gold-light)}
+  strong{font-weight:600;color:var(--text)}
+
+  #book-end{text-align:center;padding:5rem 2rem 8rem;max-width:740px;margin:0 auto;opacity:0;transition:opacity 1.5s ease}
+  #book-end.visible{opacity:1}
+  .end-orn{font-size:1.2rem;color:var(--gold-dim);display:block;margin-bottom:1.8rem;letter-spacing:.5em}
+  .end-txt{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.3em;color:var(--text-faint);text-transform:uppercase;line-height:2.5}
+  .end-cont{margin-top:2.5rem;font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--text-dim)}
+
+  @media(max-width:600px){
+    body{font-size:18px}
+    #book{padding:0 1.3rem 6rem}
+    .ch-body>p:first-child::first-letter{font-size:3rem}
+    .cover-title{font-size:2rem}
+  }
+</style>
+</head>
+<body>
+
+<section id="cover">
+  <div class="ash-grid"></div>
+  <div class="ash-particle" style="top:20%;left:15%;animation-delay:0s;animation-duration:7s"></div>
+  <div class="ash-particle" style="top:60%;left:75%;animation-delay:2s;animation-duration:9s"></div>
+  <div class="ash-particle" style="top:40%;left:45%;animation-delay:4s;animation-duration:6s"></div>
+  <div class="ash-particle" style="top:75%;left:30%;animation-delay:1s;animation-duration:8s"></div>
+  <div class="ash-particle" style="top:15%;left:65%;animation-delay:3s;animation-duration:10s"></div>
+
+  <div style="text-align:center;position:relative;z-index:2">
+    <p class="cover-pre">The Borrowed Sun · A Novel in Five Parts</p>
+    <h1 class="cover-title">The Weight of<br>What Cannot<br>Be Stopped</h1>
+    <div class="cover-rule"><span class="cover-gem">·</span></div>
+    <p class="cover-sub">Chapters Thirty-One through Forty · The Plague, the Death of an Emperor, and the Making of a New World</p>
+    <p class="cover-dates">Tenochtitlan &nbsp;·&nbsp; Peru &nbsp;·&nbsp; 1520 — 1527</p>
+  </div>
+  <div class="part-badge">
+    <span class="part-badge-top">Part Four</span>
+    <span class="part-badge-name">The Weight of What Cannot Be Stopped</span>
+  </div>
+  <p class="scroll-hint">↓ &nbsp; Continue &nbsp; ↓</p>
+</section>
+
+<div class="part-div">
+  <div class="part-div-inner">
+    <span class="part-num">Part Four</span>
+    <h2 class="part-name">The Weight of What Cannot Be Stopped</h2>
+  </div>
+</div>
+
+<main id="book">
+
+<!-- ══════════════════════ CHAPTER 31 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirty-One</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Spotted Fever</h2>
+    <p class="ch-loc"><strong>Tenochtitlan</strong> · July, 1520</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Plague Arrives</span>
+    <p>The first case in the city appears on a Wednesday in the seventh month, in a neighborhood on the eastern edge of the island where the canoe workers live — men who spend their days moving between the mainland and the city, touching every surface, breathing every air, the living connective tissue of the city's commerce and also, as you knew from the moment you set foot on this island, its most vulnerable point of epidemic entry.</p>
+    <p>The quarantine protocol you established eight months ago activates within four hours of the first confirmed case, which is faster than anything the histories record because the protocol exists and the people trained to implement it have been practicing its procedures since February with the specific drilled repetition that makes emergency response not a series of decisions but a series of movements, the body doing what it has been taught while the mind manages the larger situation.</p>
+    <p>The canoe worker's name is Itzli. He is thirty-two years old, the father of three children who are immediately isolated in a separate dwelling with his wife, who has been given the instructions she needs and who executes them with the controlled terror of a person who understands what is happening and has decided that understanding it is more useful than not understanding it. Rodrigo sees him within an hour. Citlali, who has been working alongside Rodrigo for eight months and whose medical vocabulary now contains Spanish technical terms alongside her Nahuatl traditional knowledge, is there before Rodrigo.</p>
+    <p>She looks at the rash — the specific pattern of it, the progression that she has been told about and studied in the crude diagrams Rodrigo has drawn from your descriptions — and she looks at you, and her face has the expression of someone whose worst prepared-for scenario has just arrived, and she says: "It is the one you described."</p>
+    <p>"Yes," you say.</p>
+    <p>"How fast."</p>
+    <p>"In a population with no prior exposure," you say, keeping your voice at the register of a physician discussing a clinical situation rather than the register of a person who has been dreading this moment for two years, "it spreads as fast as contact allows. Which in a city of this density, with this many points of connection to the mainland—" You stop. You do not finish the sentence because the end of it is a number that serves no useful purpose said out loud.</p>
+    <p>Citlali nods once, the nod of a person receiving information they already knew and were hoping to be wrong about. "Tell me what helps," she says. "Not what stops it — I understand nothing stops it. What slows it. What keeps the ones who get it alive longer."</p>
+    <p>This is why you will remember her for the rest of your life. This specific question, asked in this specific way, at this specific moment — the refusal to be paralyzed by what cannot be changed, the immediate pivot to what can be done at the margins, the margins again, always the margins, the only territory that belongs to human agency when the large forces are moving.</p>
+    <p>You tell her everything you know. Hydration — the patients who survive are the ones who can be kept drinking when the fever is highest. Isolation of secondary symptoms — the bacterial infections that move in on weakened immune systems are often what kills rather than the virus itself, and those can be treated with the wine-cleaning protocol and the specific moss preparation Rodrigo has been refining since Tlaxcala. Cool compresses for fever reduction, not cold — cold causes shock in children. The willow bark tea in measured doses, no more than three preparations per day or the stomach bleeds.</p>
+    <p>She repeats it back perfectly. She has the memory of someone who grew up in a tradition where memory was the only library.</p>
+    <p>"I am going to need more healers," she says. "The city has healers — every neighborhood has at least one. I need to reach them before the disease reaches them."</p>
+    <p>"Take what you need from the palace," you say. "Runners, supplies, the seal of the colonial administration if it helps you get cooperation. I will send word to Moctezuma's administrators asking them to facilitate." You look at her. "Citlali. You are going to save some people who would not have been saved otherwise. Not enough. Not nearly enough. But some. Remember that when it gets bad."</p>
+    <p>She looks at you with eyes that are very clear and very young and very old simultaneously. "I will try to remember," she says, and goes.</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>You go to Moctezuma that same evening. You have been going to him every third day for eight months, and you have arrived at a rhythm of communication that has its own grammar now — you both know how to begin these conversations and how to end them and what the silence in the middle means when it appears. Tonight there is no rhythm. You go because you cannot wait for the third day.</p>
+    <p>He knows before you arrive. His intelligence network is better than yours in the city itself — he has known about Itzli the canoe worker since the afternoon, probably within an hour of Rodrigo's diagnosis. He is sitting in the audience hall with his senior administrators around him and the quality of the room is the quality of rooms where people are waiting for confirmation of something they already know.</p>
+    <p>"It has come," he says when you enter.</p>
+    <p>"Yes," you say.</p>
+    <p>A long silence. "How bad."</p>
+    <p>You have been thinking about how to answer this question all afternoon, and you have decided that the only answer worth giving is the true one, because Moctezuma has been governing for seventeen years on accurate information and giving him an incomplete picture of what is coming would be both a betrayal of what you have built and a practical mistake, because what is coming requires every resource and every decision-making capacity this city has, and those cannot be applied to a version of reality that is softer than the actual one.</p>
+    <p>"There are places in the world," you say, "where this disease has moved through populations that had never encountered it before. I have studied those places. In all of them, the mortality was—" You stop. You look at him. "Very high. The quarantine measures I have established will slow it. The healers I am deploying will help people survive who would otherwise not. But the disease will move through this city. I cannot tell you otherwise and have it be true."</p>
+    <p>Moctezuma absorbs this in the way he absorbs all difficult information — without expression, without visible reaction, with the absolute stillness that is his version of full attention. Then: "My people."</p>
+    <p>"Yes."</p>
+    <p>Another silence, longer than the others.</p>
+    <p>"What do we do," he says. Not resigned. Not defeated. The question of a ruler who has received a report he does not like and is already moving to the operational response, because that is what rulers do with information they cannot change — they determine what can be done within it.</p>
+    <p>You spend three hours laying out the plan. The neighborhood isolation protocols. The food distribution system that needs to be maintained through the quarantine zones so that people confined to their neighborhoods do not starve. The specific instructions for the city's healers, which Citlali is already beginning to distribute. The water — the aqueducts must be kept clean of contamination from the sick, which requires specific modifications to the drainage system in the affected neighborhoods. The dead — you will need a protocol for the dead that is respectful of Aztec burial customs and also prevents the bodies from remaining in the city longer than necessary.</p>
+    <p>Moctezuma's administrators take notes. Moctezuma himself says very little but listens with the completeness of someone recording everything, missing nothing.</p>
+    <p>When you finish he is quiet for a moment. Then: "You prepared for this."</p>
+    <p>"I knew it was coming," you say. "I could not stop it. I could prepare."</p>
+    <p>"The quarantine protocols you established in February," he says. "The healers you have been training. The food reserve you asked my administrators to build in March that they thought was excessive." A pause. "You were building for this."</p>
+    <p>"Yes."</p>
+    <p>He looks at you for a long time. "How long have you known it was coming."</p>
+    <p>"Since before I left Cuba," you say.</p>
+    <p>Another very long silence.</p>
+    <p>"And you came anyway," he says, and in his voice is something that is not accusation and is not absolution but is something more complicated — the specific tone of a person confronting the full shape of a thing they have been only seeing in pieces, and finding the full shape harder to hold than the pieces were.</p>
+    <p>"I came," you say, "because in the world I knew, this happened without me, and what happened was worse. I came because I thought I could change the margins." You look at him. "I still believe that. I am here because I believe that."</p>
+    <p>He says nothing for a long time. Then, very quietly: "The margins."</p>
+    <p>"The margins," you say. "Which are where people live, in the end. Not in the large forces. In the space between them."</p>
+    <p>He nods once, slowly, as if filing something away. "Go do what you need to do," he says. "I will ensure the city's administrative capacity supports your protocols. Everything you need."</p>
+    <p>You go. The night is warm and the city is very quiet and somewhere in the eastern neighborhoods the quarantine is settling into place around the first case, and the first case is one of thousands, and you walk back through the streets of Tenochtitlan in the dark and you breathe its air and you think about the mathematics of it — the saved and the unsaved, the margins and what fills them — and you decide, as you have decided before and will decide again, that doing the possible is the only response to the impossible that means anything.</p>
+    <p>Tomorrow the work begins in earnest. Tonight the city sleeps, unknowing, in the last hours before it finds out what is coming.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Thirty-Two ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 32 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirty-Two</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Three Months</h2>
+    <p class="ch-loc"><strong>Tenochtitlan</strong> · July — September, 1520</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-blood">The Dying</span>
+    <p>There is no single narrative for what happens next, no coherent story you can tell about three months in which the disease moves through a city of two hundred thousand people with the absolute democratic impartiality of something that does not know the difference between the noble and the commoner, the warrior and the child, the person who has spent their life building something beautiful and the person who did not get the chance to build anything at all.</p>
+    <p>What you have instead is fragments. Episodes. The specific texture of specific days, because the large picture is too large to hold and the days are the size of human experience and you are a human — or wearing one — and this is what you have.</p>
+    <p>Rodrigo in the clean tent for eighteen hours at a stretch, sleeping for four, returning. His hands at the end of the second month are the hands of someone who has been washing them with wine spirits thirty times a day and whose skin has the dry tightness of over-cleaned leather, and he moves through the tent with an efficiency that has burned away everything nonessential and left a core of absolute competence. He loses six patients in the first week and cries, privately, which you know because Malintzin tells you, because Rodrigo told her, because Rodrigo has developed the habit of telling Malintzin the things that are too heavy to carry alone and too private to say to you. You are glad he has this. You do not mention that you know.</p>
+    <p>Citlali moving through the city's neighborhoods with her growing network of local healers, the protocols spreading outward from the center in the way that knowledge spreads when it is carried by people who have been taught to teach it rather than to hoard it. She loses weight over the three months and her eyes develop the specific quality of eyes that have seen a great deal and are processing it in the only available way, which is to keep moving. You check in with her every three days and every three days she gives you a report in the precise clinical register she has developed over eight months of working with Rodrigo — numbers of cases, numbers of survivors, which protocols are working better than expected, which need adjustment — and at the end of each report she asks what else can be done, and you tell her, and she goes back into the city.</p>
+    <p>Sandoval managing the Spanish garrison through three months of epidemic with the specific challenge of keeping five hundred men who have some immunity to this disease from behaving in the ways that men with immunity among the dying behave — the looting, the casual cruelty of people who have stopped being afraid of something that is killing everyone around them, the specific moral damage that survival does to people when it looks arbitrary. He loses two men to the disease anyway, which surprises you, and maintains order among the rest with a combination of written orders, personal example, and one incident in the second month that you only hear about afterward in which he physically separated two soldiers from a quarantine zone they had entered without authorization and expressed his views on the matter with a directness that left no ambiguity about the consequences of repetition.</p>
+    <p>Xicotencatl the Younger sending runners to you every week from Tlaxcala, which is also experiencing the disease's movement through its population and which is implementing the quarantine protocols you distributed in February with varying degrees of success depending on the local healer's buy-in. He sends you questions — specific, practical questions about treatment protocols and quarantine logistics, the questions of a commander managing a crisis and looking for better tools. You answer every one. The correspondence that develops over these three months is the most substantive exchange you have with him, more honest and more revealing than any political conversation, because crisis correspondence has no room for indirection.</p>
+    <p>And Moctezuma. Moctezuma holding the city's administrative machinery together through the epidemic with a competence that you watch with something between admiration and grief, because you know from the histories that what is coming for him personally is not the disease, or not only the disease, and the knowledge sits in you with the particular weight of foreknowledge applied to someone you have come to know, which is a different weight from foreknowledge applied to an abstraction.</p>
+    <p>He comes to inspect the clean tent in the second month. He comes without announcement, with three attendants only, dressed in plain cotton rather than his formal regalia — the choice of a ruler who wants to see a thing as it is rather than as it performs for his inspection. He walks through the tent and he looks at the patients and he speaks to Rodrigo through Malintzin in his careful, serious way, asking about the procedures, the outcomes, the specific interventions that produce survival where survival had not been expected.</p>
+    <p>Rodrigo, who has not slept properly in six weeks and who has the frayed edges of a man who has been doing important work past the point of comfortable endurance, answers every question with the full attention he brings to things that deserve it.</p>
+    <p>At the end of the inspection Moctezuma stands outside the tent and looks at the city for a long moment — at the smoke that has been a constant presence over the eastern neighborhoods since July, the pyres that are smaller than they would have been in another history but are still there, still visible, still rising — and he says something to Malintzin that she translates without expression: "My people are dying and I cannot stop it."</p>
+    <p>"No," you say. "But fewer are dying than would be otherwise. And the ones who survive will carry the immunity forward. The disease passes. It always passes."</p>
+    <p>"How long," he says.</p>
+    <p>"Another month. Perhaps six weeks."</p>
+    <p>He is quiet. Then: "And after."</p>
+    <p>"After," you say, "we rebuild. Which is what cities do. Which is what your city has done before."</p>
+    <p>He looks at the smoke for a moment more and then he turns away from it and walks back into the palace, and you watch him go, and you think about what you know that he does not, which is that for him there will not be a long after, and the thought sits in you with the specific heaviness of things that cannot be changed and that you have decided to carry rather than set down.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Thirty-Three ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 33 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirty-Three</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Death of Moctezuma</h2>
+    <p class="ch-loc"><strong>Tenochtitlan</strong> · October, 1520</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Emperor</span>
+    <p>He does not die of the disease. You should note this first, because it matters — because in another history he died of a Spanish sword or a crowd's stone and the manner of it became a wound in the relationship between the conquest and the conquered that never fully closed, and in this history he dies in his own bed of a fever that is not the spotted fever but something that moves differently, a respiratory illness that the epidemic's months have left him, like everyone in the city, less able to fight than he would have been before. He is fifty-two years old and he has governed for seventeen years and the last year of those seventeen has been the most demanding year of his life, and his body has paid the cost of it.</p>
+    <p>Rodrigo is with him in the final three days, which Moctezuma's priests resent and his senior administrator permits because the administrator has seen what Rodrigo does and has decided that the city needs its emperor to survive if survival is possible. Citlali is there too, with the plant preparations that have been proving their value since July. You are there, on the second day, when Moctezuma is still lucid and knows you are present.</p>
+    <p>The room is the room of a dying man in the way that rooms of dying men always are — the particular slowed quality of the air, the attention of everyone in it directed toward a single person with the concentrated focus of people who understand that time is running out and are trying to use what remains of it correctly. The incense is burning. The light is low. Outside, through a high window, the city sounds continue — the market, the canoe traffic on the lake, the specific urban breathing of a place that has been through three months of epidemic and is still here, still functioning, in the specific defiant way of cities that have decided to survive.</p>
+    <p>Moctezuma opens his eyes when you approach and they are the same eyes — entirely present, entirely still — and you sit beside the low platform where he lies and you say nothing, because there are moments when the correct thing is to be present rather than to speak, and this is one of them.</p>
+    <p>After a while he says, in a voice that is quieter than his usual voice but not weak, not the voice of a person surrendering: "The city."</p>
+    <p>"The city stands," you say. "The epidemic is nearly over. The market opened this morning at full capacity for the first time in two months. The aqueducts are clean."</p>
+    <p>A pause. "You kept it," he says.</p>
+    <p>"We kept it," you say. "Together."</p>
+    <p>A long silence. His breathing is careful in the way that breathing becomes careful when it requires more attention than it once did. "My son," he says. "Chimalpopoca. He is eleven years old."</p>
+    <p>"I know."</p>
+    <p>"He will need—" He stops. Considers. "He will need someone who has the knowledge you have. Someone who understands what is coming and what is not coming and can tell the difference." His eyes find yours. "I would ask you to be that person for him."</p>
+    <p>The weight of what he is asking. Not political alliance — something more personal and more difficult, the request of a father who has decided that the person he trusts most with his child's future is the person he has spent a year deciding whether to trust at all.</p>
+    <p>"Yes," you say. "I will."</p>
+    <p>He is quiet for a long time. Then: "You are not what I prepared for," he says, for the second time, with the same inflection — not the same tone, because the first time it was assessment and this time it is something that has moved past assessment into a register that has no good political name.</p>
+    <p>"No," you say. "I know."</p>
+    <p>"Good," he says. "I did not need what I prepared for."</p>
+    <p>He dies the following morning, before dawn, in the specific quiet hour that the Aztec calendar calls the time when the sun is deciding whether to return. Rodrigo is with him. Citlali is with him. Two of his priests and his senior administrator and his personal secretary, who will spend the next three months writing the account of his final days in the pictographic script that is his life's work and that you will commission to be preserved, copied, translated.</p>
+    <p>You are in the garden when it happens. You have been in the garden since midnight — not because you knew the exact hour but because you have been unable to sleep and the garden is where you go when you cannot sleep and the morning is coming and you can feel it in the air, the specific pre-dawn shift in the quality of the dark that means the sun is on its way back.</p>
+    <p>Malintzin comes out of the palace and walks toward you and you know before she reaches you, from the quality of her walking, which is different. She sits beside you on the stone bench and she says nothing for a long time and you say nothing and the garden is very quiet and the stars are going out one by one as the sky begins its slow lightening from black to the deep blue of the hour before dawn.</p>
+    <p>"He asked me," she says finally, "last week, when I was translating for Rodrigo, what I thought of you."</p>
+    <p>You look at her. "What did you tell him."</p>
+    <p>"I told him you were the most honest liar I had ever met," she says. "And that I had decided to trust the honesty rather than fear the lying."</p>
+    <p>A pause.</p>
+    <p>"What did he say," you ask.</p>
+    <p>"He said he had reached the same conclusion," she says, "by a different road."</p>
+    <p>The sun comes up. It always comes up. You sit in the garden and watch it arrive over the mountains to the east and paint the lake gold and then silver and then the particular clear blue of a highland morning after a cool night, and the city begins its sounds again — the market, the canoes, the life of two hundred thousand people continuing past the death of the man who governed them, because cities are larger than their rulers and life is more persistent than grief, and both of these facts are comforting and terrible in equal measure.</p>
+    <p>You have a city to administer. You have a transition to manage. You have a promise to a dead man to keep.</p>
+    <p>You stand up from the bench and you go inside.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Thirty-Four ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 34 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirty-Four</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">Cuitláhuac and the Question of Succession</h2>
+    <p class="ch-loc"><strong>Tenochtitlan</strong> · October–November, 1520</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-blood">The Fracture</span>
+    <p>Moctezuma's brother Cuitláhuac is forty-four years old and has been waiting for this moment, in the specific way that younger brothers of emperors wait, for his entire adult life. He is not a villain — you need to understand this about him before you understand anything else about the next three months, because the histories of this period tend to flatten everyone who opposes the Spanish into a single category, and Cuitláhuac does not belong in that category. He is a man of genuine ability and genuine patriotism who has watched for a year as his brother dismantled the structures of Aztec sovereignty piece by piece in what Cuitláhuac experiences as an act of surrender, and he has been right that something was being lost, and he has been wrong that the only response to losing it was the response he has chosen.</p>
+    <p>He comes to you three days after Moctezuma's death, formally, with attendants, in the throne room of the palace, which is the first time he has used the throne room since the death and which is therefore a statement — a statement that he has taken the position, that he considers himself the legitimate successor, that he is here to inform you of this rather than negotiate it.</p>
+    <p>You receive him formally, which is also a statement — that you accept the formality, that you are treating this as the legitimate succession it is. You have been thinking about Cuitláhuac for a year and a half. You know his positions. You know what he will say. You have prepared for this conversation the way you prepare for all high-stakes conversations, which is by thinking through every possible direction it can go and knowing what you will say in each one.</p>
+    <p>"My brother is gone," he says, through Malintzin, in the careful register of Nahuatl formal address that marks the beginning of a position statement rather than a conversation. "The arrangements my brother made with the strangers from the east were his arrangements. I am not bound by them."</p>
+    <p>"No," you say. "You are not."</p>
+    <p>This surprises him. He expected argument — the assertion of legal continuity, the insistence on the binding nature of agreements made by his predecessor. You have given him agreement instead, which has removed the ground his position was standing on and left him in the slightly unbalanced posture of someone whose push has met no resistance.</p>
+    <p>"I am not bound by them," he repeats, slightly differently, testing the agreement.</p>
+    <p>"You are not," you say. "You are the Great Speaker. The arrangements my forces have in this city rest on your consent. If you withdraw that consent, we leave." You look at him steadily. "I want to be completely clear about this because I think there has been confusion, in the year I have been here, about the nature of my presence. I am not here because I cannot be removed. I am here because your brother decided the arrangement was beneficial. Whether you make the same decision is yours to make."</p>
+    <p>A long silence. His attendants are very still.</p>
+    <p>"You would leave," he says. Not quite believing it.</p>
+    <p>"If you require it," you say. "Yes." You pause. "Though I would ask you to hear me first. Not about staying — about what leaving would mean, and what staying would mean, and what the differences are, so that you are deciding with full information rather than partial."</p>
+    <p>He is quiet for a moment. You watch him calculate — the calculation of a man who came in with a position and has discovered the position is more complicated than it appeared. "Speak," he says.</p>
+    <p>You spend two hours explaining, as honestly as you can manage, what you understand to be coming. The Spanish Empire is expanding and will continue expanding regardless of what happens in this city — there are more ships behind yours, more soldiers, more governors. The question is not whether European contact continues but what form it takes. The form it takes in this city, in this valley, will be shaped by the decisions made in this room over the next several months. And the decisions that produce the best outcome for Tenochtitlan are not, in your assessment, the decisions that begin with asking the strangers to leave.</p>
+    <p>You say all of this without threat. You say all of this as information — your honest assessment of a situation, offered to a man who is trying to make a decision and deserves the most accurate picture available.</p>
+    <p>Cuitláhuac listens. He is good at listening, which you did not know until now, because the histories remember him primarily as a man of action — the leader of the uprising in the history you read — and not as the quieter, more complex person sitting across from you, who has opinions and doubts and a genuine love for his city that is as real as any motivation you have encountered.</p>
+    <p>"My advisors say you will take the city by force if I refuse cooperation," he says.</p>
+    <p>"Your advisors are wrong," you say. "Taking this city by force would cost more than it produces and would leave us governing a ruin by fear, which is the least stable and most expensive form of governance available." You look at him. "I have studied enough history to know that empires built on fear collapse. I am not building that."</p>
+    <p>"What are you building," he says. It is the same question his brother asked. It may be the question this city will keep asking you for the rest of your life.</p>
+    <p>"Something that keeps the market open," you say. "Something that keeps the aqueducts running. Something that allows a child named Chimalpopoca — your nephew, the son of your brother who asked me to look after him — to grow up in his city rather than in ruins."</p>
+    <p>The name lands. You see it land. Cuitláhuac looks at you with an expression that has something in it you have not seen in him before — not softening exactly, not trust, but the specific adjustment of a man who has encountered something he did not account for in his model of who you are.</p>
+    <p>"My brother trusted you," he says finally.</p>
+    <p>"He decided to," you say. "With reservations, at the end of a long process. I am not asking you to do it faster."</p>
+    <p>He is quiet for a long time. Then: "I will not expel you. Not today." A pause. "I will watch what you do."</p>
+    <p>"That is all I ask," you say. "That is all anyone can ask."</p>
+    <p>He stands. His attendants stand. He is nearly to the door when he stops without turning. "My brother's son," he says. "Chimalpopoca. He is in the family quarters. He will remain there."</p>
+    <p>"Of course," you say. "He is not a hostage. He is a child."</p>
+    <p>A pause. Then Cuitláhuac walks out, and the room settles into the specific silence of a crisis that has been navigated rather than resolved, a silence that knows more is coming and is resting while it can.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Thirty-Five ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 35 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirty-Five</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">Tecuichpo</h2>
+    <p class="ch-loc"><strong>Tenochtitlan</strong> · November, 1520</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-gold">The Meeting</span>
+    <p>She is brought to you not as the histories record it — not as a gift, not as a concession, not as one of a group of women offered to Spanish officers as political currency — but at her own request, communicated through her personal attendant to Malintzin to you, a request phrased in the formal Nahuatl of a noblewoman requesting an audience with a political figure, not the language of a person being given.</p>
+    <p>This is already different from the history.</p>
+    <p>You know about her. Tecuichpotzin, Moctezuma's favorite daughter, perhaps sixteen years old, called Isabel after her baptism in the version of events you read, though that baptism has not yet happened and may happen differently here. She has her father's eyes — you see this immediately when she walks into the room, the same quality of complete presence, the same absolute attentiveness to everything around her that reads as stillness but is actually the opposite of stillness, the specific engaged stillness of someone who is always fully present. She has been in the palace her entire life and she carries the palace in the way of people who have grown up inside the structures that define their world — not imprisoned by them but fluent in them, the walls a language she speaks rather than a constraint she endures.</p>
+    <p>She stands in the room and she looks at you and she says, in Nahuatl: "You knew my father."</p>
+    <p>"Yes," you say.</p>
+    <p>"He spoke of you," she says. "In the last months. He did not speak to me often about political matters — I was a daughter, not a successor — but he spoke of you." A pause. "He said you were the first person he had met in seventeen years of governing who told him true things he did not want to hear."</p>
+    <p>You absorb this. "What else did he say."</p>
+    <p>"He said you were building something. He didn't know what. But he said it felt like something built rather than something taken, and that the difference was important even if he couldn't fully see it yet." She is very still, looking at you with those eyes that are her father's eyes. "I could not see it either. I am not sure I see it now. But I came to look."</p>
+    <p>"What do you see," you ask.</p>
+    <p>She considers this seriously, the way she considers everything — with the full apparatus of her attention applied to the question rather than the performance of consideration. "A man who is trying to hold something together that wants to fall apart," she says finally. "A man who is spending a great deal of effort on the margins between outcomes, on the small differences between what is terrible and what is worse." A pause. "A man who is tired."</p>
+    <p>The accuracy of it is startling. "Yes," you say.</p>
+    <p>"My father was also tired," she says. "In the last months. The epidemic, the governing, the — everything. He was tired and he kept working because the work needed to be done and he was the one who could do it." She looks at you with a directness that is slightly disconcerting in someone who grew up in a court where indirection is the primary language. "I think perhaps we have this in common."</p>
+    <p>You look at her. You think about the political architecture you have been building — the alliance, the dynasty, the long game of intermarriage and legitimacy that you have been planning since before you arrived. You think about the fact that this conversation is happening because she asked for it, because she chose to come here, because she is not a piece on a board being moved but a person making decisions about her own circumstances.</p>
+    <p>"What do you want," you ask. The question Moctezuma asked you. The only question that gets to the thing underneath the political surface.</p>
+    <p>She is quiet for a moment. Then: "I want my city to survive. I want my father's work — the seventeen years of it, the things he built and maintained and held together — to mean something after he is gone." She looks around the room, at the walls of the palace that was her father's palace and is now something more complicated. "I want Chimalpopoca to grow up here, in this city, in this palace, in a world that still contains the things my father loved about it."</p>
+    <p>"Those are things I also want," you say.</p>
+    <p>"I know," she says. "That is why I am here."</p>
+    <p>The conversation that follows is long and honest and very different from the political negotiations you have been conducting for a year. She asks about the plans — the administrative arrangements, the succession questions, the relationship with Cuitláhuac, the situation in the other major cities of the empire. She listens to the answers with her father's quality of attention and asks follow-up questions that reveal she has been thinking about these things on her own, that she has an independent political intelligence that has been operating in the background of her palace life without anyone providing it a channel.</p>
+    <p>At some point Malintzin, who has been translating with the particular economy of motion she brings to conversations that are going somewhere significant, catches your eye across the room. The look is not readable exactly — it is too complex for a single translation — but it contains, as near as you can interpret it, something like: <em>this one is worth paying attention to.</em></p>
+    <p>You pay attention.</p>
+    <p>The formal proposal comes three weeks later — you make it to Cuitláhuac as her guardian, in the correct forms, with the correct gifts, in the correct sequence. You have spent the three weeks preparing the legal documentation that will protect her status and the status of any children: her lands confirmed in perpetuity, her position as a daughter of the Great Speaker formally recognized in Spanish colonial law, the specific protections that make this a joining rather than an absorption.</p>
+    <p>The wedding happens in December, in the palace, with the full forms of both traditions observed — the Aztec ceremony first, the Christian one after the baptism that she accepts with the pragmatic intelligence of someone who understands that symbolic systems have power independent of their literal truth. She takes the name Isabel. She keeps the name Tecuichpo. She uses them in different contexts with the ease of someone who has always known that identity is not singular.</p>
+    <p>On the evening of the wedding, sitting in the garden that has become the place where the important things happen, she says: "My father would have found this acceptable."</p>
+    <p>"I hope so," you say.</p>
+    <p>"He would have found it strange," she says. "But acceptable." A pause. "He was good at accepting strange things when they were also useful."</p>
+    <p>"That is a quality I admired in him," you say.</p>
+    <p>She looks at the garden for a moment. "He said — in the last days — that the question he had never been able to answer about you was whether you were dangerous because you were strong or because you were honest." She turns to look at you. "He said in the end he decided it was both, and that those two things together were the most dangerous combination he had ever encountered." A pause, and something shifts in her voice toward something less formal, more interior. "I think he was right. I think I married something very dangerous."</p>
+    <p>"Probably," you say.</p>
+    <p>"Good," she says, with the specific composure of someone who has thought this through and arrived at their conclusion. "The things worth keeping usually are."</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Thirty-Six ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 36 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirty-Six</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">What Malintzin Does Not Say</h2>
+    <p class="ch-loc"><strong>Tenochtitlan — the garden</strong> · December, 1520</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Evening After</span>
+    <p>The evening after the wedding you find Malintzin in the garden, which is where she sometimes is in the evenings when the day has been long and the reports are done and the city has settled into its night sounds. She is sitting on the far stone bench rather than the near one — the one from which you can see more of the garden and less of the palace — and she is looking at the water feature with an attention that is not directed at the water.</p>
+    <p>You sit on the near bench. You do not sit beside her on the far bench because the distance is not accidental.</p>
+    <p>Neither of you speaks for a while. The garden is very peaceful. The city sounds are the night sounds — lower, slower, the specific acoustic texture of a city at rest — and through the high walls the lake is visible as a strip of darkness lighter than the sky, the water catching starlight, always moving even in calm weather because a lake is never fully still.</p>
+    <p>"She is good," Malintzin says finally. Not a question.</p>
+    <p>"Yes," you say.</p>
+    <p>"She is her father's daughter."</p>
+    <p>"Yes."</p>
+    <p>A pause. "That is the right thing," she says. "Politically. For what you are building. For the children who will come from it and what they will carry." A pause. "It is the right thing."</p>
+    <p>"I know," you say.</p>
+    <p>Another silence. The water moves in its basin. The stars are very clear tonight — no clouds, the highland air cold and clean, the sky doing its usual excess.</p>
+    <p>"When I was in Paynala," Malintzin says, and this is unusual — she rarely speaks about before, about the life that preceded the Tabascans and the Spanish and all of this — "my mother used to say that the gods were very efficient. That they never gave you something difficult without also giving you something that made the difficult thing possible." A pause. "I used to think she was wrong. I thought the difficult things arrived alone and you managed them or you didn't." Another pause. "I am less certain now."</p>
+    <p>You look at her across the garden. She is not looking at you. She is still looking at the water.</p>
+    <p>"Marina," you say.</p>
+    <p>"Don't," she says. Quietly, without heat, the word placed in the air with the precision of someone who knows exactly what they are saying and what they are not saying. "I don't want you to say anything that makes this different from what it is. What it is is sufficient. What it is is—" She stops. Starts again. "What we built together over two years, the thing between the reports and the corrected case endings and the cups of wine by the fire — that does not go away because you married someone. It is what it always was. That is enough."</p>
+    <p>The garden is very quiet.</p>
+    <p>"Is it," you say, and you mean it as a question rather than a challenge, a genuine asking rather than a refutation.</p>
+    <p>She is quiet for a long time. Then: "It has to be," she says. "Not because there is no more. Because there is no other shape for it that doesn't cost something neither of us can afford to pay." She finally looks at you, and her face in the starlight is composed in the specific way it is composed when she has worked something through completely and arrived at the place where peace and grief are the same place. "I am not telling you I am content. I am telling you I am clear."</p>
+    <p>You hold her gaze. "I know what I owe you," you say. "I know it is a debt I cannot repay in any form that matches the currency of what you are owed. I need you to know that I know that."</p>
+    <p>A long pause. Then she nods once — not accepting the debt, not releasing it, but acknowledging that it has been named and that the naming is the most honest thing available.</p>
+    <p>"The evening reports," she says. "Do they continue."</p>
+    <p>"If you want them to."</p>
+    <p>"I want them to," she says. "They are the most useful hour of every day. I would not give them up for anything."</p>
+    <p>She stands, and she straightens, and she walks back toward the palace with the specific quality of carriage she has always had — the walk of a person who has decided how to move through the world and means every step — and she does not look back, because she does not need to, because she knows you are watching and has decided that is sufficient and has decided a long time ago to be satisfied with sufficient rather than diminished by the gap between sufficient and everything.</p>
+    <p>You sit in the garden for a long time after she goes inside. The water moves. The stars continue their slow arcs. Somewhere in the palace your wife is in her rooms with her attendants, and somewhere across the lake Xicotencatl the Younger is looking at the city from Tlaxcala and deciding what to make of today's news, and somewhere in Seville a ship is unloading a manifest that includes your latest letter to the king, and somewhere in Peru a man named Pizarro is preparing an expedition he has been preparing for three years, and all of these futures are moving toward each other and toward you at the speeds of human history, which is sometimes very fast and sometimes very slow but is always, underneath everything, moving.</p>
+    <p>You have work to do. You will do it. You are still, underneath everything, the person who came here to do it, and neither the grief nor the joy nor the exhaustion nor the loss has changed that, and in the morning it will still be true.</p>
+    <p>Tonight you sit in the garden and you let the night be what it is, which is sufficient, which is exactly enough.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Thirty-Seven ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 37 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirty-Seven</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Letter That Built an Empire</h2>
+    <p class="ch-loc"><strong>Mexico City — formerly Tenochtitlan</strong> · 1521–1522</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-silver">The Dispatch to Spain</span>
+    <p>You rename the city slowly, which is the only honest way to rename something — not by declaration but by accumulation, the new name layering over the old one until both are present simultaneously in the way that things of great age carry all their previous names inside them. The Aztec population calls it Tenochtitlan and will continue to call it this for a generation. The Spanish call it Mexico, which is the Nahuatl name for the Mexica people who built it. You call it both, depending on context, because you are fluent in the political necessity of naming and know that insisting on a single name for a place that is genuinely two places at once is the kind of symbolic violence that produces real resistance.</p>
+    <p>The construction begins in the dry season of 1521. Not the violent reconstruction of the histories — the rubble of a siege that lasted seventy-five days and left the greatest city in the Western hemisphere a field of ruins from which a colonial capital was built like a Roman emperor building on a razed landscape. Instead a different kind of reconstruction: the reinforcement of what exists, the careful integration of new structures into old ones, the deliberate preservation of the things that deserve preserving.</p>
+    <p>The great temple complex remains standing. You have a three-week argument with the first formally appointed bishop of New Spain about this, an argument that you win by pointing out that the complex is visible from every point in the city and that tearing it down would require either replacing it with something equally impressive — which you cannot yet afford — or leaving a void in the skyline that will read as destruction rather than transformation, and that transformation produces better long-term outcomes than destruction in every case history you have studied. The bishop is unsatisfied but recognizes the argument's practical force. The complex stands. Over the following years a church is built beside it rather than on top of it, which produces a skyline that is strange and doubled and exactly correct for a city that is genuinely both of the things it is.</p>
+    <p>The letter to Charles goes out in March of 1521 — the most important letter you have written since the first one, from the candlelit room in Santiago de Cuba three years ago. It is long. It is meticulous. It is the most carefully constructed piece of prose you have produced in any life, because it needs to do several things simultaneously that are not naturally compatible: it needs to convey the extraordinary scale of what has been accomplished; it needs to frame the political arrangement with Cuitláhuac's Aztec government as loyal service rather than independent empire-building; it needs to introduce the marriage to Tecuichpo in terms that the Pope and the Spanish court will receive as both legitimate and strategically brilliant; it needs to plant the seeds of the mining intelligence that will eventually justify the Peru expedition; and it needs to do all of this without triggering the Crown's reflexive anxiety about powerful men in distant territories.</p>
+    <p>You write it over four days with Malintzin's help — not the translation, which she also does, but the architecture, the sequence of revelation, the calibration of emphasis. She reads each section as you produce it and she says when something is overplayed — "this paragraph sounds like a man who needs to be believed, not a man who is simply telling the truth" — and when something is underplayed — "the market description needs more. Charles is a visual thinker. Give him the colors." She is a better editor than anyone you have known, because she has been reading political subtext since childhood and she knows what it looks like when it is too visible.</p>
+    <p>The gifts go with the letter. This time you open the sealed room — with Cuitláhuac's formal permission, obtained in a ceremony that establishes the Spanish inventory as a joint accounting rather than a confiscation — and you select the pieces that will do the most work in the Burgundian court. The sun disk stays. You will not send the sun disk. But a feathered serpent in jade and gold that is perhaps a meter long, its scales each individually set, its eyes obsidian that catches light with a depth that glass cannot replicate. A full warrior's regalia in quetzal feathers and turquoise mosaic. A collection of cacao, rubber, and vanilla — the luxury goods that will transform European culture and that you are sending as a deliberate preview of the commercial future you are building. And two live parrots of the specific species whose speech capability will entrance a court that has never heard them, packed in cages of woven reed with enough food for the Atlantic crossing, arriving alive, speaking fragments of Nahuatl to the assembled grandees of Spain in a hall in Toledo.</p>
+    <p>Albrecht Dürer sees the objects before they leave Brussels. He writes in his diary that he has never in his long life seen anything so beautiful, that these things from the new golden land have given him more pleasure than any marvel he has previously encountered. You do not know this when you pack the boxes, but you know it will happen, and you pack accordingly.</p>
+    <p>The ship that carries the letter and the gifts also carries Narváez, who has accepted the terms of his defeat with the resigned dignity of a competent man who lost a fair fight, and who is going back to Spain with a letter that portrays him as a loyal officer who acted within his commission and was overcome by overwhelming force, which is a face-saving version of the truth and which costs you nothing to provide and costs him nothing to accept. He will tell the story accurately to Velázquez and the Velázquez camp will be furious, but the letter to Charles will arrive at the same time, and Charles will read both, and Charles will make the calculation that the man generating the revenue is more valuable than the man generating the complaints.</p>
+    <p>The calculation, as you know from the histories, is not wrong.</p>
+    <p>Six months later a letter arrives from Spain with the royal seal on it and the formal language of official recognition inside it: Captain-General and Governor of New Spain, the first formal title granted, the beginning of the legal architecture that will eventually become the Marquessate. You read it in the garden, as you read the important things, and you feel something that takes you a moment to identify because it has been a long time since you felt something uncomplicated.</p>
+    <p>It is satisfaction. The clean, structural satisfaction of a plan reaching a milestone it was designed to reach. Not happiness exactly — happiness is warmer and less architectural. But satisfaction, and satisfaction is not nothing.</p>
+    <p>You fold the letter. You put it in your coat pocket. You go back to work.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Thirty-Eight ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 38 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirty-Eight</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The First Son</h2>
+    <p class="ch-loc"><strong>Mexico City</strong> · 1522</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-gold">The Heir</span>
+    <p>The child arrives on a Tuesday in the dry season, in the rooms of the palace that are Isabel's rooms and have been arranged according to her preferences which run to more light and fewer ceremonial objects than the rooms her father kept, a preference that reveals something about the difference between a person who grew up inside a system and is deciding what to keep from it. She has been in labor since the previous evening and Rodrigo has been present since midnight and Citlali arrived before Rodrigo, because Isabel asked for Citlali specifically, because in the seven months between the wedding and the birth the two of them have developed a relationship that you are not entirely privy to but that you recognize by its effects, which is that Isabel now speaks with Citlali about medical matters in the direct practical way she speaks about things she has decided to understand rather than defer to.</p>
+    <p>The birth is difficult in the specific way that first births are difficult — long, expensive in the physical currency of the woman doing the work, requiring everything that Rodrigo and Citlali know about managing a labor that is taking longer than it should and producing a baby that has decided on an inconvenient presentation. Citlali handles the presentation correction with the steady hands of someone who learned from her father and from eight months of working with the best surgeon in New Spain, and Rodrigo manages the aftermath with the protocols you taught him on a ship in the Caribbean four years ago, and at dawn of the following day a child is born who is, as far as you are aware, the first child in this world who is simultaneously the grandson of Moctezuma II and the son of a man wearing another man's body from a century that has not happened yet.</p>
+    <p>He is small and loud and absolutely unremarkable in appearance, which is the most remarkable thing about him — that all this weight of history and blood and intention has produced something so ordinary, a baby, just a baby, red-faced and furious at the cold air and the light and the entire premise of existence outside the warm dark where he spent the last nine months.</p>
+    <p>Isabel holds him with the specific competence of someone who grew up in a palace full of other people's children and knows the weight and angle of a newborn. She looks at him for a long time and then she looks at you.</p>
+    <p>"He has your eyes," she says. Which is a thing people say about newborns that is rarely literally true and is true in this case even less than usual since you are wearing borrowed eyes, but you understand what she means, which is that he is here and he is yours and this is the beginning of something.</p>
+    <p>"What shall we call him," you say.</p>
+    <p>She considers. "Martín," she says. "For the saint. And—" She looks at the child. "He should have a name in Nahuatl also. A name that tells the people of this city that he belongs to them as well as to Spain."</p>
+    <p>"Quauhtli," you say. Eagle. The symbol of Aztec warrior nobility, the highest rank of the warrior orders, the bird on the sun — the same bird that ends up, eventually, on the Mexican flag in the world you came from. It is not subtle. It is not meant to be subtle.</p>
+    <p>Isabel says it twice, testing it. Then she nods. "Martín Quauhtli," she says. "In Spanish he will be Martín. In Nahuatl, Quauhtli. He will use them both as the situation requires."</p>
+    <p>"As his mother does," you say.</p>
+    <p>"As his mother does," she agrees, and she looks back at the child who is already less furious than he was a few minutes ago, who is settling into the warmth of her arms with the specific trust of something that has decided the new situation is acceptable, and you watch them both in the morning light that is coming through the windows that Isabel had enlarged when she moved in, the light falling on the first person in the world who carries all of what you have been building in the composition of his blood, and you think: <em>here is the proof that the thing you came to do is happening, that it is not just strategy and letters and battles but this, a child, a person who did not exist before you arrived and who will exist after you are gone and who will carry forward the consequences of every choice you have made in this borrowed life.</em></p>
+    <p>Malintzin comes to see him the following day. She comes as she always comes — quietly, without announcement — and she stands at the door of Isabel's room and looks at the child with an expression that is very still and very complete, the expression of a person having a feeling they have decided to have rather than one that has caught them unaware.</p>
+    <p>Isabel, who has developed in the months since the wedding the specific accuracy that intelligent people develop about people they live in close proximity to, looks at Malintzin across the room and says something in Nahuatl that you cannot quite hear.</p>
+    <p>Malintzin looks at her. Then she crosses the room and she sits beside Isabel and she looks at the child properly, at close range, and something moves in her face that you do not try to name because it belongs to her and to this moment and not to you.</p>
+    <p>"He has her eyes," Malintzin says, to no one in particular. Which is also something people say that is rarely literally true and is in this case also not literally true, and also somehow exactly right.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Thirty-Nine ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 39 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirty-Nine</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Road South</h2>
+    <p class="ch-loc"><strong>Mexico City to the Pacific coast</strong> · 1522–1524</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-silver">The Preparation</span>
+    <p>Peru exists in your mind the way the sun exists — present, constant, the thing that everything else is oriented in relation to. You have been thinking about the Inca Empire since before you left Cuba, and in the years since you have been building toward it with the systematic patience of someone who knows that premature action is the most common failure mode in complex projects and that the condition for a Peruvian expedition is not bravery or ships or soldiers but administrative stability in Mexico sufficient to survive your extended absence.</p>
+    <p>By 1522 that stability exists. Cuitláhuac governs the Aztec administrative apparatus with the competence he has always had and the grudging acceptance that you have not been what he feared, and the relationship between the Aztec governance structure and the colonial administration has settled into a functional if always slightly uncomfortable arrangement in which both systems operate in parallel, each handling the things it handles better than the other, the friction between them managed rather than resolved. Sandoval runs the Spanish administrative machinery with his characteristic refusal to be anything other than exactly what the situation requires. Xicotencatl the Younger has become something you could cautiously call a colleague — the correspondence of the epidemic months has continued and deepened into something that is not friendship but is more than alliance, the relationship of two people who have been honest with each other through difficult things and have decided this has value.</p>
+    <p>Isabel governs her own domain within the palace — the finances of the Moctezuma land holdings, the administration of the tribute she has inherited in her own right, the education of Martín Quauhtli, who is two years old and already being exposed to three languages simultaneously in the way you insisted and about which every tutor you have hired has had opinions — with an efficiency that has stopped surprising you and started simply being part of the furniture of how things work. She is the person you consult on indigenous political dynamics. She is the person who tells you when something you are planning will be read differently by the Aztec population than you intend. She is very good at this and she knows she is good at this and she does not underplay it, which you find refreshing.</p>
+    <p>Malintzin is — Malintzin. The evening reports continue. They have changed in character over two years of everything that has happened, accumulated more layers, developed a shorthand that compresses more meaning per sentence than any communication you have in any other relationship. She has married — Juan Jaramillo, one of your officers, a decent man who loves her with the earnest devotion of someone who knows he is in the presence of something exceptional and is simply glad to be near it. You attended the wedding and said the right things and meant most of them. The evening reports continue.</p>
+    <p>The Pacific coast. You have been building toward this since the first year — the ships, the navigation charts, the contacts with the indigenous coastal traders who know the waters south of Mexico. You have commissioned three ships specifically designed for Pacific navigation, designed with Diego Hernández according to the principles you explained from your memory palace: deeper keels for the Pacific swell, more conservative sail plan, water storage capacity for the longer passages. The ships are better than Pizarro's ships will be when he sails in three years in the history you know, because they have been designed by someone who knows the Pacific is not the Atlantic and that the specific engineering problems are different.</p>
+    <p>You have also been doing something that the historical Cortés did not do, which is spend eighteen months cultivating contacts in the northern Inca territories — the coastal trading networks that run up and down the Pacific coast of South America, carrying the specific luxury goods of Andean civilization northward and southward in a commerce that has been operating for a thousand years and that your trading intermediaries have been participating in for two years, generating the relationships and the geographic intelligence that will make the difference between arriving in Peru as a stranger and arriving as someone who has been coming for years.</p>
+    <p>Pizarro is already there. This is the complication. Francisco Pizarro is preparing his second expedition — the one that will actually reach Peru, in the history you know — and you need to decide what to do about him before he does something irreversible with the Inca Empire that leaves you managing consequences rather than outcomes.</p>
+    <p>You write to Pizarro in 1523. You write as the Governor of New Spain, which is the legal authority you have, and you write with the combination of honest assessment and strategic offer that you have learned produces better results than either dominance or supplication. You have, you write, extensive intelligence about the Inca territories and the current political situation in them. You have ships better suited to the Pacific passage than anything he currently has. You have the financial resources to fund an expedition that does not depend on the desperate improvised funding that has nearly killed his last two attempts. You propose a partnership — his experience and his commission, your intelligence and his ships — on terms that give him the majority of what he cares about, which is personal credit for the discovery and the conquest, while ensuring you have sufficient control over the process to prevent it from producing the specific outcomes that the history you read recorded.</p>
+    <p>Pizarro reads the letter. He is sixty years old and has been trying to get to Peru for eight years and has nearly died twice doing it, and the offer of competent support from the most powerful Spanish official in the Americas is not an offer a rational man refuses. He writes back. The negotiation takes four months. The terms you eventually agree on are not perfectly what you wanted but are close enough — you have a formal role in the expedition's governance, a share of the proceeds that gives you skin in the game without dominating it, and most importantly the right to arrive with your own ships and your own men as a co-expedition rather than a subordinate force.</p>
+    <p>In the spring of 1524 you leave Mexico City for the Pacific coast with two hundred Spanish soldiers, three thousand Tlaxcalan warriors who have volunteered for the expedition with the specific enthusiasm of people who have been fighting their whole lives and have found a direction that feels like more than fighting, and Sandoval at your side because some things you do not do without Sandoval.</p>
+    <p>Isabel watches you go from the palace gate, with Martín Quauhtli on her hip, and her face has the expression of a woman who has decided that the person she married was always going to be this kind of person and that she knew this when she made the decision and that the knowing makes it acceptable without making it easy.</p>
+    <p>"Come back," she says, not as a request — as an instruction. The specific register of a person with authority over important things issuing a directive she expects to be followed.</p>
+    <p>"Yes," you say.</p>
+    <p>You ride south toward the coast. Behind you, Mexico City continues its life — the market, the aqueducts, the doubled skyline of temple and church, the complicated ongoing project of two worlds learning to exist in the same geography without destroying each other. You have left it in the best possible hands and given it the best possible foundation and it will encounter difficulties you cannot anticipate and will manage them with or without you, because cities are larger than any individual and more persistent than any plan.</p>
+    <p>Ahead, three months of Pacific sailing and a continent you have not yet stood in, and an empire that is tearing itself apart, and a mountain full of silver that no European knows exists yet, and everything you have been building toward since you opened a stranger's eyes in a candlelit room in Cuba and smelled, for the first time, the extraordinary smell of a world that was not yours and decided to try to make it a little better than it would be without you.</p>
+  </div>
+  <div class="cliffhanger"><p>The Pacific is nothing like the Caribbean. Three days out, the swell begins, and the horizon tilts, and everything you built in Mexico recedes into the distance behind you, and the south stretches ahead, infinite and unknown, and Peru is at the end of it.</p></div>
+  <div class="ch-end">Continue · Chapter Forty ↓</div>
+</article>
+
+<!-- ══════════════════════ CHAPTER 40 ══════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Forty</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Coast of the Incas</h2>
+    <p class="ch-loc"><strong>The Pacific · The northern Inca coast</strong> · 1524–1525</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-silver">Peru</span>
+    <p>The Pacific is a different kind of large than the Caribbean. The Caribbean is comprehensibly large — you can feel its edges, sense the islands that interrupt it, understand it as a body of water with a shape. The Pacific has no shape available to the human sensorium. It simply continues. The swells come from the southwest in long rolling sets that the hull climbs and descends with a motion that is nothing like the Caribbean chop — slower, more fundamental, the breathing of something genuinely oceanic, and the horizon is a precise uninterrupted line in every direction and the sky above it is the specific blue of altitude and distance and the complete absence of obstructions.</p>
+    <p>Your three ships handle it well. The keel design does what you calculated it would do — damping the roll without eliminating the motion, keeping the hull stable in the long swell without fighting it. Diego Hernández, who is sixty now and who built these ships with the dedication of a man who understands he is building the most important things of his life, stands at the prow of the flagship on the third day out and looks at the Pacific with an expression of complete professional satisfaction. "They were worth the time," he says, meaning the eighteen months of design and construction and the arguments with everyone who thought you were overcomplicating ships that were just ships.</p>
+    <p>"Yes," you say. "They were."</p>
+    <p>The coastal contacts you have been developing for two years begin to appear after three weeks of southward sailing — small fishing vessels that approach your fleet not with fear but with the cautious curiosity of people who have been told the ships from the north are coming and want to see for themselves. The pilots you have hired from among the coastal traders know these waters and know these people and they manage the contacts with the efficiency of experienced intermediaries, and through them you begin to receive what you came for, which is intelligence.</p>
+    <p>The Inca Empire in 1524 is in a state that the histories describe as civil war and that is more accurately described as succession crisis deepening toward civil war — the distinction matters because a succession crisis has specific political pressure points that a civil war does not, and you have been planning your approach around the succession crisis rather than the war. Huayna Capac died two years ago. His designated successor Huascar holds Cusco and the southern heartland. His son Atahualpa controls the northern territories from his base in Quito and is moving south with an army that is, by all accounts reaching you through the trading network, considerably more battle-hardened than his brother's.</p>
+    <p>The war has not yet happened. You are arriving in the specific window — narrow, shrinking, but still open — before it does.</p>
+    <p>Pizarro's ships meet yours at the agreed rendezvous point on the Ecuadorian coast. He comes aboard your flagship on a flat gray morning and he is everything the histories described him as: compact, dark, with the specific quality of durability that some people carry in their bodies — not the durability of the young, which is abundance, but the durability of the experienced, which is efficiency. He has cut everything nonessential from himself over decades of difficult living and what remains is core and competent and, you sense immediately, genuinely interested in whether this arrangement will work rather than simply in what he can extract from it.</p>
+    <p>He looks at your ships. He looks at your soldiers. He looks at the Tlaxcalan warriors, three thousand of them, ranged along the deck of the second ship, and he looks at you.</p>
+    <p>"You brought an army," he says.</p>
+    <p>"We are going to need one," you say.</p>
+    <p>"My commission—"</p>
+    <p>"Your commission authorizes the expedition," you say. "My letter from the Governor of New Spain authorizes the participation of New Spain's forces in adjacent territorial operations. The legal basis is solid." You look at him. "Francisco. I know where the Inca capital is. I know the political situation inside it. I know the civil war that is about to happen and I know which side wins it and I know the specific moment, three days from now, when the winning side will be in a position where our arrival will change everything." A pause. "We can argue about commissions for the next three months while the window closes, or we can go."</p>
+    <p>He stares at you for a long moment with the flat assessing look of someone deciding whether to trust something that is too good to be true but that they are unable to identify a specific falsehood in.</p>
+    <p>"You know where the capital is," he says.</p>
+    <p>"Cusco. In the mountains. Eleven thousand feet above sea level. The greatest city in South America, connected to the coast by the finest road network in the hemisphere." You look south along the coast. "Three weeks of sailing and then a march inland."</p>
+    <p>"The political situation," he says.</p>
+    <p>"Two brothers fighting for a throne. One has the army, the other has the legitimacy. Both have the specific vulnerability of people who are so focused on each other that they have not fully processed what is coming from the north." You look at him. "That is the window. It closes when one of them wins and starts governing again."</p>
+    <p>He is quiet for a moment. Then: "How do you know all this."</p>
+    <p>"I have been developing sources on this coast for two years," you say, which is true. "And I am very good at reading political situations," which is also true, and also insufficient, and you both know it, and he decides, as he decided when he answered your letter eight months ago, that the answer is good enough to proceed on.</p>
+    <p>"We go," he says.</p>
+    <p>The fleet moves south. The Pacific swell runs under it. The coast of South America is dark green and steep to the west, the Andes visible from the sea as a white presence above the coastal range, white at the peaks, dark below, enormous in the specific way of mountain ranges that have been accumulating altitude for millions of years and have not finished yet. You stand at the prow and you watch the coast go past and you think about Potosí, which is several months ahead in distance and somewhat further ahead in sequence, and you think about Huancavelica, and you think about Atahualpa, who you are going to meet in a context dramatically different from the one the histories record and who deserves the difference.</p>
+    <p>The borrowed sun moves overhead in its ancient arc, the same sun that lit the highland pass above Tenochtitlan three years ago, the same sun that you watched come up over the lake on the morning Moctezuma died, the same sun that has been crossing the same sky since before any of this happened and will be crossing it long after all of it is over. You have been carrying it for six years now — the borrowed light, the borrowed body, the borrowed century — and you have been spending it as carefully as you can manage and you have not always spent it well but you have never stopped trying to spend it on the right things.</p>
+    <p>The coast slides past. The fleet sails south. Peru is ahead.</p>
+    <p>You are ready for what is coming and you are not ready for what is coming and this is, you have learned, the only honest relationship a person can have with the future — knowing it in the abstract and being surprised by it in the specific, every time, because the specific is always different from the abstract and the difference is always the most important part.</p>
+    <p>The Inca Empire is three weeks ahead, and somewhere inside it Atahualpa is making decisions that will determine the shape of the next century, and you are the thing he has not accounted for yet, and the not-accounting-for is the last advantage you have before the meeting, after which everything depends on what you say and how you say it and whether the thing you have been learning to be for six years in a borrowed body in a borrowed century is, in the end, something that the man across from you decides to trust.</p>
+    <p>You have been preparing for this meeting since Cuba.</p>
+    <p>The coast goes past. The sun goes down. The Pacific darkens to the color of obsidian and then to the color of nothing, and the stars come out in their usual excess, and the ships sail on in the dark toward the southern continent and all it contains.</p>
+  </div>
+  <div class="cliffhanger"><p>Three weeks ahead: the city of Cajamarca. The meeting that will decide everything. A room full of men and one man on a litter and the specific quality of a moment that has no going back from it, only through.</p></div>
+  <div class="ch-end">End of Part Four &nbsp;·&nbsp; Part Five: The Mountain of Silver ↓</div>
+</article>
+
+</main>
+
+<div id="book-end">
+  <span class="end-orn">✦ &nbsp; ✦ &nbsp; ✦</span>
+  <p class="end-txt">
+    End of Part Four<br>
+    The Weight of What Cannot Be Stopped<br>
+    ·<br>
+    The Plague · The Death of Moctezuma · The Road South<br>
+    1520 — 1525
+  </p>
+  <p class="end-cont">
+    <em>Part Five: The Mountain of Silver</em><br>
+    <em>Cajamarca · Atahualpa · Potosí · The letter in the garden · 1525 — 1535</em>
+  </p>
+</div>
+
+<script>
+  const els = document.querySelectorAll('.chapter, #book-end');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

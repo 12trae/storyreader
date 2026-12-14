@@ -4,5 +4,15 @@
   "status": "Sample",
   "description": "A quiet voyage toward a distant shore. A sample story for testing the reader, not part of the author's catalogue.",
   "symbol": "☀",
-  "theme": {"bg":"#151511","panel":"#24221a","ink":"#f0e5d0","dim":"#c4b8a4","accent":"#e3b46f","glow":"#5b402c","glow2":"#343b32","glass":"#25221bcf"}
+  "theme": {
+    "bg": "#151511",
+    "panel": "#24221a",
+    "ink": "#f0e5d0",
+    "dim": "#c4b8a4",
+    "accent": "#e3b46f",
+    "glow": "#5b402c",
+    "glow2": "#343b32",
+    "glass": "#25221bcf"
+  },
+  "draft": true
 }

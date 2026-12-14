@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Borrowed Sun — Part Three</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6130;
+    --gold-faint: #2e2410;
+    --ink: #0c0a06;
+    --blood: #8b1a1a;
+    --blood-dim: #4a0e0e;
+    --blood-light: #c47a7a;
+    --text: #d4c5a0;
+    --text-dim: #8a7d5a;
+    --text-faint: #4a4330;
+    --jade: #2d6b5a;
+    --jade-light: #4a9b85;
+    --obsidian: #1a1a2e;
+    --water: #1e3a4a;
+    --water-light: #2d6b8a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background-color:var(--ink);
+    color:var(--text);
+    font-family:'Crimson Pro',serif;
+    font-size:20px;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  body::after {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.4;
+  }
+
+  /* COVER */
+  #cover {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding:4rem 2rem;
+  }
+  #cover::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 100% 70% at 50% 30%,rgba(30,58,74,.18) 0%,transparent 65%),
+      radial-gradient(ellipse 50% 50% at 15% 85%,rgba(45,107,90,.1) 0%,transparent 55%),
+      radial-gradient(ellipse 40% 60% at 85% 15%,rgba(201,168,76,.06) 0%,transparent 55%);
+  }
+  .grid-bg {
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(30,58,74,.03) 0px,transparent 1px,transparent 80px),
+      repeating-linear-gradient(90deg,rgba(30,58,74,.03) 0px,transparent 1px,transparent 80px);
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+  @keyframes ripple{0%,100%{opacity:.3;transform:scaleX(1)}50%{opacity:.6;transform:scaleX(1.02)}}
+
+  .water-line {
+    position:absolute;
+    bottom:0;left:0;right:0;
+    height:120px;
+    background:linear-gradient(0deg,rgba(30,58,74,.4),transparent);
+    animation:ripple 4s ease-in-out infinite;
+  }
+
+  .cover-pre {
+    font-family:'Cinzel',serif;
+    font-size:.6rem;
+    letter-spacing:.5em;
+    color:var(--water-light);
+    text-transform:uppercase;
+    margin-bottom:2.5rem;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards .5s;
+    text-align:center;
+  }
+  .cover-title {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(2.5rem,6.5vw,5rem);
+    color:var(--gold);
+    font-weight:400;
+    line-height:1.15;
+    text-shadow:0 0 80px rgba(30,58,74,.6),0 0 160px rgba(201,168,76,.15);
+    text-align:center;
+    opacity:0;
+    animation:fadeUp 1.8s ease forwards .8s;
+  }
+  .cover-rule {
+    display:flex;
+    align-items:center;
+    gap:1.5rem;
+    margin:2rem auto;
+    width:300px;
+    max-width:90%;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.3s;
+  }
+  .cover-rule::before{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--water-light))}
+  .cover-rule::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--water-light),transparent)}
+  .cover-gem{color:var(--jade-light);font-size:.7rem}
+  .cover-sub {
+    font-family:'Cinzel',serif;
+    font-size:clamp(.68rem,1.5vw,.82rem);
+    letter-spacing:.2em;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    text-align:center;
+    max-width:500px;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.5s;
+  }
+  .cover-dates {
+    margin-top:3rem;
+    font-family:'Crimson Pro',serif;
+    font-style:italic;
+    font-size:.95rem;
+    color:var(--text-faint);
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.9s;
+    text-align:center;
+  }
+  .part-badge {
+    position:absolute;
+    bottom:4.5rem;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    opacity:0;
+    animation:fadeIn 1.5s ease forwards 2.4s;
+    white-space:nowrap;
+  }
+  .part-badge-top{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.4em;color:var(--jade-light);text-transform:uppercase;display:block;margin-bottom:.3rem}
+  .part-badge-name{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.18em;color:var(--text-dim)}
+  .scroll-hint {
+    position:absolute;
+    bottom:1.8rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Cinzel',serif;
+    font-size:.55rem;
+    letter-spacing:.4em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    white-space:nowrap;
+    opacity:0;
+    animation:fadeIn 1s ease forwards 3s,bob 2.5s ease-in-out infinite 4s;
+  }
+
+  /* PART DIVIDER */
+  .part-div {
+    padding:5rem 2rem;
+    text-align:center;
+    position:relative;
+  }
+  .part-div::before {
+    content:'';
+    position:absolute;
+    left:0;right:0;top:50%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(45,107,90,.4) 30%,rgba(45,107,90,.4) 70%,transparent);
+  }
+  .part-div-inner{display:inline-block;background:var(--ink);padding:0 3rem;position:relative}
+  .part-num{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.5em;color:var(--jade);text-transform:uppercase;display:block;margin-bottom:.5rem}
+  .part-name{font-family:'Cinzel Decorative',serif;font-size:clamp(1.1rem,3vw,1.7rem);color:var(--gold-light);font-weight:400}
+
+  /* BOOK */
+  #book{max-width:740px;margin:0 auto;padding:0 2rem 10rem}
+
+  /* CHAPTER */
+  .chapter{
+    margin-bottom:8rem;
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity 1.3s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1);
+  }
+  .chapter.visible{opacity:1;transform:translateY(0)}
+  .ch-head{margin-bottom:3rem;padding-bottom:1.8rem;border-bottom:1px solid var(--gold-faint)}
+  .ch-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem}
+  .ch-num{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.5em;color:var(--gold-dim);text-transform:uppercase;white-space:nowrap}
+  .ch-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-faint),transparent)}
+  .ch-title{font-family:'Cinzel',serif;font-size:clamp(1rem,2.5vw,1.4rem);color:var(--gold-light);font-weight:500;line-height:1.25;margin-bottom:.5rem;letter-spacing:.03em}
+  .ch-loc{font-family:'Crimson Pro',serif;font-style:italic;font-size:.88rem;color:var(--text-faint);letter-spacing:.04em}
+  .ch-loc strong{color:var(--text-dim);font-style:normal;font-weight:400}
+
+  p{margin-bottom:1.7rem;font-weight:300;color:var(--text);text-align:justify;hyphens:auto}
+  .ch-body>p:first-child::first-letter{
+    font-family:'Cinzel Decorative',serif;
+    font-size:4rem;
+    float:left;
+    line-height:.82;
+    margin:.08em .1em 0 0;
+    color:var(--gold);
+    text-shadow:0 0 40px rgba(201,168,76,.35);
+  }
+
+  .pull{
+    margin:2.5rem 0;
+    padding:1.2rem 1.8rem 1.2rem 2.2rem;
+    border-left:2px solid var(--gold-dim);
+    background:linear-gradient(90deg,rgba(201,168,76,.03),transparent);
+    position:relative;
+  }
+  .pull::before{
+    content:'\201C';
+    font-family:'Cinzel Decorative',serif;
+    font-size:4.5rem;
+    color:var(--gold-faint);
+    position:absolute;
+    left:.25rem;top:-.4rem;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull p{font-style:italic;font-size:1.12rem;color:var(--gold-light);font-weight:300;line-height:1.65;margin-bottom:0;text-align:left}
+
+  .pull-water{
+    margin:2.5rem 0;
+    padding:1.2rem 1.8rem 1.2rem 2.2rem;
+    border-left:2px solid var(--water-light);
+    background:linear-gradient(90deg,rgba(30,58,74,.08),transparent);
+    position:relative;
+  }
+  .pull-water::before{
+    content:'\201C';
+    font-family:'Cinzel Decorative',serif;
+    font-size:4.5rem;
+    color:rgba(30,58,74,.4);
+    position:absolute;
+    left:.25rem;top:-.4rem;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull-water p{font-style:italic;font-size:1.12rem;color:var(--jade-light);font-weight:300;line-height:1.65;margin-bottom:0;text-align:left}
+
+  .scene{text-align:center;margin:2.5rem 0;color:var(--gold-dim);font-size:.65rem;letter-spacing:.8em;opacity:.6}
+  .stamp{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--jade-light);border:1px solid var(--jade);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+  .stamp-gold{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+  .stamp-blood{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blood-light);border:1px solid var(--blood-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+
+  .ch-end{text-align:right;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--gold-faint);font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.3em;color:var(--text-faint);text-transform:uppercase}
+
+  .cliffhanger{
+    margin-top:3rem;
+    padding:1.5rem;
+    border:1px solid var(--jade);
+    background:rgba(45,107,90,.05);
+    text-align:center;
+  }
+  .cliffhanger p{
+    font-family:'Cinzel',serif;
+    font-size:.72rem;
+    letter-spacing:.15em;
+    color:var(--jade-light);
+    text-transform:uppercase;
+    margin-bottom:0;
+    text-align:center;
+    font-style:normal;
+  }
+
+  em{font-style:italic;color:var(--gold-light)}
+  strong{font-weight:600;color:var(--text)}
+
+  #book-end{text-align:center;padding:5rem 2rem 8rem;max-width:740px;margin:0 auto;opacity:0;transition:opacity 1.5s ease}
+  #book-end.visible{opacity:1}
+  .end-orn{font-size:1.2rem;color:var(--gold-dim);display:block;margin-bottom:1.8rem;letter-spacing:.5em}
+  .end-txt{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.3em;color:var(--text-faint);text-transform:uppercase;line-height:2.5}
+  .end-cont{margin-top:2.5rem;font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--text-dim)}
+
+  @media(max-width:600px){
+    body{font-size:18px}
+    #book{padding:0 1.3rem 6rem}
+    .ch-body>p:first-child::first-letter{font-size:3rem}
+    .cover-title{font-size:2.2rem}
+  }
+</style>
+</head>
+<body>
+
+<section id="cover">
+  <div class="grid-bg"></div>
+  <div class="water-line"></div>
+  <div style="text-align:center;position:relative;z-index:2">
+    <p class="cover-pre">The Borrowed Sun · A Novel in Five Parts</p>
+    <h1 class="cover-title">The<br>Floating<br>City</h1>
+    <div class="cover-rule"><span class="cover-gem">✦</span></div>
+    <p class="cover-sub">Chapters Twenty-One through Thirty · Tenochtitlan</p>
+    <p class="cover-dates">The Valley of Mexico &nbsp;·&nbsp; November 1519 — June 1520</p>
+  </div>
+  <div class="part-badge">
+    <span class="part-badge-top">Part Three</span>
+    <span class="part-badge-name">The Floating City</span>
+  </div>
+  <p class="scroll-hint">↓ &nbsp; Continue &nbsp; ↓</p>
+</section>
+
+<div class="part-div">
+  <div class="part-div-inner">
+    <span class="part-num">Part Three</span>
+    <h2 class="part-name">The Floating City</h2>
+  </div>
+</div>
+
+<main id="book">
+
+<!-- ════════════════════ CHAPTER 21 ════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twenty-One</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Causeway</h2>
+    <p class="ch-loc"><strong>The southern causeway, Lake Texcoco</strong> · November 8, 1519 · Morning</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Approach</span>
+    <p>The causeway is eight meters wide and stretches three miles across the lake, and walking it feels like walking on the surface of the water itself — the lake on both sides, close enough to touch, so flat in the morning calm that it reads as a single vast mirror, the sky above and the sky below and you walking the narrow seam between them toward a city that grows larger with every step in the specific way that only things you have been approaching for a very long time grow larger, the accumulation of three hundred miles of walking condensed into a single converging perspective.</p>
+    <p>You counted the canoes. On the lake around you, in every direction, hundreds of canoes moving with the purposeful ease of people for whom the water is the road — flat-bottomed, propelled by single paddles with the efficient unhurried stroke of lifelong practice, carrying produce and pottery and firewood and the ten thousand categories of goods that a city of two hundred thousand people requires every single day. The men paddling them are watching you with the quality of attention that is neither hostile nor friendly but simply thorough — the look of people cataloguing something they have been warned about and are now seeing for themselves and are forming independent conclusions.</p>
+    <p>Their faces tell you something. They tell you that the stories about the strangers on horses have reached this lake and been considered, and that the considering is still happening, and that the conclusion has not yet been reached. This is the window. This is the specific narrow window of time in which how you behave on this causeway will determine what this city decides you are, and what this city decides you are will determine everything else.</p>
+    <p>You have told your men four things.</p>
+    <p>No weapons drawn unless you give the signal. No touching anything that belongs to anyone without permission and payment. No looking at the temple complex with the expression that gets priests killed in European cities — the expression of men calculating the melt value of sacred objects. And no horses at the front of the column, because horses on a narrow causeway in a crowd are a stampede waiting to happen and you need the crowd to stay a crowd rather than becoming a panic.</p>
+    <p>Sandoval is at your left shoulder. Malintzin is at your right. Behind you the column extends back along the causeway in the careful order you've drilled for a week — Spanish infantry, then the Tlaxcalan allies in a formation that communicates organized restraint rather than threatening mass, then the supply train. Xicotencatl the Younger is with his warriors at the rear of the Tlaxcalan section, which is where you put him because putting a Tlaxcalan war commander in visible position at the front of an army entering an Aztec city is the kind of symbolic gesture that produces riots.</p>
+    <p>He understands this. He accepted it without comment, which tells you something about how much he has grown in three months from the man on the mountain who needed every engagement to be on his terms.</p>
+    <p>You are perhaps five hundred meters from the city gate when the delegation comes out to meet you.</p>
+    <p>You know who is in the delegation because the histories tell you — Cuitláhuac, Moctezuma's brother; Cacama, King of Texcoco and Moctezuma's nephew; and perhaps two hundred lords in the full formal dress of the Aztec imperial court. They come along the causeway toward you in a procession whose every element has been choreographed to communicate the precise calibration of importance and ceremony that the situation requires, and it is extraordinary — the color of it first, because the formal dress of the Aztec nobility is something that no European court has ever produced anything comparable to, the combinations of quetzal feathers and jade mosaic and gold work and cotton in dyes that range from the deep indigo blue of the sky at altitude to the red-orange of the macaw to the iridescent green-gold of the quetzal that shimmers as the lords move, that seems to generate its own light rather than reflect anyone else's.</p>
+    <p>And then behind the delegation, coming along the causeway from the city, the litter.</p>
+    <p>Eight men carry it, moving in the specific synchronized pace of people who have practiced carrying this specific weight for years, and on the litter — under a canopy of green feathers and gold that moves in the lake wind with the slow authority of something that has never had to hurry — is Moctezuma II, ninth Great Speaker of the Aztec Empire, ruler of a territory that stretches from the Gulf Coast to the Pacific, from the Valley of Mexico to the edge of the Maya lowlands. He is wearing the turquoise diadem. He is wearing sandals with soles of gold. He is wearing a cloak of woven feathers so fine that the individual feathers are not visible, only the texture of them, only the color, which shifts between blue and green and gold depending on the angle of the light, a garment that represents ten thousand hours of work by craftsmen whose names are not recorded and whose skill has not been equaled anywhere on earth.</p>
+    <p>He descends from the litter when he is perhaps thirty meters from you. He walks the last thirty meters on foot.</p>
+    <p>This, Malintzin told you last night, is an honor whose significance is almost impossible to overstate. The Great Speaker does not walk toward people. This entire city, this entire empire, operates on the principle that people walk toward him. That he has chosen to close this distance himself is a statement that he has decided this meeting matters enough to spend that currency, and that he has decided it publicly, on this causeway, in front of every person on the lake and in the city who can see.</p>
+    <p>You dismount. You walk the last thirty meters on foot.</p>
+    <p>You hear the sound from your men behind you — the specific collective intake of breath of five hundred Spanish soldiers watching their captain dismount to walk toward a man who, in their understanding of the world, is a pagan king and therefore someone before whom a Christian officer does not walk. You hear it and you do not look back, because looking back at this moment is not something that can be done.</p>
+    <p>When you are ten meters from Moctezuma you stop. You look at him directly, which is apparently not done — there are seven intermediaries whose job is to stand between the Great Speaker and any direct gaze — and you bow. Not a European bow, which is a thing of degrees and political mathematics, but a deep, considered, genuine bow, the bow of one person acknowledging another person's significance, and you hold it for what feels like a very long time.</p>
+    <p>When you straighten he is watching you with eyes that are entirely still and entirely present, and in those eyes you see something you did not expect, which is that he was also preparing for this moment, that he has also been building toward it, that you are not the only person on this causeway who has been thinking for months about what this meeting should be.</p>
+    <p>He says something. Malintzin, so close to your shoulder that you feel her breath, translates in her lowest register: "He says — he welcomes the one who has come from far away to the home that has always been prepared for him."</p>
+    <p>It is the formal greeting. You know this. You also know that formal greetings mean different things depending on the person saying them and the moment they choose to say them, and this particular formal greeting, said by this particular person on this particular causeway, means something that it does not say, which is: I see you. I have been watching you come. I do not yet know what you are but I have decided to find out by letting you in.</p>
+    <p>You give the formal response that Malintzin has drilled you on for a week, in your imperfect Nahuatl, in the correct register, and you watch his face for the reaction to the language, because the Great Speaker of the Aztec Empire being greeted in his own language by a stranger from the east is not a thing the protocol accounts for.</p>
+    <p>Something moves behind his eyes — quick, complex, a recalibration — and then the formal composure returns, but it is sitting over something that was not there a moment ago, something that might be interest, or might be the very early stages of something more complicated than interest.</p>
+    <p>You follow him into the city.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Twenty-Two ↓</div>
+</article>
+
+<!-- ════════════════════ CHAPTER 22 ════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twenty-Two</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The City Itself</h2>
+    <p class="ch-loc"><strong>Tenochtitlan</strong> · November 8, 1519 · Morning into afternoon</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-gold">The Wonder</span>
+    <p>The market of Tlatelolco is the largest space you have ever stood in that was entirely filled with human purpose. You pass through its northern edge on the way to the palace quarters Moctezuma has assigned you, and the passage takes forty minutes because the market is not something that can be crossed quickly in the way that a street can be crossed quickly — it is a city within the city, a self-contained universe of commerce that operates by its own laws at its own pace, and moving through it is less like crossing a space and more like crossing a weather system.</p>
+    <p>It covers perhaps four city blocks. There are perhaps sixty thousand people in it at this hour of the morning, not counting the merchants who maintain permanent stalls along the permanent structures at the market's edge, not counting the porters who flow through it constantly carrying loads that would floor a European draft horse, not counting the market judges who walk specific patrol routes enforcing the pricing regulations and quality standards that Moctezuma's administrators have established and that are, you note with something between admiration and professional envy, considerably more sophisticated than any market regulation you have encountered in the European world.</p>
+    <p>The goods. You walk and you try to look at one thing at a time and fail completely.</p>
+    <p>Gold. Not dust, not flakes — worked gold, beaten into sheets and drawn into wire and cast into the specific forms of Aztec sacred iconography: serpents with their scales individually detailed, eagles in postures of arrested flight, human masks with hollow eyes through which the polished obsidian pupils create the illusion of depth, of something looking back. The gold work is better than anything you have seen in Spain. It is better than anything Spain produces. You know this before you see it because the histories say so, but the knowing and the seeing are different experiences and the seeing is the one that catches your breath.</p>
+    <p>Jade. Green in so many variations that jade stops being a single word and becomes a category — the pale celadon of the lesser pieces, the deep imperial green of the best ones, and the translucent blue-green of the finest jades that seem lit from inside, that seem to carry their own light as the gold seems to carry its own light, so that walking through this market is like walking through a landscape that generates its own illumination.</p>
+    <p>Feathers. Entire sections devoted exclusively to feathers, organized by species and color and quality, maintained in controlled humidity by methods you do not fully understand, each section tended by craftsmen who have spent their working lives learning the properties of one specific bird's plumage. Quetzal feathers — the long tail feathers of the resplendent quetzal, iridescent green-gold, each one perhaps thirty centimeters long, each one worth more per unit length than the equivalent in silver — are sold in bundles of ten with the specific reverence of people handling things they understand to be more valuable than most of the other things in the market.</p>
+    <p>Cacao. You stop at one of the cacao stalls and you look at the beans and you think about what these beans will become — not just chocolate, which will transform European taste culture within a generation of the conquest, but the financial instrument that they already are, a currency that is simultaneously a food and a means of exchange and a luxury good and a religious offering, and the stall keeper watches you look at his cacao with the pride of a man who understands that what he is selling is, in several distinct and important senses, more valuable than it looks.</p>
+    <p>Rodrigo de Cáceres has been walking beside you and he has been silent for twenty minutes, which for Rodrigo is unprecedented. He stops beside you at the medicinal plant section — an entire avenue of stalls selling dried and fresh plants, roots, barks, resins, animal parts, and preparations in clay containers labeled in a pictographic script that he cannot read — and he looks at it with an expression that is, for the first time since you met him, genuinely lost.</p>
+    <p>"How many of these do we know," he says.</p>
+    <p>"Perhaps a fifth," you say. "Of the ones with medicinal use. The rest are unknown to European medicine." You pause. "There is a bark there—" You indicate a stall three positions down where bundles of rough reddish bark are stacked in careful order. "—that the people here use for reducing fever from the spotted sickness. The compound in it will not be identified by European chemistry for another century. But it works."</p>
+    <p>Rodrigo stares at you. By now his expression for this kind of statement has been refined by eight months of practice to something very specific — not surprise, exactly, but the precise controlled adjustment of a man who has learned to accommodate the unexpected without losing his footing. "The Salamanca texts," he says.</p>
+    <p>"The Salamanca texts," you confirm.</p>
+    <p>"I would very much like to read these Salamanca texts someday," he says.</p>
+    <p>"They were unfortunately lost in a fire," you say. "Shortly before the expedition."</p>
+    <p>A pause. "How convenient," he says, which is the closest Rodrigo has ever come to openly calling you a liar, and which you receive as the honor it is.</p>
+    <p>"Buy some of the bark," you say. "I'll explain the preparation this evening."</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>The palace assigned to you was the palace of Moctezuma's father, Axayacatl, and it is the size of a small Spanish town. You walk its perimeter on the first afternoon and lose count of the rooms. The courtyards are planted with gardens whose organization follows an aesthetic logic you do not have the cultural vocabulary to fully read but which you recognize as intentional in every detail — the specific pairing of plants, the controlled water features, the placement of stone carvings at angles that catch the afternoon light in particular ways. Someone thought very carefully about every element of this place, and the thinking was done a long time ago and maintained with equal care ever since.</p>
+    <p>Malintzin walks the gardens with you in the late afternoon, when your officers have gone to their quarters and the column is settled and the immediate administrative demands of feeding five hundred men in an unfamiliar city have been at least temporarily resolved. She moves through the garden in a way that is different from how she moves through the camp or through the market — more slowly, more present, her hands occasionally reaching toward plants and not quite touching them, as if she is translating something that does not have words.</p>
+    <p>"Did you ever think you would be here," you ask her. In Nahuatl, which is what you speak in private now, almost entirely.</p>
+    <p>A long pause. "I thought about this city," she says. "When I was small. Everyone thinks about this city. It is the place that everything flows toward — the tribute, the trade, the power. It is the center of the world." She looks at the garden. "I thought I would see it someday as a slave, if I saw it at all. Carried here as tribute." She pauses. "Instead I am here as—" She stops. She does not have the word for what she is here as, because the category does not exist yet.</p>
+    <p>"As the person who made it possible for us to be standing here at all," you say.</p>
+    <p>She looks at you. The evening light in the garden is that specific hour of gold and shadow that makes everything it touches look like it is being remembered rather than seen, and she is standing in it with the quality of stillness she brings to moments she is deciding to keep.</p>
+    <p>"My accent in Nahuatl," you say, "is still an embarrassment to the language."</p>
+    <p>The laugh comes suddenly, genuine, slightly surprised — the same laugh from that first evening in Tabasco, the laugh that is completely unguarded — and it changes the quality of the golden light in the garden in a way that is difficult to explain and that you will remember in considerable detail for a very long time.</p>
+    <p>"It has improved," she says. "Marginally."</p>
+    <p>"High praise," you say.</p>
+    <p>"It is the highest praise I give," she says, and she means it about the Nahuatl and also, you understand, about something else, and you let the something else rest in the garden in the golden light without naming it, because naming it would require doing something about it, and doing something about it is not something either of you can afford and is also not, you have come to understand, what either of you actually wants. What you want is this: the garden, the light, the laugh, the marginally improved accent, the presence of the only person in this world who knows what you are and has decided to stay anyway.</p>
+    <p>This is not nothing. This is, in fact, quite a lot.</p>
+    <p>You stand in Axayacatl's garden as the sun goes down over the city of Tenochtitlan, and the cook-fires of two hundred thousand people begin their evening light across the lake, and the water reflects everything, and neither of you speaks for a long time, and it is one of those silences that is so full it would be wrong to interrupt it with words.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Twenty-Three ↓</div>
+</article>
+
+<!-- ════════════════════ CHAPTER 23 ════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twenty-Three</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">Moctezuma's Questions</h2>
+    <p class="ch-loc"><strong>Tenochtitlan — the palace of Moctezuma</strong> · November, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Emperor</span>
+    <p>He receives you every third day. This is more frequent than he receives anyone, which Malintzin tells you is a statement in itself — the schedule of a ruler's availability is a political instrument as precise as any edict, and Moctezuma is giving you an audience frequency that places you somewhere between the kings of allied cities and the high priests, which is a category that does not exist in Aztec political vocabulary and which he appears to be inventing as he goes.</p>
+    <p>The audiences take place in the morning, in a hall adjacent to the great throne room, a space designed for conversation rather than ceremony — lower ceilings, fewer attendants, the incense less overwhelming. He sits on a low carved seat and you sit on a mat opposite and Malintzin sits between you and to the side, her role in these meetings understood by everyone present and never discussed.</p>
+    <p>He is not what you expected. The histories gave you a man of indecision, a man paralyzed by omens and supernatural interpretation, a ruler who failed because he could not act quickly in a situation that required quick action. The man across from you is none of those things — or he is all of those things in a context you were misreading, because the indecision the histories describe was not paralysis but deliberation, the specific slowness of a man who has governed an empire for seventeen years by taking very seriously the question of what actions lead to what consequences.</p>
+    <p>He asks questions. This is the thing that most surprises you. You came prepared to answer demands, to navigate threats, to manage a powerful man's insecurity. Instead he asks questions, and the questions are the questions of someone genuinely trying to understand something, not the questions of someone establishing dominance or testing loyalty. He asks about Spain. About Charles. About the ships — their construction, their propulsion, why they do not sink. About the horses, which he has now seen at close range and has clearly been thinking about from an engineering perspective. About the guns, which he understands as a category of weapon even if the mechanism is foreign to him.</p>
+    <p>And then, in the third audience, he asks something you did not expect:</p>
+    <p>"How did you know to bow."</p>
+    <p>The question lands in the room and sits there. Malintzin translates it and then goes very still beside you, in the way she goes still when she is also listening to the answer.</p>
+    <p>"I had been told about your court's customs," you say carefully.</p>
+    <p>"By whom. My protocols are not described in any document that travels outside this city." He is watching you with those entirely present eyes. "The traders who carry information about Tenochtitlan to the coast describe its power and its wealth. They do not describe the specific protocols of address that would tell a stranger that bowing rather than embracing, walking rather than riding — that these are the gestures that would read as respect rather than as ignorance."</p>
+    <p>A silence.</p>
+    <p>"You knew," he says. "Before you arrived. Not the knowledge of someone who was told by a traveler. The knowledge of someone who studied."</p>
+    <p>You look at him. You think about all the possible answers — the deflections, the partial truths, the clever framings that would technically answer the question without answering it. And you think about the fact that this man has governed for seventeen years by asking exactly the right questions and listening carefully to the answers, and that he will know a deflection when he hears one, and that what you are trying to build here requires, at its foundation, a kind of honesty that is not common in courts.</p>
+    <p>"I have studied your empire more extensively than anyone you have met," you say. "I have sources available to me that are not available to others. Through these sources I know a great deal about the governance and culture and protocols of Tenochtitlan." You pause. "I know about the tribute network. I know which cities pay what and which owe arrears and which have been sending false tallies for the last three years. I know about the succession disputes in the eastern provinces. I know about the drought in the Mixtec highlands that has reduced cacao tribute by a third." You look at him steadily. "I am telling you this not to threaten but to demonstrate that what I want from you is not the information itself — I already have the information. What I want is a conversation with the person who knows what to do with it."</p>
+    <p>Moctezuma is quiet for a very long time.</p>
+    <p>"You are," he says finally, in a tone that is neither hostile nor welcoming but something more interesting — the tone of a man who has encountered a genuinely new category and is adjusting his entire framework to accommodate it — "not what I prepared for."</p>
+    <p>"No," you say. "I imagine not."</p>
+    <p>"What do you want," he says. Not <em>what do your people want</em>, not <em>what does your king want</em>. What do <em>you</em> want — the specific question, directed at you personally, of a man who has decided that behind the politics there is a person and the person is worth addressing directly.</p>
+    <p>You think about this for a moment. You think about the honest answer, which is long and complicated and involves a century you have read about and a world that does not exist yet and a set of outcomes you are attempting to steer toward by applying leverage at specific points in the present. You think about the version of the honest answer that can be said in this room in 1519 to this particular man.</p>
+    <p>"I want this city to still be standing in a hundred years," you say. "I want the people in this valley to still be here in a hundred years. I want what is being built in this market and in these temples and in these gardens to survive the things that are coming." You look at him. "I have seen what happens when it doesn't. I am here to try to make something different happen."</p>
+    <p>Another long silence.</p>
+    <p>"You speak," he says, very quietly, "as if you have seen the future."</p>
+    <p>"I have read enough history," you say, which is the truest thing you can say, "to know what futures certain presents tend to produce."</p>
+    <p>He looks at you for a long moment — this man who has ruled an empire, who has received the tribute of a hundred cities, who has been told since childhood that he is the representative of the sun on earth — and something in his face does what you have not seen it do in three audiences: it opens, slightly, in the specific way that faces open when a person has decided to trust something they cannot fully verify.</p>
+    <p>"Then," he says, "we should talk seriously."</p>
+    <div class="pull-water">
+      <p>The audience lasts three more hours. It is the most consequential conversation of your life in either world you have inhabited, and when it ends you walk back to Axayacatl's palace through the late afternoon streets of Tenochtitlan and you feel the specific exhaustion of a person who has been fully present for a very long time and has not wasted a single moment of it.</p>
+    </div>
+  </div>
+  <div class="ch-end">Continue · Chapter Twenty-Four ↓</div>
+</article>
+
+<!-- ════════════════════ CHAPTER 24 ════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twenty-Four</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Treasure Room</h2>
+    <p class="ch-loc"><strong>Tenochtitlan — the palace of Axayacatl</strong> · November, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-gold">The Gold</span>
+    <p>You find it on the fourth day, which is earlier than the histories record but later than your men's systematic exploration of the palace would have produced without your intervention — you have been deliberately slowing that exploration, redirecting the officers who are most aggressive about searching the palace's sealed rooms, buying time to manage the discovery properly rather than allowing it to happen chaotically.</p>
+    <p>The room is behind a plaster wall in the southeastern wing of the palace, sealed not with a door but with fresh plaster applied over what was once an entrance, the plaster still slightly softer than the surrounding wall to the trained touch. The Aztec servants who manage the palace either do not know it is there or are too skilled at their work to reveal it by so much as a glance, and you find it not because you were searching for it but because you were walking the wall with your hand trailing along the surface — a habit you developed in the first week in Tenochtitlan, learning the palace through touch — and your fingers felt the difference.</p>
+    <p>You do not open it immediately. You go back to your quarters and you think for two hours about how to open it, and then you call Sandoval and Malintzin and Olmedo the friar, and you tell them what you found, and you say: "When we open this room, the three of you are the only people who see what is in it before I decide what to do with it. Not Alvarado. Not Ávila. Not anyone who will need to tell the story of what they saw to the men before I have a plan."</p>
+    <p>Sandoval looks at you with the expression that means he is processing something he already suspected. "You think it's the treasury," he says.</p>
+    <p>"Yes."</p>
+    <p>"And you want to control how the men find out about it."</p>
+    <p>"I want to control whether the men find out about it at all," you say. "Until I know exactly what is in there and what the correct thing to do with it is."</p>
+    <p>Olmedo's eyebrows rise. "Captain—"</p>
+    <p>"The men's share will be protected," you say. "I am not going to steal from my own soldiers. But if five hundred men find out there is a room full of gold in this palace before we have established a stable political arrangement with Moctezuma, what happens to the stable political arrangement."</p>
+    <p>A silence.</p>
+    <p>"It ends," Sandoval says.</p>
+    <p>"It ends," you confirm. "And then we are back to being five hundred men in the middle of a city of two hundred thousand, and we have lost the one thing that is keeping us safe, which is the city's belief that we are here to govern rather than to loot." You look at them each in turn. "We are not here to loot."</p>
+    <p>You open the wall that evening, the four of you, with a mason's hammer borrowed from the palace servants with a story about structural inspection. The plaster comes away in sections, and behind it is a doorway, and behind the doorway is a darkness, and in the darkness, when Malintzin holds the lamp forward, is the following:</p>
+    <p>Gold. In quantities that produce a specific failure of the brain's category systems — not the failure of seeing something impossible, but the failure of seeing something possible at a scale that the category was not designed to accommodate. Ingots. Worked pieces. Ceremonial objects of extraordinary craftsmanship — a sun disk perhaps a meter in diameter in beaten gold, its surface covered in the Aztec calendar symbols in relief so precise that the light catches each symbol individually; a feathered serpent in gold and jade whose scales are individually set stones, perhaps ten thousand stones, the work of someone whose patience was a form of devotion; two full sets of warrior regalia in gold mosaic on leather, the individual tiles no larger than a fingernail, fitted together with a precision that makes the finished surface look like liquid rather than like assembled pieces.</p>
+    <p>Jade. Turquoise. Copper bells in quantities beyond counting, still ringing faintly when you move through the room. Feathers — the quetzal feathers kept in sealed containers, still perfectly preserved. And silver, less than you expected but present: bars and worked pieces and a collection of mirrors polished to a smoothness that catches your face and holds it, that shows you Hernán's face looking back with an expression that is, for once, very much your own — the expression of a person standing in the middle of something that exceeds their preparation.</p>
+    <p>Sandoval is very still beside you. He has the quality of stillness he brings to things that are requiring him to radically revise something.</p>
+    <p>"The King's fifth alone," he says quietly, meaning the twenty percent of all colonial wealth legally owed to the Crown, "would be — I cannot calculate it."</p>
+    <p>"I can," you say. "I have been calculating it for three years." You look at the room. "Here is what we are going to do. We reseal the wall. We prepare an exact inventory of everything in this room — every piece, described in detail, valued as precisely as we can manage. We send the inventory to Spain with the next ship, with a letter explaining that we have secured this treasury in the King's name and will deliver the full royal share upon the establishment of stable colonial administration." You pause. "And we do not touch a single piece until that letter is sent."</p>
+    <p>Olmedo says: "The men—"</p>
+    <p>"The men will receive their share," you say. "When the time is right. When we have built something stable enough that paying them won't destroy what we're building." You turn to him. "Bartolomé. I need you to write the religious justification for why the protection of these objects pending orderly distribution is the correct Christian course of action. You are good at this."</p>
+    <p>Olmedo opens his mouth and closes it and then opens it again. "I am," he says, with the resigned dignity of a man who has been asked to use his abilities in a direction that surprises him but does not offend his conscience. "I am quite good at this."</p>
+    <p>You reseal the wall that night and you walk back to your quarters through the palace of Axayacatl, past the servants who bow and do not meet your eyes, through the garden that smells of flowers and water, and you think about the sun disk in the sealed room, about the feathered serpent, about the ten thousand individually set jade tiles — about all the things that in another history were melted down into ingots and shipped to Spain and became the money that funded wars that solved nothing, and that in this history are sitting in a sealed room while you try to build something that might deserve them.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Twenty-Five ↓</div>
+</article>
+
+<!-- ════════════════════ CHAPTER 25 ════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twenty-Five</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Architecture of Trust</h2>
+    <p class="ch-loc"><strong>Tenochtitlan</strong> · November–December, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">Governance</span>
+    <p>You spend six weeks learning the city before you try to govern it, because governing something you do not understand produces the specific kind of damage that looks like order from a distance and is chaos up close, and you have seen enough of that in the histories to know it is exactly what you are here to avoid.</p>
+    <p>You learn it systematically, the way you would learn anything that matters: in sections, in depth, with attention to the things that don't immediately make sense because the things that don't immediately make sense are usually the things that are load-bearing. The market system first, because the market is the economy and the economy is the stability, and you spend three mornings walking Tlatelolco with a Aztec administrator named Itzcoatl — not the historical emperor, a different man, a younger one — who explains the pricing regulations with the patient thoroughness of someone who has been waiting for years for someone in authority to care how the pricing regulations work.</p>
+    <p>The water system next. The aqueducts. There are two of them — twin pipes of stone carrying fresh water from the springs of Chapultepec on the mainland to the island city, an engineering achievement that you examine with the specific attention of someone who knows that the supply of fresh water to a city of this size is the single most critical infrastructure element, the one thing whose failure cascades into everything else. They are well-built and well-maintained, and you make a point of meeting the engineers responsible for their maintenance and asking questions that communicate you understand what you are looking at, and watching their faces change when they realize you do.</p>
+    <p>The tribute records. This is where the real picture of the empire emerges — the administrative reality beneath the ceremonial surface. You spend four days with the tribute accountants, going through the pictographic records with Malintzin translating and expanding, and what emerges is a portrait of an empire under fiscal pressure that its ceremonial face completely conceals. Several major tributary cities are in arrears. The eastern provinces are being squeezed harder than the western because the western provinces are more powerful and better able to resist squeezing. The cacao supply — which functions as currency throughout the empire — is down significantly from its peak three years ago due to the Mixtec drought. The empire is wealthy, genuinely wealthy, but it is wealthy in the way of a large ship with a slow leak — impressive from outside, concerning from inside.</p>
+    <p>You bring this analysis to Moctezuma in the seventh audience, laid out not as intelligence — he knows his own empire's finances — but as a shared problem. You say: here is what I see. Tell me what I am missing. And what follows is the most substantive political conversation you have had in this world, a two-hour exchange in which the Great Speaker of the Aztec Empire and a dead man's body wearing a Greek mechanic's memories work through the fiscal management of a continent together with the specific intimacy of two people who have discovered they are interested in the same problem.</p>
+    <p>He is very good at this. This is the thing the histories missed, you think — that Moctezuma's reputation for indecision in the face of the conquest was the reputation of a man confronting a genuinely unprecedented situation, not the reputation of a man who was generally indecisive. In his element — governance, administration, the management of complex systems — he is precise and creative and faster than you at certain kinds of political calculation, the calculations that involve human variables, the ones that require an intuitive model of how particular people will respond to particular pressures.</p>
+    <p>"You are thinking," he says in one of these conversations, after you have proposed a revision to the eastern tribute schedule that would reduce the immediate burden on the most stressed provinces in exchange for longer-term payment commitments, "like a man who expects to be governing this territory for a very long time."</p>
+    <p>"I am," you say.</p>
+    <p>"Most men who arrive with armies," he says, "think about what they can take quickly."</p>
+    <p>"I know," you say. "I have studied them."</p>
+    <p>A pause. "And you think you are different."</p>
+    <p>"I think I have different information," you say carefully. "I know what happens when you take quickly and leave nothing to sustain. I am trying to avoid that outcome." You look at him. "For both of us."</p>
+    <p>He is quiet for a moment. "My priests say you are a god," he says. "The merchants say you are a trader with an army. My military commanders say you are a conqueror who has not yet shown his real intentions." A pause. "What are you."</p>
+    <p>"A man from very far away," you say, "who read too much and is trying to apply it before it is too late."</p>
+    <p>Something that is not quite a smile crosses his face. "That," he says, "is either the most honest thing anyone has ever said to me in this hall or the most elaborate deception."</p>
+    <p>"I know," you say. "That is the problem with honesty. It is indistinguishable from sophisticated lying until you have enough evidence."</p>
+    <p>"How much evidence would be sufficient."</p>
+    <p>"Years," you say. "Probably. I am sorry I cannot offer a faster proof."</p>
+    <p>He is quiet for a long time. Then: "I have governed for seventeen years. I am used to waiting for evidence."</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Twenty-Six ↓</div>
+</article>
+
+<!-- ════════════════════ CHAPTER 26 ════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twenty-Six</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">Narváez</h2>
+    <p class="ch-loc"><strong>Tenochtitlan, then the coast</strong> · April–May, 1520</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-blood">The Threat from Behind</span>
+    <p>The message arrives in April from Veracruz — eleven days old by the time it reaches you, carried by a relay of runners through the mountains at the speed that the Aztec messaging system, which you have been using since November with Moctezuma's permission, makes possible. The message is from the garrison you left at Veracruz, from a lieutenant named Juan de Escalante who writes in the compressed urgent shorthand of a man who has had five days to think about whether to send this and has decided he cannot wait any longer.</p>
+    <p>A fleet has landed on the coast. Nineteen ships. Nine hundred soldiers. Eighty horses. Governor Diego Velázquez has sent Pánfilo de Narváez to arrest you, and Narváez has landed at San Juan de Ulúa and made camp and sent messengers to the indigenous villages in the area describing you as a traitor and a rebel and offering rewards for information about your position.</p>
+    <p>You read the message twice. You are sitting in the garden of Axayacatl's palace with the morning sun at a pleasant angle and the smell of the garden's flowers in the air and the distant sound of the market beginning its daily commerce, and the message sits in your hands like a thing that has changed the weight of the morning without changing anything visible about it.</p>
+    <p>You have been expecting this for five months. You have been preparing for it in the specific way you prepare for things you cannot prevent — not trying to stop it from coming but building the conditions that will allow you to respond to it effectively when it arrives. Veracruz is fortified. Your financial arrangements with the local indigenous lords are solid enough that Narváez's recruiter-messengers will find a less receptive audience than they expect. The letter you sent to Spain in November has been in Charles's hands for two months and frames Velázquez's obstructionism as exactly what it is.</p>
+    <p>None of this makes Narváez's nine hundred soldiers less real.</p>
+    <p>You spend the morning on logistics. You need to take enough men from Tenochtitlan to deal with Narváez — experience suggests you can do it with a hundred and fifty Spanish soldiers if the timing and approach are right — while leaving enough in the city to maintain the arrangement with Moctezuma. You need to solve the Alvarado problem, which is the problem of who commands in the city while you are gone, and you need to solve it better than history did.</p>
+    <p>You go to Sandoval first. "You stay," you say. "You command while I am gone."</p>
+    <p>He does not argue. He does not look relieved. He does what he always does which is to immediately begin thinking about the practical implications. "Alvarado," he says.</p>
+    <p>"Alvarado comes with me."</p>
+    <p>"He won't like that. He'll want to stay and—"</p>
+    <p>"I know what he'll want," you say. "He comes with me. I need him where I can see him, and I need you here without him." You look at Sandoval. "You understand Moctezuma's court well enough now to manage the audiences without me. The key is the seventh day of every ten — that's when the tribute accounting sessions happen and they need a Spanish presence or Cuitláhuac will start substituting his own figures. Don't miss those."</p>
+    <p>Sandoval nods. "Written orders."</p>
+    <p>"Three sets," you say. "One for you, one for Moctezuma's senior administrator, one sealed and left with Olmedo to open only if both of you have been incapacitated. I want the chain of authority clear enough that a ten-year-old could follow it."</p>
+    <p>Then you go to Moctezuma.</p>
+    <p>This conversation is harder. You explain the situation with the specific directness that your six months of audiences have established as the correct register for serious subjects — no ceremony, no indirection, the thing itself stated plainly. A rival Spanish force has landed on the coast. You must go deal with it. You will return within sixty days. In your absence your second-in-command Sandoval will maintain all existing arrangements.</p>
+    <p>Moctezuma listens without expression. Then: "This rival force. They were sent by the man whose authority you displaced when you sailed."</p>
+    <p>"Yes."</p>
+    <p>"And if they defeat you."</p>
+    <p>"They won't," you say. "But if they did, everything we have built in the last six months would need to be rebuilt from nothing with people who have not had six months to learn what I have learned." You look at him. "This is in neither of our interests."</p>
+    <p>"No," he agrees. "It is not." A pause. "Is there anything Tenochtitlan can provide that would assist you."</p>
+    <p>You think about this. "Intelligence," you say. "If your runners on the coast can tell me Narváez's exact position, his patrol schedules, and the state of his camp's watch rotation for the three days before I arrive, that would be valuable."</p>
+    <p>Moctezuma makes a gesture to one of his administrators. You understand in this moment — watching him make that gesture, watching the administrator receive it and turn to go — that the Aztec messaging and intelligence network is the most sophisticated information system in the western hemisphere, and that Moctezuma has just offered to put it at your disposal, and that this is not a small thing.</p>
+    <p>"You trust me," you say, meaning it as an observation rather than a declaration.</p>
+    <p>"I trust," he says carefully, "that your interests and mine overlap sufficiently that your success serves me. That is a different thing." He looks at you. "But it is not nothing."</p>
+    <p>"No," you say. "It is not nothing."</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>You leave Tenochtitlan on a Tuesday in late April with a hundred and sixty Spanish soldiers, two thousand Tlaxcalan warriors, and Alvarado riding at your side with the barely contained energy of a man who has been inside a city for six months and is very glad to be moving. The causeway carries you west across the lake toward the mainland, and you ride it without looking back, because looking back at causeways is a habit you are working to break.</p>
+    <p>Sandoval watches you go from the western gate of the palace. You catch his eye as you reach the end of the causeway. He raises one hand. You raise one back. That is the entire farewell between two people who have been building something together for a year and a half and who both understand, without saying it, that the next sixty days will determine whether what they built holds.</p>
+    <p>The road to the coast runs west and north, and the army moves on it at pace, and Alvarado rides with you at the front and talks about the approach to Narváez's camp with the animated precision of a man planning something he genuinely enjoys, and you listen and contribute and watch the landscape change from highland plateau to the descending forests of the sierra, and behind you the city of Tenochtitlan recedes into the distance and then into the highland haze, and then into the specific kind of absence that cities produce when you have left them — a presence-shaped hole in the middle distance, something that is still there even when you cannot see it.</p>
+  </div>
+  <div class="cliffhanger"><p>Narváez is three days ahead. His camp is on a hill he thinks is defensible. He does not know you are coming. He does not know you have his watch schedule.</p></div>
+  <div class="ch-end">Continue · Chapter Twenty-Seven ↓</div>
+</article>
+
+<!-- ════════════════════ CHAPTER 27 ════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twenty-Seven</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Night Attack</h2>
+    <p class="ch-loc"><strong>Near Cempoala, Gulf coast</strong> · May, 1520 · Midnight</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-blood">Narváez</span>
+    <p>You attack at midnight in heavy rain, which is not a coincidence. You timed the approach to arrive at this specific hour of this specific night because Moctezuma's intelligence — delivered by runner three days ago in the form of a detailed pictographic report that you have since had Malintzin translate in full — told you that Narváez rotates his watch at midnight on even-numbered days, and the rotation takes twelve minutes, and in those twelve minutes the hilltop camp's outer perimeter has a gap on the northeastern face where the outgoing watch departs before the incoming watch has fully arrived at their positions.</p>
+    <p>You know this gap exists because a runner in Moctezuma's network observed it for four consecutive nights and reported it with the meticulous accuracy of a professional intelligence service that has been doing this work for decades and does it very well. The Aztec messaging system, you have come to understand, is not just a postal service — it is a surveillance network, an information empire, the thing that makes governing a territory of this scale possible at all, and having access to it is the equivalent of having satellite imagery in a world that has not invented aircraft.</p>
+    <p>The rain is heavy enough to muffle sound and light enough to move in without losing all visibility, which is the precise condition you asked for and did not expect to receive on schedule, but the gulf coast in May is a place where heavy rain falls at predictable hours and you have been watching the weather patterns since April. You moved the column into position in the early evening, in the last of the light, through a ravine that the pictographic intelligence identified as the approach Narváez's scouts do not cover, and you have been waiting in the wet dark for three hours in the specific patience of people who have been told exactly what they are waiting for.</p>
+    <p>You go in four columns. The first, led by Sandoval — who is not in Tenochtitlan in this version of events because you need his specific qualities for this night, and Olmedo is managing the city with Moctezuma's administrator — goes straight up the northeastern face toward the artillery positions. His objective is the cannons: spike them before they can be turned on your own people, using the iron nail and hammer that every man in the first column carries for exactly this purpose. The second column, Alvarado's, goes for the cavalry corrals. Horses loose in a camp at midnight in heavy rain do more damage than cavalry armed and ready, and Alvarado's familiarity with horses — his ability to calm them in close quarters, to move among them without causing panic — makes him the right man for this. The third column goes for Narváez's personal quarters, which the pictographic intelligence located with the same precision it located everything else. The fourth column holds the perimeter to prevent any significant force from forming and counter-attacking while the other three are working.</p>
+    <p>The timing is precise because it has to be. You go at midnight exactly, on the second toll of the ship's bell that Narváez's navy is using as a time signal, audible from your position in the ravine. You have been counting tolls for three hours.</p>
+    <p>The bell rings twice.</p>
+    <p>You go.</p>
+    <p>The first twelve minutes are the worst. You are moving in the dark in the rain up a slope that is slicker than you expected, and the men beside you are controlling the specific adrenaline of people doing something dangerous in silence, which is a different kind of adrenaline from the open kind and harder to manage, and you are listening through the rain for the sounds that would mean the wrong thing — a shout, a shot, a trumpet — and hearing instead the sounds that mean the right thing, which are the sounds of your own men moving with the training you have been drilling for six weeks, quick and controlled and quiet.</p>
+    <p>The first shout comes from the artillery position — not an alarm but a specific quality of surprised shout that means someone has encountered something they did not expect where they expected nothing. Sandoval. The artillery position. You keep moving.</p>
+    <p>Narváez's quarters are in a stone building on the highest point of the hill that was previously a temple platform, and the door is guarded by two men who are standing in the rain with the specific demoralized posture of men who have been standing in the rain for two hours and whose attention has been gradually consumed by their own discomfort. You deal with them quickly and without killing them — the flat of a sword to the side of the head, one each, leaving two men unconscious in the rain who will wake with headaches and the rest of their lives intact.</p>
+    <p>The door is unlocked. Narváez sleeps with no light.</p>
+    <p>You find him by sound — the breathing of a large man — and you get a hand around his wrist before he is fully awake, and you say, in Spanish, quietly: "Pánfilo. I need you to be very still and very quiet."</p>
+    <p>He is not still and not quiet for about thirty seconds, which is how long it takes for the understanding of his situation to fully arrive. Then he goes still.</p>
+    <p>"Your artillery has been spiked," you say. "Your cavalry is loose in the rain. Your senior officers are either with my men or trying to find their horses. You have perhaps two hundred soldiers who are still armed and organized and none of them know where you are." A pause. "I have no interest in killing anyone tonight. What I want is your surrender and your cooperation, and in exchange I will offer your men the same terms I offer mine — a fair share of what we find, your safety guaranteed, and a letter to Governor Velázquez explaining that you acted with full loyalty to your commission and could not have done otherwise given the circumstances."</p>
+    <p>A long silence in the dark and the rain.</p>
+    <p>"You planned this," Narváez says. His voice has the quality of a man processing a very unpleasant surprise and doing it faster than you expected, which revises your estimate of him upward. "Down to the specific night."</p>
+    <p>"Down to the specific hour," you say.</p>
+    <p>"How."</p>
+    <p>"I have access to better intelligence than you do," you say. "I have been building it since November. It is one of the things I have been doing while you were preparing to arrest me."</p>
+    <p>Another silence. Then, in the dark: "My artillery is actually spiked."</p>
+    <p>"Yes."</p>
+    <p>"And my cavalry."</p>
+    <p>"Currently distributed across approximately two miles of wet grassland," you say. "We will help you round them up in the morning."</p>
+    <p>A pause so long you begin to wonder if he has fallen back asleep. Then: "The terms," he says. "Repeat them."</p>
+    <p>You repeat them. You mean them. Narváez accepts.</p>
+    <p>Outside, the rain continues. In the corrals, Alvarado is somehow already calming horses. At the artillery positions, Sandoval's column is cataloguing the spiked guns with the orderly thoroughness of a man who was never going to let the night end without a full inventory. In the camp, Narváez's nine hundred soldiers are being organized by your officers into units that will, by morning, have been offered the same choices their commander accepted and will, in the vast majority, make the same decision — because nine hundred soldiers in a foreign continent three thousand miles from home, their artillery gone and their horses scattered, are soldiers who have done the arithmetic and found it persuasive.</p>
+    <p>By dawn you have fifteen hundred Spanish soldiers instead of one hundred and sixty.</p>
+    <p>You sit at the top of the captured hilltop in the gray first light, watching the coast emerge from the dark below you, the Gulf of Mexico flat and silver in the early morning, and you think about the fact that you are now in charge of the largest Spanish force in the New World by a significant margin, and that nobody in Spain has authorized this, and that the letter you sent to Charles in November is the only thing standing between this achievement and the charge of treason.</p>
+    <p>It is a thin rope. But it is the only rope available, and you have been building it carefully for a year and a half, and it will hold.</p>
+    <p>You turn back from the coast. You have sixty days before you need to be back in Tenochtitlan. The road is three days. The integration of Narváez's men will take a week. You have time.</p>
+    <p>And then the second runner arrives. This one is running. This one has been running for three days.</p>
+  </div>
+  <div class="cliffhanger"><p>The message is from Tenochtitlan. It is from Olmedo. It is seventeen words and every one of them is wrong.</p></div>
+  <div class="ch-end">Continue · Chapter Twenty-Eight ↓</div>
+</article>
+
+<!-- ════════════════════ CHAPTER 28 ════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twenty-Eight</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Message from Sandoval</h2>
+    <p class="ch-loc"><strong>The coast road, heading west</strong> · May, 1520</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp-blood">The Crisis</span>
+    <p>The message says: <em>The Toxcatl festival has been interrupted. There has been violence. The city is frightened. Come now.</em></p>
+    <p>Seventeen words. You read them three times in the gray morning light on the hilltop above the Gulf of Mexico with the runner — a young man, perhaps eighteen, who has been running for three days and whose face has the specific hollowed quality of sustained physical effort pushed past the limit — waiting in front of you, and you feel something that is not quite fear and not quite anger but has elements of both, the specific feeling of a plan encountering the gap between what you prepared for and what actually happened.</p>
+    <p>You gave Sandoval explicit written orders. You were absolutely clear about the Toxcatl festival. You left a document that specified in terms that could not be misunderstood that the festival was to proceed without Spanish interference, that the nobility gathering in the temple complex were to be observed but not approached, that the armed presence of the warriors was ceremonial and not threatening and was not to be treated as threatening.</p>
+    <p>Sandoval follows orders. This is the thing that makes Sandoval Sandoval — not brilliance, not charisma, but the specific disciplined reliability of someone who reads an instruction completely and then does exactly what it says without interpretation or improvisation. If Sandoval wrote this message, then the violence was not what you planned against, which means it came from somewhere else.</p>
+    <p>"What happened," you say to the runner, in Nahuatl. "Tell me exactly what you saw."</p>
+    <p>The runner tells you. He was in the market district when it started — a sound from the temple complex, not a battle sound but a crowd sound, the particular collective noise that means something unexpected has happened in a public space and the public is reacting. Then smoke, from the wrong direction — not the incense smoke of the temple ceremony but the particular black smoke of something burning that was not meant to burn. Then people running in the market, not in panic but in the specific purposeful movement of people who know where they are going and why, which is different from panic and often more dangerous because it has direction.</p>
+    <p>He did not see what caused it. He saw the aftermath — Spanish soldiers on the walls of the palace compound, the temple complex empty when it should have been full, and Sandoval on the main gate of the palace looking at the empty city with an expression the runner describes as: <em>the face of a man who knows he is responsible for something he did not do.</em></p>
+    <p>You dismiss the runner to rest and food and you stand in the morning light for a long time working through the possibilities. Sandoval didn't do it. You are certain of this. So someone else in the Spanish contingent decided that the gathering of armed Aztec warriors in a religious ceremony was a threat and acted without authorization. You have perhaps a hundred and ten Spanish soldiers in the city — one hundred and ten, the garrison you left, a number chosen precisely because it was large enough to maintain a defensive position and small enough not to feel threatening to a population of two hundred thousand — and among those hundred and ten there are men you know and men you don't, men whose discipline you have tested and men whose discipline has never been tested, and somewhere in that group someone made a decision that will cost you something you do not yet know how to calculate.</p>
+    <p>You turn to Alvarado, who is standing three meters away with an expression that is very carefully neutral, which is Alvarado's tell — the specific blankness of a man who knows something he is deciding whether to volunteer.</p>
+    <p>"Pedro," you say.</p>
+    <p>"Captain."</p>
+    <p>"Who did I leave in Tenochtitlan that would do this."</p>
+    <p>A very long pause. "Diego de Ordaz," he says finally. "He has been saying since March that the festivals are preparation for an attack. He's been saying it to anyone who would listen." Another pause. "I told him he was wrong. I told him the orders were clear."</p>
+    <p>"And."</p>
+    <p>"And he told me the orders were from a man who didn't understand what it looked like when savages were preparing a massacre." Alvarado's jaw is set in the way it sets when he is angry and containing it. "Those were his exact words."</p>
+    <p>You look at the coast for a moment, at the flat silver of the Gulf in the early light, at the ships of Narváez's fleet still at anchor three miles out. You think about a version of this day in which you are not here — in which you followed the historical path and left Alvarado in command instead of Sandoval, and Alvarado's fast fear response and Diego de Ordaz's paranoia combined in the Toxcatl ceremony into exactly the massacre you were trying to prevent.</p>
+    <p>It didn't happen. But something happened.</p>
+    <p>"How bad is the damage," Sandoval's message didn't say. You need to know before you can know what to bring back.</p>
+    <p>"Get the column moving," you say. "Double pace. We make the highlands by tomorrow night."</p>
+    <p>Alvarado turns and shouts the order in his carrying voice and the camp begins to move with the specific urgency of a force whose commander has communicated, without explaining why, that urgency is required. You write a fast reply to Sandoval in the shorthand you have developed over a year and a half — twelve words: <em>Coming. Do not respond to provocation. Hold the palace. Account for Ordaz.</em></p>
+    <p>Then you mount and you ride west toward the mountains, and behind you the Gulf of Mexico holds the morning light for a little while longer and then loses it to cloud, and you ride in the gray day and you think about what you are riding toward and what you might find when you get there, and you think about Moctezuma in his palace reading the same reports you are, coming to his own conclusions, deciding what the violence means and what the man who ordered it represents and whether the man coming back to deal with it is the man he spent six months deciding to trust.</p>
+    <p>You ride faster.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Twenty-Nine ↓</div>
+</article>
+
+<!-- ════════════════════ CHAPTER 29 ════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Twenty-Nine</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Return</h2>
+    <p class="ch-loc"><strong>Tenochtitlan</strong> · May, 1520</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">Reckoning</span>
+    <p>The city is not burning. This is the first thing you establish from the causeway, and the establishing of it costs you something in the chest that you had not realized you were holding — a breath you had been holding for three days of hard riding, released now at the sight of the temples and the palace and the market in their correct positions against the lake sky, intact, present, not ruined.</p>
+    <p>But the city is wrong.</p>
+    <p>The wrongness is in the quality of its silence, which is not the usual silence of early morning but a different silence, the silence of a place that has gone quiet in the way that living things go quiet when they are frightened — not absence of noise but the suppression of it, the holding-in of sound by a population that has learned in the last week that sound can draw attention and attention is currently dangerous.</p>
+    <p>The market is operating but at perhaps a third of its normal volume. The canoe traffic on the lake is present but reduced, and the canoes that are moving are moving faster than usual and by different routes, hugging the lake's edge rather than crossing its center. On the rooftops of the buildings overlooking the approach causeway there are watchers — not Aztec nobles, not soldiers, but ordinary people, women and old men and children, watching your approach with the attention of a population that has spent a week not knowing what is coming next and has decided that watching is the most useful response available.</p>
+    <p>Sandoval is waiting at the palace gate. He looks at you for a long moment when you dismount — not the assessment look but the look of a person who has been carrying something heavy and is deciding whether it is safe to put it down.</p>
+    <p>"How bad," you say.</p>
+    <p>"Forty-three," he says.</p>
+    <p>You close your eyes for a moment.</p>
+    <p>"Ordaz moved during the third hour of the festival," Sandoval says, in the flat efficient register he uses for things that need to be said completely and without editorial. "He took twenty men to the temple complex, told them the warriors were preparing to attack the palace, and entered the compound. The festival leadership tried to stop him at the entrance — peacefully, physically blocking the gate. He ordered his men through." A pause. "The people at the gate were not armed. They were priests and ceremony attendants. Ordaz's men—" He stops. Starts again. "Ordaz's men did not distinguish."</p>
+    <p>The specific weight of forty-three. Forty-three people who were at a religious ceremony and did not come home from it because a man you brought to this city decided that the sight of armed warriors in ritual dress was a threat that could not be waited out.</p>
+    <p>"Where is Ordaz," you say.</p>
+    <p>"Confined. I arrested him four hours after it happened. He argued that he was acting within his authority as senior officer in your absence." Sandoval's voice has the specific flatness of a man who has not slept and is very angry and is controlling it precisely because precision is what the situation requires. "I told him his authority extended to defending the palace if attacked. I told him a festival was not an attack. He said I was wrong. I put him in the storage room." A pause. "He is still in the storage room."</p>
+    <p>"Good."</p>
+    <p>You go to Moctezuma before you do anything else — before you eat, before you change your road-dirty clothes, before you deal with Ordaz. You go because the order of operations matters in a way that goes beyond tactics: going to Moctezuma first says that the relationship with Tenochtitlan is your first priority, not your second. That you came back to this rather than from this.</p>
+    <p>He receives you immediately, which he has not done before — always there has been the ritual wait, the gradated approach through attendants and halls, the ceremonial accumulation of importance that precedes an audience. Today the attendants step aside when they see you, and you walk directly into the audience hall, and Moctezuma is there and he is watching the door as if he has been watching it for some time.</p>
+    <p>You say, before he speaks: "I am sorry. What happened was not authorized and not acceptable and the man responsible is confined pending punishment. I came back as quickly as I could." You look at him directly. "Tell me what you need from me."</p>
+    <p>A very long silence.</p>
+    <p>"You came back," he says finally. Not quite a question.</p>
+    <p>"I came back," you say. "I told you I would."</p>
+    <p>Another silence — shorter this time, a different quality. "My advisors tell me I should use this moment," he says. "They tell me the city is angry and your force is divided and that this is the best opportunity Tenochtitlan will have to correct the situation." He looks at you with eyes that are doing something you have not seen them do before — not calculating, not assessing, but something rawer, the look of a man who is having a feeling and not quite sure what to do with it. "They are not wrong about the opportunity."</p>
+    <p>"No," you say. "They are not wrong."</p>
+    <p>"But you are here," he says.</p>
+    <p>"I am here."</p>
+    <p>He is quiet for a long time. Then: "My advisors say that a ruler who does not act when he has the advantage is a fool." He looks at you. "My own judgment says that a ruler who destroys the only relationship that might produce something better than what existed before is a different kind of fool." A pause. "I have not always trusted my own judgment over my advisors' counsel."</p>
+    <p>"What do you trust now," you say.</p>
+    <p>"The six months before this week," he says simply. "What was built. What it felt like to build it." He looks at his hands. "It is not nothing."</p>
+    <p>"No," you say. "It is not nothing."</p>
+    <p>You spend the next three hours working out the reparations — material, political, ceremonial. The families of the forty-three receive specific and significant compensation from the Spanish treasury, the first such payment in the history of the conquest. A public ceremony of acknowledgment, conducted according to Aztec ritual rather than Spanish, at the temple complex where it happened. Ordaz to be publicly removed from the expedition — sent back to Spain — in a ceremony that takes place in the main plaza with Moctezuma's court as witnesses, so that the city can see that the man who did this has been named and removed, that the act has not been absorbed into the anonymous mass of Spanish presence but has been specifically and visibly addressed.</p>
+    <p>It is not enough. Forty-three people who were at a religious ceremony are still dead. But it is something, and something, in this world at this moment, is what you have.</p>
+    <div class="pull-water">
+      <p>That night Malintzin comes to the garden. She has not been there in three weeks — since you left — and the garden has been watered by palace servants but not inhabited, and it has the particular quality of a space that has been maintained in the absence of the person who made it a place rather than just a garden. She sits beside you on the stone bench and she does not say anything for a long time and you do not say anything either, and the city around you is quieter than it was this morning and will be quieter still tomorrow, and the process of rebuilding what was damaged will take months, and some of it will not come back.</p>
+    </div>
+    <p>"You dealt with it," she says eventually.</p>
+    <p>"Some of it."</p>
+    <p>"The part that can be dealt with."</p>
+    <p>"Yes."</p>
+    <p>She is quiet again. Then: "The forty-three families. The payment."</p>
+    <p>"Yes."</p>
+    <p>"No one has done that before," she says. "Not here. Not anywhere I know of."</p>
+    <p>"It is the correct thing to do," you say.</p>
+    <p>"Yes," she says. "It is." A pause. "That is not the same as it being the thing that gets done."</p>
+    <p>You look at the garden. You look at the water feature at its center, which is a shallow basin of still water that reflects the stars when the night is clear, and tonight the night is clear, and the stars are the same extraordinary excess they always are, and their reflection in the basin is equally extraordinary, and you are sitting between two skies and feeling the specific weight of a day that has required more from you than most days do.</p>
+    <p>"Go to sleep," Malintzin says, which is not something she has ever said to you before, and the saying of it lands in the air of the garden with the particular warmth of something that is more than what it says, which is: <em>I am here, the city is not burning, you came back, the thing we are building has survived this day, tomorrow we continue.</em></p>
+    <p>You go to sleep.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Thirty ↓</div>
+</article>
+
+<!-- ════════════════════ CHAPTER 30 ════════════════════ -->
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Thirty</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Night That Did Not Happen</h2>
+    <p class="ch-loc"><strong>Tenochtitlan</strong> · June, 1520</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Pivot</span>
+    <p>In another world — in the world you read about, in the world that happened without you — this month is when everything breaks. Alvarado massacres the Toxcatl festival. The city rises. The Spanish are driven from Tenochtitlan in a single catastrophic night, losing hundreds of men to the lake and the causeways and the obsidian blades of an enraged population. Moctezuma dies — killed by his own people or by the Spanish, the historians cannot agree — and the empire he embodied dies with him in a different sense, not ending but fracturing, becoming something that can no longer hold the pieces together long enough to resist what is coming.</p>
+    <p>In this world — your world, the one you have been shaping for a year and a half with every decision and every calculated risk and every evening report by a dying fire — this month is different.</p>
+    <p>It is not easy. It is not clean. The Ordaz incident has damaged something that was fragile to begin with, has reminded everyone in the city that the arrangement is provisional and the good faith that sustains it is not a structural element but a choice being made repeatedly by people who could stop making it. The city's mood is the mood of a population that has been reminded of something it had been trying to forget, and the forgetting was useful, and its undoing has costs.</p>
+    <p>But the city does not rise. Moctezuma does not die. The causeways carry living people across the lake rather than drowning men weighed down by stolen gold.</p>
+    <p>You work through June with the specific intensity of someone building under a deadline whose nature only they understand. The reparation ceremonies. The restored relationship with the market administration, which had gone quiet in the weeks after the incident and which you bring back by the simple expedient of showing up in person for the pricing tribunal sessions and participating in them with the earnest attention of a man who is genuinely interested in the market's functioning. The conversations with Moctezuma, which resume after a two-week gap with a slight difference in register — more careful, more aware of their own fragility — but which resume, which continue, which do not end.</p>
+    <p>Xicotencatl the Younger arrives in Tenochtitlan in the third week of June. He comes with a delegation of Tlaxcalan leaders for a formal meeting that you have been arranging since March — the first official diplomatic contact between Tlaxcala and Tenochtitlan that is not a Flower War negotiation, the first time the two cities have sat across from each other in a context that is not defined by the specific political economy of ritual capture and sacrifice. The meeting takes place in the large council hall of Moctezuma's palace, and the two delegations sit on opposite sides of a long mat, and Malintzin sits at the midpoint between them, and you sit beside her, and you watch two peoples who have been enemies for three generations try to find the language for something that does not yet have a name.</p>
+    <p>Xicotencatl the Younger looks across the mat at Moctezuma's representatives — not Moctezuma himself, who attends symbolically through the presence of his senior administrator, a political calibration you spent two days negotiating — and his face has the expression you have come to know over the months since the mountain pass: the expression of a man doing something he has decided is right that he has not yet decided he trusts.</p>
+    <p>The meeting produces nothing concrete. No treaty, no agreement, no resolution of the specific territorial and tribute disputes that have defined the relationship between the two cities for decades. What it produces is a room in which the conversation has happened, a room in which both sides sat and spoke and were heard, and the room is the beginning of something that will take years to become anything you could point to and name.</p>
+    <p>You sit in that room for four hours and you say very little. This is intentional. This meeting is not yours — it is theirs, and your job is to have made it possible and then to be present without dominating it, to take up exactly the amount of space that is necessary for it to be happening and no more.</p>
+    <p>Afterward, walking back through the evening streets of the city, Xicotencatl falls into step beside you. He is quiet for a while, which is his default, and then he says: "That was not what I expected."</p>
+    <p>"What did you expect," you say.</p>
+    <p>"A negotiation," he says. "Positions. Demands. The usual architecture of a meeting between enemies who are pretending to be something else." A pause. "Instead it was — people talking."</p>
+    <p>"Yes," you say.</p>
+    <p>"It will take a long time," he says.</p>
+    <p>"Yes," you say. "It will take a very long time. Most things worth doing do."</p>
+    <p>He walks beside you in silence for a while. The city moves around you both — the cook-fires and the evening vendors and the sound of the lake which is always present, always underneath everything in this city, the water that the whole thing floats on. The city that should not exist, built on a lake by a people who decided that the inconvenience of the water was less important than the beauty of the position, who built their causeways and their floating gardens and their aqueducts and their market and their temples on the surface of something that had no obligation to hold them and held them anyway.</p>
+    <p>"Your man," Xicotencatl says, meaning Ordaz. "You sent him away."</p>
+    <p>"Yes."</p>
+    <p>"Not punishment."</p>
+    <p>"Removal," you say. "In front of witnesses. The city saw that he was removed."</p>
+    <p>"It is not the same as punishment," he says.</p>
+    <p>"No," you say. "It is not. I know that." You look at him. "What I can do and what would be just are sometimes different things, and I try not to confuse them."</p>
+    <p>He absorbs this. "That is an honest thing to say."</p>
+    <p>"It is the most honest thing I can say about it."</p>
+    <p>He is quiet again. Then: "My father always said that the most dangerous men are the honest ones. He said it about you." A pause. "He said it about me, too, once. I did not understand it as a compliment at the time."</p>
+    <p>"Do you now," you say.</p>
+    <p>He looks at the city around him — at the temple pyramids catching the last light, at the lake going dark beyond the rooftops, at the specific evening quality of a place that has been here for two hundred years and intends to be here for two hundred more. "I understand," he says, "that there are worse things to be."</p>
+    <p>You walk back to the palace in the falling dark, the two of you, and the city breathes around you, and the night that was supposed to be the worst night of the conquest is instead just a night in June, warm and alive and full of the ordinary noise of a city that is still standing, that is still deciding what it wants to become, that has not yet been broken by the thing that was coming for it and that you have, for now, at this moment, at the cost of everything you have spent since Cuba and everything you will spend in the years ahead — managed to deflect.</p>
+    <p>Not forever. You are not naive about forever.</p>
+    <p>But tonight. Tonight the city stands. Tonight the causeways are dry. Tonight Moctezuma is in his palace and Sandoval is at the gate and Malintzin is in the garden and the market will open in the morning with its sixty thousand people and its Maya blue pottery and its cacao beans and its gold that catches its own light, and you are in the body of a dead man in a century that is not yours, and the evening is warm, and the stars are coming out over the lake one by one in the specific unhurried order they always arrive in, as if they have all the time in the world, as if they will still be there long after everything below them has finished deciding what it was.</p>
+    <p>Tomorrow the work continues.</p>
+    <p>Tonight, you let yourself have the city.</p>
+  </div>
+  <div class="cliffhanger"><p>Somewhere in the highlands north of the valley, Moctezuma's runners are carrying the first reports of a new fever moving through the northern provinces. A fever with spots. Moving fast. Moving south.</p></div>
+  <div class="ch-end">End of Part Three &nbsp;·&nbsp; Part Four: The Siege That Did Not Happen ↓</div>
+</article>
+
+</main>
+
+<div id="book-end">
+  <span class="end-orn">✦ &nbsp; ✦ &nbsp; ✦</span>
+  <p class="end-txt">
+    End of Part Three<br>
+    The Floating City<br>
+    ·<br>
+    Tenochtitlan · November 1519 — June 1520
+  </p>
+  <p class="end-cont">
+    <em>Part Four: The Siege That Did Not Happen</em><br>
+    <em>The city held · The alliance tested · The empire remade</em>
+  </p>
+</div>
+
+<script>
+  const els = document.querySelectorAll('.chapter, #book-end');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

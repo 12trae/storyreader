@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Borrowed Sun — Part One</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6130;
+    --gold-faint: #2e2410;
+    --ink: #0c0a06;
+    --blood: #8b1a1a;
+    --blood-dim: #4a0e0e;
+    --text: #d4c5a0;
+    --text-dim: #8a7d5a;
+    --text-faint: #4a4330;
+    --jade-light: #4a9b85;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background-color:var(--ink);
+    color:var(--text);
+    font-family:'Crimson Pro',serif;
+    font-size:20px;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  body::after {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.4;
+  }
+  /* COVER */
+  #cover {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding:4rem 2rem;
+  }
+  #cover::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 100% 70% at 50% 30%,rgba(201,168,76,.07) 0%,transparent 65%),
+      radial-gradient(ellipse 50% 50% at 15% 85%,rgba(139,26,26,.1) 0%,transparent 55%),
+      radial-gradient(ellipse 40% 60% at 85% 15%,rgba(45,107,90,.06) 0%,transparent 55%);
+  }
+  .grid-bg {
+    position:absolute;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(201,168,76,.02) 0px,transparent 1px,transparent 80px),
+      repeating-linear-gradient(90deg,rgba(201,168,76,.02) 0px,transparent 1px,transparent 80px);
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+  .cover-pre {
+    font-family:'Cinzel',serif;
+    font-size:.6rem;
+    letter-spacing:.5em;
+    color:var(--gold-dim);
+    text-transform:uppercase;
+    margin-bottom:2.5rem;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards .5s;
+  }
+  .cover-title {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(2.8rem,7vw,5.5rem);
+    color:var(--gold);
+    font-weight:400;
+    line-height:1.15;
+    text-shadow:0 0 80px rgba(201,168,76,.25);
+    text-align:center;
+    opacity:0;
+    animation:fadeUp 1.8s ease forwards .8s;
+  }
+  .cover-rule {
+    display:flex;
+    align-items:center;
+    gap:1.5rem;
+    margin:2rem auto;
+    width:300px;
+    max-width:90%;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.3s;
+  }
+  .cover-rule::before,.cover-rule::after{content:'';flex:1;height:1px}
+  .cover-rule::before{background:linear-gradient(90deg,transparent,var(--gold-dim))}
+  .cover-rule::after{background:linear-gradient(90deg,var(--gold-dim),transparent)}
+  .cover-gem{color:var(--gold);font-size:.7rem}
+  .cover-sub {
+    font-family:'Cinzel',serif;
+    font-size:clamp(.68rem,1.5vw,.82rem);
+    letter-spacing:.2em;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    text-align:center;
+    max-width:500px;
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.5s;
+  }
+  .cover-dates {
+    margin-top:3rem;
+    font-family:'Crimson Pro',serif;
+    font-style:italic;
+    font-size:.95rem;
+    color:var(--text-faint);
+    opacity:0;
+    animation:fadeUp 1.5s ease forwards 1.9s;
+  }
+  .part-badge {
+    position:absolute;
+    bottom:4.5rem;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    opacity:0;
+    animation:fadeIn 1.5s ease forwards 2.4s;
+    white-space:nowrap;
+  }
+  .part-badge-top{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.4em;color:var(--blood);text-transform:uppercase;display:block;margin-bottom:.3rem}
+  .part-badge-name{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.18em;color:var(--text-dim)}
+  .scroll-hint {
+    position:absolute;
+    bottom:1.8rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'Cinzel',serif;
+    font-size:.55rem;
+    letter-spacing:.4em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    white-space:nowrap;
+    opacity:0;
+    animation:fadeIn 1s ease forwards 3s, bob 2.5s ease-in-out infinite 4s;
+  }
+  /* PART DIVIDER */
+  .part-div {
+    padding:5rem 2rem;
+    text-align:center;
+    position:relative;
+  }
+  .part-div::before {
+    content:'';
+    position:absolute;
+    left:0;right:0;top:50%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(201,168,76,.3) 30%,rgba(201,168,76,.3) 70%,transparent);
+  }
+  .part-div-inner{display:inline-block;background:var(--ink);padding:0 3rem;position:relative}
+  .part-num{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.5em;color:var(--gold-dim);text-transform:uppercase;display:block;margin-bottom:.5rem}
+  .part-name{font-family:'Cinzel Decorative',serif;font-size:clamp(1.1rem,3vw,1.7rem);color:var(--gold-light);font-weight:400}
+  /* BOOK */
+  #book{max-width:740px;margin:0 auto;padding:0 2rem 10rem}
+  /* CHAPTER */
+  .chapter{
+    margin-bottom:8rem;
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity 1.3s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1);
+  }
+  .chapter.visible{opacity:1;transform:translateY(0)}
+  .ch-head{margin-bottom:3rem;padding-bottom:1.8rem;border-bottom:1px solid var(--gold-faint)}
+  .ch-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem}
+  .ch-num{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.5em;color:var(--gold-dim);text-transform:uppercase;white-space:nowrap}
+  .ch-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-faint),transparent)}
+  .ch-title{font-family:'Cinzel',serif;font-size:clamp(1rem,2.5vw,1.4rem);color:var(--gold-light);font-weight:500;line-height:1.25;margin-bottom:.5rem;letter-spacing:.03em}
+  .ch-loc{font-family:'Crimson Pro',serif;font-style:italic;font-size:.88rem;color:var(--text-faint);letter-spacing:.04em}
+  .ch-loc strong{color:var(--text-dim);font-style:normal;font-weight:400}
+  /* paragraphs */
+  p{margin-bottom:1.7rem;font-weight:300;color:var(--text);text-align:justify;hyphens:auto}
+  .ch-body>p:first-child::first-letter{
+    font-family:'Cinzel Decorative',serif;
+    font-size:4rem;
+    float:left;
+    line-height:.82;
+    margin:.08em .1em 0 0;
+    color:var(--gold);
+    text-shadow:0 0 40px rgba(201,168,76,.35);
+  }
+  /* pull quote */
+  .pull{
+    margin:2.5rem 0;
+    padding:1.2rem 1.8rem 1.2rem 2.2rem;
+    border-left:2px solid var(--gold-dim);
+    background:linear-gradient(90deg,rgba(201,168,76,.03),transparent);
+    position:relative;
+  }
+  .pull::before{
+    content:'\201C';
+    font-family:'Cinzel Decorative',serif;
+    font-size:4.5rem;
+    color:var(--gold-faint);
+    position:absolute;
+    left:.25rem;top:-.4rem;
+    line-height:1;
+    pointer-events:none;
+  }
+  .pull p{font-style:italic;font-size:1.12rem;color:var(--gold-light);font-weight:300;line-height:1.65;margin-bottom:0;text-align:left}
+  /* scene break */
+  .scene{text-align:center;margin:2.5rem 0;color:var(--gold-dim);font-size:.65rem;letter-spacing:.8em;opacity:.6}
+  /* stamp */
+  .stamp{display:inline-block;font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--blood);border:1px solid var(--blood-dim);padding:.25rem .7rem;margin-bottom:1.8rem;opacity:.75}
+  /* chapter end */
+  .ch-end{text-align:right;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--gold-faint);font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.3em;color:var(--text-faint);text-transform:uppercase}
+  em{font-style:italic;color:var(--gold-light)}
+  strong{font-weight:600;color:var(--text)}
+  /* BOOK END */
+  #book-end{text-align:center;padding:5rem 2rem 8rem;max-width:740px;margin:0 auto;opacity:0;transition:opacity 1.5s ease}
+  #book-end.visible{opacity:1}
+  .end-orn{font-size:1.2rem;color:var(--gold-dim);display:block;margin-bottom:1.8rem;letter-spacing:.5em}
+  .end-txt{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.3em;color:var(--text-faint);text-transform:uppercase;line-height:2.5}
+  .end-cont{margin-top:2.5rem;font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--text-dim)}
+  @media(max-width:600px){
+    body{font-size:18px}
+    #book{padding:0 1.3rem 6rem}
+    .ch-body>p:first-child::first-letter{font-size:3rem}
+    .cover-title{font-size:2.5rem}
+  }
+</style>
+</head>
+<body>
+
+<section id="cover">
+  <div class="grid-bg"></div>
+  <div style="text-align:center;position:relative;z-index:2">
+    <p class="cover-pre">A Novel in Five Parts</p>
+    <h1 class="cover-title">The<br>Borrowed<br>Sun</h1>
+    <div class="cover-rule"><span class="cover-gem">✦</span></div>
+    <p class="cover-sub">Being the account of a man who entered history and refused to leave it as he found it</p>
+    <p class="cover-dates">Cuba &nbsp;·&nbsp; Mexico &nbsp;·&nbsp; Peru &nbsp;·&nbsp; 1518 — 1535</p>
+  </div>
+  <div class="part-badge">
+    <span class="part-badge-top">Now Reading</span>
+    <span class="part-badge-name">Part One &nbsp;·&nbsp; The Shore of Everything</span>
+  </div>
+  <p class="scroll-hint">↓ &nbsp; Begin &nbsp; ↓</p>
+</section>
+
+<div class="part-div">
+  <div class="part-div-inner">
+    <span class="part-num">Part One</span>
+    <h2 class="part-name">The Shore of Everything</h2>
+  </div>
+</div>
+
+<main id="book">
+
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter One</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Weight of Borrowed Bones</h2>
+    <p class="ch-loc"><strong>Santiago de Cuba</strong> · October, 1518 · Three hours past midnight</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">Cuba — Before Dawn</span>
+    <p>The first thing is the smell. It arrives before consciousness does — before the understanding of where you are, before the recognition of the candle guttering in the iron holder on the table, before the awareness of the cup in your right hand and the wine cooling inside it. The smell comes first, and it is nothing like anything you have ever breathed, and it is everything: tallow and wet rope and horse dung baking in October heat and the particular sweated-leather stink of men who have not found a reason to wash. It is the smell of a world that has not yet invented the concept of excess hygiene, and it hits you with the force of a door thrown open onto a street you did not know existed.</p>
+    <p>You do not drop the cup. That is the first thing you should be proud of. Some part of the nervous system you have inherited — Hernán's nervous system, Hernán's thirty-three-year-old hands, Hernán's thick wrists and the particular callus on the inside of the right index finger where a sword grip has worn the skin to leather — catches the cup before the shock traveling up from your stomach reaches your arm. You set it on the table with a careful precision that surprises you, and you look at your hands.</p>
+    <p>They are not your hands.</p>
+    <p>They are wider than yours were, darker from years of Cuban sun, with a small scar along the left thumb that you do not remember getting but Hernán does, somewhere in the deep inaccessible basement of this body's memory. The knuckles are larger. The nails are short and practical. These are hands that have built things and broken things with equal facility, and they sit at the ends of your arms looking completely ordinary, which is the strangest part.</p>
+    <p>You turn them over. You make a fist. You open it.</p>
+    <p>From across the table, two men stop arguing about pigs.</p>
+    <p>"Captain?" says the one on the left. You know his name before he finishes opening his mouth — the knowledge floods in from somewhere vast and organized, like a library you packed yourself but haven't opened in years. Alonso de Ávila. Forty-one years old. Competent administrator, mediocre soldier, permanently suspicious of everyone slightly more capable than himself, which is most people. He is watching your hands the way a man watches a dog that has suddenly gone very still.</p>
+    <p>The other one is younger. Gonzalo de Sandoval. Twenty-two, which looks impossibly young from inside a thirty-three-year-old body. He has brown eyes that are steady in a way you will come to understand over the next sixteen years means he is thinking three steps ahead while appearing to think about nothing at all. Of every person in this room, in this city, possibly on this island, he is the one you trust. You do not know why you know this with such immediate certainty. Perhaps it is the histories. Perhaps it is something the body remembers that the mind has not yet caught up to.</p>
+    <p>"The pigs," you say. Your voice comes out lower than you expected, rougher, with a Castilian accent that sits in the mouth differently than you are used to. "How many do we have."</p>
+    <p>Ávila blinks. "Fourteen, Captain. As we were discussing, there is the question of—"</p>
+    <p>"They come with us. Every one." You stand, and the body stands the way a soldier's body stands — not carefully, not thoughtfully, but with a kind of physical authority that was trained into the muscles long before tonight. "What other livestock."</p>
+    <p>"Captain, if you would let me finish — the governor has sent—"</p>
+    <p>"Sandoval." You look at him directly and something passes between you that is not quite recognition — the beginning of an understanding that will take years to fully articulate. "How fast can you get every captain on their ship and every man from his bed."</p>
+    <p>Sandoval does not ask why. This is the first gift he gives you, and he will give it ten thousand times more. He simply measures the question against some interior calculation and says: "Four hours. Less if I wake them roughly."</p>
+    <p>"Wake them roughly." You pick up the cup, drain the cold wine, set it down. "We sail at first light."</p>
+    <p>The silence that follows has texture. Ávila's mouth opens and closes. Outside, a dog is barking at something in the harbor dark, and the sound carries the particular hollow echo of Caribbean night — vast, warm, full of salt.</p>
+    <p>"The governor," Ávila says finally, "has sent word that the expedition is to be—"</p>
+    <p>"Postponed. Yes. I know." You walk to the window. The harbor of Santiago is visible in pieces through the shutter slats — the dark shapes of eleven ships at anchor, their lanterns reflected in black water, a geometry of ropes and masts against a sky crowded with stars so bright and numerous they seem like an excess, like someone was told to add stars and did not know when to stop. You have not seen a sky like this in your life. In the life you came from, there were too many lights on the ground. "The governor's letter arrived this afternoon. I read it."</p>
+    <p>"Then you understand—"</p>
+    <p>"I understand that Diego Velázquez is sitting in his house at this moment dictating a second letter," you say, turning from the window, "which will arrive here by tomorrow morning with men to enforce it, and that if we are still in this harbor when it arrives, the expedition dies." You look at Ávila with a calm that you do not entirely feel but that Hernán's face produces naturally, a composure built from thirty years of operating in rooms where weakness was the most dangerous thing you could show. "So we will not be in this harbor when it arrives."</p>
+    <p>Another silence.</p>
+    <p>"Sandoval. Four hours."</p>
+    <p>"Yes, Captain." His chair scrapes back. His footsteps cross the tile floor and then he is gone, quick and purposeful, not running because running is panic and he is not that.</p>
+    <p>Ávila is still sitting. He is the kind of man who processes unwelcome developments by waiting for them to become welcome, and you have neither the time nor the patience for this tonight.</p>
+    <p>"Alonso. I need two things from you before dawn. A complete manifest of every supply we are carrying, and an honest count of our powder. Can you do that."</p>
+    <p>It is not a question. He recognizes it as not a question. He stands. "Yes, Captain."</p>
+    <p>You turn back to the window. Behind you he leaves, and then you are alone, and the room is very quiet, and for the first time since you opened these eyes you allow yourself to simply stand in the fact of where you are.</p>
+    <p>Cuba. 1518. Eleven ships in the harbor. Five hundred and eight men sleeping in the city behind you, most of them about to be violently awakened by Gonzalo de Sandoval, most of them about to sail into a world that will kill a third of them regardless of what you do, a world you have read about and studied and thought about until it became more real to you than the one you left, and yet here, now, breathing its air and wearing its smells and standing in its dark on legs that belong to a dead man — here, it is realer than anything you prepared for.</p>
+    <p>You rest your forehead against the shutter slats and feel the night air on your face — warm, salt-heavy, moving.</p>
+    <p>Somewhere out there, three days' sail west and then south, a continent is waiting. A city floats on a lake. A woman is asleep who will teach you three languages and save your life in ways that have nothing to do with swords. A mountain sits in the Andes full of silver that no European alive knows exists.</p>
+    <p>You straighten. You roll the shoulders of this body you are wearing and feel the muscles settle. You go to the desk and you sit down and you pull a clean sheet of paper toward you, and you begin to write the first of many letters to a nineteen-year-old emperor who does not yet know your name.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Two ↓</div>
+</article>
+
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Two</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">How to Write to a King</h2>
+    <p class="ch-loc"><strong>Santiago de Cuba</strong> · October, 1518 · Before dawn</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Letter</span>
+    <p>You write badly at first. You keep reaching for phrases that do not exist yet in 1518 — constructions of syntax and argument shaped by five hundred years of rhetoric that have not been invented. You cross out three sentences before you understand the problem, which is that you are writing like yourself and you need to write like Hernán.</p>
+    <p>You stop. You breathe. You think about what you know of Charles Habsburg: nineteen years old, raised in Flanders by a Burgundian court that taught him ceremony and magnificence and the deep Flemish conviction that beauty was a form of argument. He became King of Castile three years ago and has been struggling with Spanish nobles who consider him foreign. He was elected Holy Roman Emperor just this year by a vote he bought with Fugger money. He is young and insecure and burning — the way all young insecure powerful people burn — for a story that makes the insecurity feel like destiny instead of accident.</p>
+    <p>You know exactly what story to give him.</p>
+    <p>You write about God first, because God always comes first in 1518 and you have learned to think of this not as dishonesty but as translation — as finding the register in which your meaning will be heard. You write that you are moved by the Holy Spirit, which is the conventional opening and also, you find, not entirely untrue. There is something in this room tonight, in the smell of the candle and the sound of the harbor and the weight of what you are about to do, that feels like the specific gravity of moments that matter.</p>
+    <p>Then you write about Velázquez. You do this carefully, with the scalpel-precision of someone who has read enough history to know that direct attacks on powerful men tend to make the attacker look small. You do not accuse. You describe. You write that the governor, <em>a man of undoubted piety and service to the Crown,</em> has nonetheless been persuaded by those around him to place personal interests above the interests of God and King — and here you deploy the word <em>persuaded</em> with particular care, because it puts the fault on Velázquez's advisors rather than on the man himself, which gives Charles room to condemn the action without condemning the governor, which gives Charles flexibility, which is what powerful people need most.</p>
+    <p>You write three pages about the continent. You describe what you know is there — not as foreknowledge but as inference, as the product of Arab geographical texts and ancient Roman naturalists and careful study. You describe a civilization of extraordinary sophistication, cities larger than any in Europe, trade networks spanning thousands of miles, millions of souls currently outside the light of Christ. You write this with a vividness that is partly literary skill and partly the simple fact that you have read Bernal Díaz and have a better physical picture of Tenochtitlan than any living Spaniard.</p>
+    <p>At the bottom of page four you add, almost as a footnote, the silver.</p>
+    <p>You write about geological formations. About volcanic highland regions and the ore compositions described by Pliny and the observations of Arab geographers regarding mineral wealth of equatorial mountain ranges. You write that you <em>believe</em> — and here you weight the word with just enough scholarly hedging to make it sound like a considered professional opinion rather than certainty — that the highland regions of the great southern continent contain silver deposits of a scale not yet encountered in the Spanish colonies.</p>
+    <p>You will investigate, you write. You will report fully to His Majesty. Everything you find belongs, as all things belong, to God and to the Crown.</p>
+    <p>You read it back. You change two sentences. You add a postscript expressing your profound personal devotion to Charles's person and reign, which is the kind of thing that needs to be in a postscript, because in a postscript it looks spontaneous.</p>
+    <p>Then you fold it, seal it with Hernán's signet ring — heavy gold with a crest you trace with one finger in the candlelight — and you write a name on the outside. Not Alvarado, who is the fastest sailor you have but talks too much. Francisco de Montejo instead. Capable, discreet, politically dexterous. He will reach Seville before Velázquez's counter-letter. He will place this in the hands of the royal secretary directly.</p>
+    <p>You set the letter on the corner of the desk.</p>
+    <p>Outside, the first sounds of the harbor coming awake — a shout, a splash, the particular creak of a ship taking on weight. Sandoval, moving through the city like a quiet fire. You listen with your eyes closed and you think about all the ways this can go wrong, because thinking about how things can go wrong is the only productive response to danger. The luxury of panic is the one thing you cannot afford. The discipline of preparation is the only thing standing between you and the long list of disasters you are here to prevent.</p>
+    <p>You pick up the pen again. You begin a second letter, this one to Velázquez himself — a masterpiece of polite regret, explaining that the expedition departed early due to weather and the need to reach certain currents before the season turned, and that you look forward to delivering such riches to the Crown as will reflect admirably on the governor's vision and foresight in funding the enterprise.</p>
+    <p>You are giving him an exit. A story he can tell his friends. Men who are given exits rarely chase you through them.</p>
+    <p>The candle has burned to a stub by the time you finish. Through the shutter slats the sky to the east is precisely the color of an old bruise — not light yet, but the idea of light, the moment before the dark concedes. You stand, stretch Hernán's back, feel the vertebrae pop in a way that is faintly alarming, and you take your letters and your coat and your sword belt and you walk out into the street.</p>
+    <p>The street smells like the harbor. In the harbor the eleven ships are lit and moving. You can hear Sandoval's voice somewhere — not shouting, never shouting, just the carrying clarity of a man who has been obeyed so consistently that he no longer needs volume.</p>
+    <p>You walk toward the water. Behind you, Santiago de Cuba sleeps on, unknowing, and somewhere in the sleeping city Governor Diego Velázquez is dreaming the ordinary dreams of a man who believes tomorrow will be much like yesterday.</p>
+    <p>He will not be pleased when he wakes.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Three ↓</div>
+</article>
+
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Three</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">Eleven Ships and the Arithmetic of Commitment</h2>
+    <p class="ch-loc"><strong>The Caribbean Sea</strong> · November, 1518 · Four days out</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">Open Water</span>
+    <p>The Caribbean in November is the color of hammered tin where the clouds are and the color of lapis lazuli where they aren't, and the line between the two moves constantly so that the whole sea seems alive, breathing, deciding. You stand at the prow of the flagship on the fourth morning out of Santiago and you watch a flying fish breach the surface thirty meters ahead — there, then gone, then there again, its body catching light in a silver arc — and you think that this is the most beautiful thing you have ever seen and also that you have not slept more than three hours in any of the last four nights and your eyes feel filled with sand.</p>
+    <p>Behind you the fleet. Eleven ships spread across a mile of open water in a loose formation that Hernán's experienced eye tells you is exactly right — close enough for signals, far enough for safety. Five hundred and fifty-three men in total, counting the soldiers Sandoval collected from the last three ports. You know their names. You know which ones will be brave and which ones will be brave until the moment comes for it and then discover they are something else. You know which ones will die. You do not let yourself think about the ones who will die. You are here to reduce that number. That is as much as you can do.</p>
+    <p>The fleet's surgeon, Rodrigo de Cáceres, has come to stand beside you. He is perhaps fifty, with the particular competence of someone who has learned his trade from the inside of too many crisis situations. His hands are the hands of a man who has spent a lifetime making fast precise decisions. You like him immediately.</p>
+    <p>"Captain," he says, by way of opening a negotiation.</p>
+    <p>"Surgeon."</p>
+    <p>He watches the flying fish. Then: "I have heard something interesting. From three different men who were present in your quarters before we sailed. They say you cleaned a sword cut on Ávila's hand with spirits and told him not to cauterize it. They say the wound closed clean in four days with no fever."</p>
+    <p>"It did."</p>
+    <p>"Men with wounds like that get fevers," Rodrigo says. He is not accusing. He is doing what a good physician does — interrogating a result that does not match his model of how results happen. "Always. The heat is necessary to drive out the corruption."</p>
+    <p>"The heat drives out nothing," you say, and hear in your own voice the particular problem of knowing something true that you cannot source. "The corruption comes from outside the wound, not from inside the body. It comes from dirty cloth, dirty hands, dirty instruments. Clean the wound, keep it clean, and the body heals itself."</p>
+    <p>Rodrigo is quiet for a long time. A wave moves under the ship and the horizon tilts gently and comes back.</p>
+    <p>"That is not what Galen says," he says finally.</p>
+    <p>"Galen was a great man who was wrong about this specific thing. The Arab physician Ibn Sina was closer to correct, and even he was working from inference rather than observation." You turn to look at him. "I want to teach you what I know. It will save men's lives on this expedition — men you would otherwise lose to infections that don't need to happen. Will you hear me out."</p>
+    <p>He studies you with the flat assessment of a man who has lived long enough to know that new ideas are usually wrong and occasionally the most important thing he has ever heard, and that the only way to tell the difference is to listen carefully.</p>
+    <p>"I'll hear you," he says.</p>
+    <p>"Good. Start by boiling your instruments before you use them. Every time. I know it sounds excessive. Do it anyway."</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>On the sixth day you have the conversation about the ships. You find Sandoval at the stern in the evening, eating dried beef with the methodical patience of a man who has learned to eat whatever is available without complaint. He looks up when you approach and then back down at the beef — his version of <em>at ease.</em></p>
+    <p>"When we reach the coast," you say, sitting beside him, "I am going to sink these ships."</p>
+    <p>He chews. Swallows. "All of them."</p>
+    <p>"All but one. We need one for messages."</p>
+    <p>A pause. "The men won't like it."</p>
+    <p>"No."</p>
+    <p>"Some of them will try to leave before it happens."</p>
+    <p>"Yes. That's the point."</p>
+    <p>He thinks about this in the way he thinks about things — inwardly, as if the consideration is happening in a room you aren't allowed into but will be given the conclusions of when they are ready. The conclusions take the form of a single question:</p>
+    <div class="pull"><p>"Do you know something about what we're sailing toward that you haven't told anyone."</p></div>
+    <p>It is not quite an accusation. It is the question of a man who has noticed a pattern — the early departure, the letters, the surgeon, the detailed manifest corrections, and now this — and who is honest enough to name the pattern rather than wait for an explanation that may never come.</p>
+    <p>You look at him. You think about how much to tell him, and you think about the specific value of this man's loyalty, which is not the loyalty of someone who will follow you because you are powerful but the loyalty of someone who has decided you are worth following — a fundamentally different and far more durable thing.</p>
+    <p>"Yes," you say.</p>
+    <p>"How much do you know."</p>
+    <p>"More than I should be able to."</p>
+    <p>He is quiet for a long time. The sun is going down ahead of you, painting the water gold and then copper and then the dark burnished red of old blood, and you sit together on the rope as the color drains out of the day and you feel him deciding something.</p>
+    <p>"All right," he says finally. That is all. <em>All right.</em> The two most useful words anyone will say to you in the next sixteen years, said into the fading light over the Caribbean Sea with the matter-of-fact simplicity of a man shelving a question he has decided is less important than the direction of travel.</p>
+    <p>You sail on into the dark, the eleven ships around you like a scattered constellation, and three weeks ahead the coast of the mainland is waiting with everything it contains.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Four ↓</div>
+</article>
+
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Four</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Engineer's Bible</h2>
+    <p class="ch-loc"><strong>Aboard the flagship</strong> · November, 1518</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Arsenal of Knowledge</span>
+    <p>You have divided your mind into rooms.</p>
+    <p>This is not a metaphor. This is an actual structure you built before you arrived here — in the months when you were still yourself, still in the body that belonged to you, knowing what was coming and understanding that the only preparation worth making was the preparation inside your own skull, where no one could confiscate it and customs couldn't inspect it and the sea couldn't take it overboard.</p>
+    <p>The palace has many corridors. In the first you keep medicine: wound care, the mechanism of infection, the properties of willow bark and cinchona and the specific mold that grows on stale bread and has uses you cannot yet implement but will not forget. In the second you keep chemistry: the ratios of gunpowder, the process of saltpeter cultivation, the principles of acid production, the amalgamation of silver ore. In the third you keep engineering: the geometry of star forts, the mathematics of arch construction, the principles of Roman concrete, the design of chain pumps for mine drainage. In the fourth — the corridor you visit most, in the space between sleeping and waking — you keep the people.</p>
+    <p>Every name. Every face you know from the histories. Every alliance and betrayal and death. Every political faction and its pressure points. Every indigenous leader and their fears and their pride and the specific things that can be offered to them that history records they accepted, and the things that history records they could not forgive.</p>
+    <p>The palace is comprehensive. The palace has gaps. You know the broad shape of the Tlaxcalan alliance but not the precise words that convinced Xicotencatl the Elder to risk it. You know that Moctezuma will be useful as long as his authority remains intact but not the exact threshold at which his people will stop believing that authority is real. You know the geography of Tenochtitlan in the abstract — the causeways, the lake, the great temple — but you have never stood on the eastern causeway at dawn and seen it coming toward you across the water, which is a different kind of knowledge entirely.</p>
+    <p>You spend three hours each evening working through the palace, testing the corridors, looking for gaps. The carpenter Diego Hernández finds you there on the seventh night and stands at a respectful distance until you notice him — you were deep in the silver-processing corridor working through mercury ratios.</p>
+    <p>"Carpenter," you say.</p>
+    <p>"Captain." He has the calloused hands of someone in close acquaintance with wood for twenty years, and the squinting assessment of a craftsman looking at a new problem. "The men are saying we'll need boats. On the other side. River boats, lake boats."</p>
+    <p>"We'll need at least thirteen brigantines. Possibly twenty. The interior has large lakes and I want to control the water."</p>
+    <p>He nods slowly, already redesigning something in his head. "What size."</p>
+    <p>"Twelve to fourteen meters. Shallow draft. Able to carry a cannon at the bow and twelve oarsmen on a side." You have been thinking about this since Cuba. "And I need them built in pieces — sections that can be carried overland and reassembled at the water. We may need to transport them across mountains."</p>
+    <p>His squinting intensifies. This is either impossible or interesting; with craftsmen of his quality the two states are often the same state. "Across mountains," he repeats.</p>
+    <p>"Sixty miles or so. With ten thousand men carrying."</p>
+    <p>A very long pause. "I'll need to draw it out."</p>
+    <p>"Draw it out. I'll look at it in the morning. And Diego—" He turns back. "When we reach the coast, I'll have timber identified for you. There's a specific pine in the highland regions — you'll recognize it by the needle clusters and the straightness of the grain. That's what we want for the keels."</p>
+    <p>He stares at you for a moment with the expression that is becoming familiar — the expression of a man revising his estimate of who you are upward by an increment that slightly alarms him. "Good night, Captain," he says, and goes below to draw boats.</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>On the ninth day, Pedro de Alvarado comes to find you. He sits across from you in your cabin and props one boot on the edge of the table with the comfortable presumption of a man who has always been welcome everywhere, and he grins with the grin that has charmed his way through every difficulty of his twenty-eight years.</p>
+    <p>"The men are saying things," he says. "They're saying you know where we're going in a way that isn't normal." The grin doesn't move but something behind his pale eyes does — Alvarado is smarter than he is given credit for. "They're saying you've been out here in the dark every night talking to yourself."</p>
+    <p>"I've been thinking."</p>
+    <p>"Loudly, apparently." A pause. "Captain. Let me ask you something honestly."</p>
+    <p>"Ask."</p>
+    <p>"Are we going to come back."</p>
+    <p>The question is more serious than his posture suggests. You look at him — at the pale eyes that the Aztecs will one day name Tonatiuh, the Sun — and you think about a night two years from now that you are determined will not happen, a night of chaos and drowning that begins with exactly the kind of situation Alvarado is built to mishandle.</p>
+    <p>"Some of us are," you say. "The ones who follow orders in the moments when following orders is hardest." You lean forward. "Pedro. The situations that will be most dangerous to us will not look dangerous. They will look like celebrations. Like ceremonies. Like things we don't understand happening around us for reasons we can't read." You watch his face. "In those moments I need you to stand very still and wait for my signal. Every time. No matter what it looks like."</p>
+    <p>A long silence. The ship moves under you both.</p>
+    <p>"You're asking me not to act," he says.</p>
+    <p>"I'm asking you to wait."</p>
+    <p>He thinks about it honestly — this is the best thing about Alvarado, he does not say yes when he means no. "I'll try," he says.</p>
+    <p>It is not yes. But it is honest, and honest from Alvarado is worth more than yes from anyone else. You pour him wine and let him talk about a woman in Santiago, and you laugh at the right moments, and outside the Caribbean carries you all toward everything you know is coming.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Five ↓</div>
+</article>
+
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Five</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">First Land</h2>
+    <p class="ch-loc"><strong>Gulf Coast, Mexico</strong> · February, 1519 · Dawn</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">Landfall</span>
+    <p>The coast arrives in the pre-dawn as a smell before it is anything else — green, dense, rotting in the way that only genuinely alive things rot, the composting richness of a jungle that has been composting itself for ten thousand years without anyone to observe or approve of the process. You are standing at the prow again, and the smell hits you at maybe three miles and then the darkness ahead begins to have texture — not the flat dark of open water but the dimensional dark of something solid, something enormous, and your chest does a thing that has nothing to do with strategy or foreknowledge.</p>
+    <p>It is wonder. Simple, stupid, animal wonder.</p>
+    <p>By the time the light comes enough to see, the coast is a wall of green so saturated it seems to glow — jungle from the waterline to where the peaks disappear in cloud, broken only by the white froth of surf and a gray beach that seems to go on forever. A pair of macaws cross the space between the jungle and the fleet — blue and red and yellow in proportions that seem like a deliberate argument against subtlety — and vanish back into the green without acknowledging you at all.</p>
+    <p>Sandoval has appeared beside you. "It's bigger than I expected," he says.</p>
+    <p>"It's bigger than anyone expected," you say. "It's bigger than anyone has words for yet."</p>
+    <p>Behind you the fleet is coming alive — the specific crescendo of five hundred men seeing a new world for the first time. Shouts, prayers, someone weeping without apparent shame. The sound of men reaching the limit of their existing categories and discovering that the world exceeds them.</p>
+    <p>The friar Bartolomé de Olmedo appears beside you with an expression that is part rapture and part the methodical assessment of a man calculating how many baptisms he is looking at.</p>
+    <p>"How many, do you think," he says.</p>
+    <p>"Millions," you say. "The entire interior is populated. Great cities. The largest you have ever seen."</p>
+    <p>"And you know this how."</p>
+    <p>"I have read extensively." The answer you have been giving for three months. "Bartolomé — when we meet the people of this continent, I need you to lead with curiosity rather than condemnation. They have not heard the Gospel. They cannot be guilty of refusing what they were never offered."</p>
+    <p>He is quiet. "The Requirement—"</p>
+    <p>"Is a legal document written by people in Seville who have never been outside Spain," you say, keeping the impatience out of your voice. "We will meet our obligations under it. But what we are trying to build here requires people who trust us. People do not trust those who come with condemnation in their opening sentence."</p>
+    <p>Olmedo looks at you for a long moment. "You sound like a man who has thought about this a great deal."</p>
+    <p>"I have thought about almost nothing else," you say, which is true.</p>
+    <p>The fleet drops anchor in the soft morning light, and the beach comes toward you in the longboats — sand so white it hurts to look at directly, the jungle breathing behind it, and somewhere in that green wall the beginning of everything you came here to change.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Six ↓</div>
+</article>
+
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Six</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Town That Made a Captain Legal</h2>
+    <p class="ch-loc"><strong>Veracruz coast</strong> · April, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Legal Fiction</span>
+    <p>You found the town of Villa Rica de la Vera Cruz on a Thursday, because Thursdays feel like days on which foundations should be laid — not that you believe this, but the men do, and the men's belief in auspicious timing costs you nothing and buys you a measure of morale that you cannot afford to waste.</p>
+    <p>The ceremony is elaborate and you have prepared it to the last detail. You have the notary Diego de Godoy draw up the founding documents in proper legal form. The council of the new municipality is formally constituted with loyal men occupying every position. The key legal maneuver takes eleven minutes: the council formally rescinds your commission from Governor Velázquez and reappoints you Captain-General and Chief Justice with authority derived directly from the Crown. You accept this appointment with the carefully calibrated surprise of a man who had absolutely nothing to do with arranging it.</p>
+    <p>Alvarado, watching from ten feet away, produces a sound somewhere between a cough and a laugh and covers it poorly with his hand.</p>
+    <p>After the ceremony you walk the perimeter of the chosen site with Hernández the carpenter. The location is good — elevated ground above the beach, sight lines to the sea, freshwater stream fifty meters north. You sketch the star fort layout in the dirt with a stick: the five angular bastions, the angles calculated to eliminate dead zones, the ditch dimensions that make direct assault costly without being impossible to dig.</p>
+    <p>Hernández crouches beside your sketch and traces the angles with one finger. "This isn't any fortress I've seen."</p>
+    <p>"It's Italian. Current theory in military engineering. Angles instead of round towers — it distributes cannon fire rather than concentrating it." You stand. "Start with the ditch. Earthworks first, masonry after. And Diego—" He turns. "When we reach the coast, I'll have timber identified for you. I've read descriptions of the forests. There's a specific pine in the highland regions. That's what we want for the keels of the brigantines."</p>
+    <p>He stares at you again with that familiar expression — the man revising his estimate upward by an increment that alarms him. "Good night, Captain," he says.</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>The problem arrives on a Tuesday in the form of Juan Escudero. He was Velázquez's constable, and he has spent the weeks since the founding organizing — with the patience of a man who believes he is on the right side of history — a faction of perhaps thirty soldiers who want to take a ship back to Cuba. This is their legal right. It is also, from your perspective, the beginning of the end of the expedition if it happens.</p>
+    <p>You let them organize for two weeks. You let the faction grow to thirty-three men and produce a written petition. You let them feel the momentum of a plan coming together.</p>
+    <p>Then, on the morning they present the petition, you call the full assembly and you stand on the improvised dais and you say: "Every man here has the right to return to Cuba. This is not a prison. But I need him to understand one thing first."</p>
+    <p>You pause. Five hundred men in the morning light.</p>
+    <p>"Three months ago a man told me what he had heard from a man in Cuba, who had heard it from a captain who had sailed these waters before us. He said there were cities inland. Great ones. Cities of stone with markets bigger than any in Spain. He said there was gold and jade and things for which we do not yet have names." You look at Escudero, standing in the third row with his petition. "I believe him. And I believe that every man in front of me — even those who want to go back to Cuba — came here because he also believes it."</p>
+    <p>A silence.</p>
+    <p>"Go back if you need to," you say. "But understand that the men who stay are going to be the men who were there. And the men who were there are the men history remembers."</p>
+    <p>You step down from the dais.</p>
+    <p>Escudero holds the petition for a long moment in the sea wind. Then he folds it. He puts it in his coat. He does not submit it.</p>
+    <p>Sandoval appears at your elbow. "History remembers," he says quietly.</p>
+    <p>"It does."</p>
+    <p>"You sound very certain of that."</p>
+    <p>"I am," you say, "very certain of that."</p>
+    <p>Behind you the sea, and ahead of you the green wall of the continent, and somewhere in the green, three days' march away, a chief called the Fat Cacique is sitting on a throne of jade and flowers, and he does not know yet that his world is about to change. Neither does he know that the man who is about to change it has read about him in books that will not be written for five hundred years.</p>
+    <p>You give the order to begin breaking down the ships in the morning.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Seven ↓</div>
+</article>
+
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Seven</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">What the Jungle Costs</h2>
+    <p class="ch-loc"><strong>Gulf coastal jungle</strong> · April–May, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The March Inland</span>
+    <p>The jungle does not want you here. This is the clearest message it sends, and it sends it continuously — heat, insects, mud, the particular soul-eroding quality of an environment that has no horizontal lines, no vistas, no sense of progress, only the endless vertical of trees and the perpetual green twilight underneath them and the sound, always the sound, of things living and dying in the undergrowth at a rate and scale that makes human concerns feel appropriately modest.</p>
+    <p>You lose four men in the first week and none of them die in battle. One drowns crossing a river that looked fordable. One dies of a fever that comes on in forty-eight hours and leaves nothing. Two more are bitten by something in the night and one survives and one does not and Rodrigo the surgeon cannot tell you what did the biting, only that the swelling went the wrong direction.</p>
+    <p>You hold the fever man's hand while he dies, which is not something Captain-Generals typically do and which the men notice. You are not entirely sure why you do it — partly because dying alone in a foreign jungle is terrible, partly because the gesture costs you nothing, and partly because you know that the memory of small kindnesses has a longer half-life than the memory of great victories.</p>
+    <p>His name is Cristóbal Martín, twenty-four years old, from Extremadura like half the army, dead of a fever in a jungle he had never heard of three months ago. You do not know if the histories record his name. Probably not. You remember it anyway.</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>The column moves in a specific order you have established with geometric stubbornness against the objections of more experienced officers. Cavalry first because horses are good at panic — their reaction to ambush is a useful early warning system. Then the arquebusiers in rotating groups because dry powder in jungle humidity is a constant management problem. Then the main infantry with the cannon on improvised sleds that are a constant engineering emergency. Then the Totonac allies — three hundred of them now — who are faster in this terrain than any Spaniard and who you have learned, through Malintzin's patient brokerage, to listen to when they stop.</p>
+    <p>When the Totonacs stop, you stop. Every time. Without demanding an explanation first.</p>
+    <p>This rule saves you from an ambush on the third day, when a Totonac scout named Ichtaca — small, quick, with the navigational confidence of someone raised in this ecosystem — simply halts and raises one hand. The column stops. After a silence of perhaps two minutes a group of perhaps forty men melts out of the jungle on the left flank in what was clearly intended to be a flanking attack and finds the column already stopped and watching them.</p>
+    <p>The encounter dissolves into negotiation rather than violence because you are ready for negotiation rather than already in the middle of a fight. The men are scouts from a local lord assessing the threat before committing to a position. You have Malintzin speak to their leader for twenty minutes while you stand beside her projecting a combination of authority and approachability, which is harder than it sounds in plate armor in forty-degree heat. The scouts leave and report back. Two days later their lord sends food.</p>
+    <p>This is how alliances are made in this world — not through speeches but through the accumulation of small signals, each one saying: <em>we see you, we are paying attention, we are capable of restraint.</em></p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>On the ninth day you climb a ridge and the jungle opens and below you — so suddenly that several men around you make sounds that are beyond language — is a valley.</p>
+    <p>A cultivated valley. Green in a different way from the jungle — the organized green of fields and orchards laid out with the evident intention of someone who has thought about geometry. In the center, white walls and the red of temple platforms and the smoke of cooking fires rising straight up into still air, and the sense — even at this distance — of a place that is densely, furiously alive with human activity.</p>
+    <p>Cempoala. Totonac city, perhaps twenty-five thousand people. Not as large as what is coming. But large enough.</p>
+    <p>Alvarado is beside you and he is actually speechless, which you have not seen before. His pale eyes are moving across the valley with an expression that is, underneath the usual performance of invulnerability, genuine amazement. "God," he says. Not as an oath — as an actual invocation.</p>
+    <p>"Yes," you say.</p>
+    <p>"The stories were true."</p>
+    <p>"The stories," you say, "were an underestimate."</p>
+    <p>You stand there on the ridge for five minutes, nobody speaking, and below the valley breathes in its morning light, and you think about what it means to be the first person from your world to stand here — and then you correct yourself, because Hernán stood here too, a version of Hernán that you have displaced and whose place you are filling as honestly as you can, and the city below belonged to itself long before either of you arrived.</p>
+    <p>You give the order to descend.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Eight ↓</div>
+</article>
+
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Eight</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Fat Cacique and the Tribute Collectors</h2>
+    <p class="ch-loc"><strong>Cempoala, Totonac territory</strong> · May, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">First Alliance</span>
+    <p>The Fat Cacique is not, in person, a figure of comedy. He is perhaps fifty-five, large in the way of a man who has eaten well for decades but who carries the weight with the dignity of someone who has never been required to apologize for it. He wears a white cotton mantle to his ankles and a headdress of green and blue feathers that move in the coastal breeze, and he walks with a deliberateness that tells you he has thought carefully about every step of this meeting.</p>
+    <p>His city is extraordinary. You walk through it behind him and try not to gape, which is difficult because the streets are swept clean to a standard that makes Seville look like a construction site. The buildings are whitewashed and the whitewash is fresh. There are flowers everywhere — in window boxes, in enormous ceramic pots at every corner, in garlands strung across the streets — orange and red and yellow against the white walls in a combination of colors so deliberate and so beautiful that you think: <em>someone has been thinking about beauty here for a very long time.</em></p>
+    <p>The market. You pass through the edge of it and the scale stops you mid-step. It is perhaps a quarter the size of the Tlatelolco market waiting for you in Tenochtitlan, but even a quarter of Tlatelolco is beyond anything you have ever encountered — hundreds of stalls in ordered rows, cacao and cotton and pottery and obsidian blades and dried fish and live birds in wooden cages and rubber balls and pigments in colors you do not have names for and everywhere the controlled noise of commerce, the cadence of transaction in three languages at once.</p>
+    <p>Rodrigo the surgeon has appeared beside you. He is looking at the pottery section with the expression of a man experiencing a category error. "Those vessels," he says quietly. "The blue ones. That's a pigment I've never seen."</p>
+    <p>"Maya blue," you say. "An iron silicate compound. They make it by combining indigo with a specific clay only found in this region. The exact formula is not fully understood by European chemists." Rodrigo gives you the familiar look — another data point filed in the growing folder marked <em>things the Captain knows that he shouldn't.</em> He is a pragmatic man. He does not open the folder.</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>The audience with the Fat Cacique takes place in a hall that smells of copal incense — a smell you will associate for the rest of your life with the specific quality of importance, the way certain smells attach themselves to certain kinds of moments and stay attached forever. He sits on a low throne of carved wood. You sit on a stool at the height that communicates respect without equality. Malintzin sits to your left, close enough that you can see her profile — the controlled attentiveness of someone translating not just language but register, not just words but weight.</p>
+    <p>He speaks for twenty minutes. Malintzin translates in the efficient near-simultaneous way she has developed in the weeks since Tabasco — a murmur at your ear, so low it is almost inside your head. She does not just translate the words. She tells you what the words mean in the political vocabulary of this world, which is often different. When the Fat Cacique uses a particular honorific, she explains in a two-word aside what level of respect it implies. When he makes an oblique reference that lands differently for his audience than its surface meaning suggests, she catches it.</p>
+    <p>He is telling you about the Aztecs. About tribute — not as a complaint, or not only as a complaint, but as someone describing a reality so long established that it has ceased to feel like something that could be otherwise. Every year: cotton, cacao, jade, gold dust, feathers, children. The children are for the temples. The rest is for Tenochtitlan, which is everywhere and nowhere, which is the fact of the world the way weather is a fact.</p>
+    <p>You already know all of this. You let him tell you.</p>
+    <p>When he finishes, Malintzin says very quietly in Spanish: "He's waiting to see if you understand what he didn't say."</p>
+    <p>"Which is."</p>
+    <p>"That he would like it to stop. But he won't say it directly because saying it directly is dangerous and he has not yet decided if you are more dangerous than Tenochtitlan or less."</p>
+    <p>You think for a moment. Then you say, in Nahuatl: "Tell him that the tribute collectors will not come again. Tell him I will make that promise in writing, with my seal, today, registered with the municipality of Villa Rica under the authority of the King of Spain." You pause. "And tell him — tell him exactly this — that I have been watching his city since we arrived yesterday morning, and that the beauty of it makes me glad we did not come to destroy."</p>
+    <p>She looks at you sidelong. A very brief look — assessment — and then she turns and speaks.</p>
+    <p>The Fat Cacique listens. His face does not change. Then he says something and Malintzin translates: "He says he will hold you to the promise about the tribute collectors. He says he would like to see how you intend to keep it."</p>
+    <p>The timing is almost theatrical — which is to say you have arranged the timing. At this exact moment there is a commotion outside: five Aztec tribute collectors, on their regular circuit, have arrived at the gates of Cempoala to find a Spanish army in the public square. They are escorted into the hall dressed in fine cotton cloaks, their faces painted in the patterns of official function, looking with the offended dignity of bureaucrats whose paperwork has been ignored.</p>
+    <p>"Arrest them," you say. The hall goes very still. "Politely. Comfortable quarters, good food, no harm. But they do not leave." You look at the Fat Cacique. "Tell him the tribute collectors are under my protection while I investigate their authority to operate in his territory. Cempoala's tribute is suspended until the matter is clarified."</p>
+    <p>The Fat Cacique blinks exactly once — a man recalibrating a situation he thought he understood — and then, very slowly, he smiles. It is the smile of someone who has just watched an opponent make a move he could not have anticipated and that happens to be in his favor.</p>
+    <p>That night you release two of the collectors quietly through a back gate with a message for Moctezuma: their imprisonment was an unfortunate misunderstanding, the foreigners mean no disrespect to the Great Speaker, and you would very much like to meet. You keep the other three as insurance. The whole thing is a theatrical contrivance and Moctezuma in Tenochtitlan will probably see through it immediately. But Moctezuma seeing through it and understanding that you are capable of this kind of chess — that is the message you want to send.</p>
+    <p>The Fat Cacique sends you flowers in the morning. Enormous quantities of flowers, carried in baskets by his servants and arranged around your tent with the solemnity appropriate to a sacred offering. You sit outside in the early light surrounded by orange and red and yellow blossoms and you eat corn tortillas and think about Tenochtitlan, which is three days away.</p>
+    <p>Actually: eight months away. But the direction is the same.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Nine ↓</div>
+</article>
+
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Nine</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">Malintzin</h2>
+    <p class="ch-loc"><strong>The coastal march</strong> · May–June, 1519 · Evening</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">The Interpreter</span>
+    <p>She finds errors in your Nahuatl the way a musician finds errors in a transcription — not with contempt, because contempt implies that better was expected, but with the specific engaged pleasure of someone who has found a problem worth solving. She will be mid-sentence translating something complex and political and she will pause, half a second, and correct a case ending in your last phrase without breaking stride or looking at you, and then continue, and you will file the correction and not make that error again.</p>
+    <p>This is her gift: she does not let errors accumulate. Every mistake is addressed immediately and without ceremony, and because of this your Nahuatl improves at a rate that Olmedo the friar, also studying the language, watches with barely concealed envy. Within three months you can follow a political conversation without her. Within six you can participate in one.</p>
+    <p>She is teaching you other things too, mostly unacknowledged by either of you. She is teaching you how people speak around power — the specific indirection of a court culture in which direct disagreement with the powerful is dangerous, the way that refusal and objection travel through seventeen layers of implication before arriving at anything that could be called a statement. She is teaching you that the same word, spoken by a noble to a servant and by a servant to a noble, can mean entirely different things. She is teaching you the silences — how long a silence should last in a given context, what it means when it lasts shorter or longer, the way the political temperature of a room can be read in the specific quality of its quiet.</p>
+    <p>You have begun, without planning to, to save her the evening report.</p>
+    <p>Every night, after the camp is settled and the officers briefed and the watches set, you sit outside your tent with two cups of whatever the cooks have produced and you go through the day's interactions and she tells you what you missed. What the Totonac chiefs actually meant when they said one thing. What the scouts' body language communicated that their words didn't. What the mood of the civilian population in the last village was doing — it is she who notices, before anyone in your officer corps, the early signs of fear and resentment, the micro-expressions of populations deciding whether the newcomers are a temporary inconvenience or a permanent one.</p>
+    <p>You listen to her with more attention than you have ever paid to any advisor in this life or the previous one.</p>
+    <p>On the evening of the forty-third day of the march, she tells you something you did not ask for.</p>
+    <p>"You are not like the other ones," she says, in Nahuatl, looking at the cook-fire rather than at you.</p>
+    <p>"Which other ones."</p>
+    <p>"The other captains. The other Spaniards. They look at everything as if it is inventory. The people, the land, the buildings. Everything is: how much is it worth and to whom does it belong now." A pause. "You look at things differently."</p>
+    <p>"How do I look at things."</p>
+    <p>A long pause. The fire pops and settles. "Like someone who is surprised by them," she says. "Even when you clearly expected them."</p>
+    <p>"That's accurate," you say.</p>
+    <p>"Why."</p>
+    <p>It is the question you cannot answer truthfully and you both know it, and she is asking anyway — the question less about the answer than about whether you will offer one.</p>
+    <p>"Because knowing something is coming," you say, feeling for the words in a language you are still learning, "does not prepare you for the actual weight of it. The smell. The color." You look at the fire. "I knew this continent existed. I did not know how it felt to breathe its air."</p>
+    <p>She is quiet for a moment. Then: "You speak of it as if you came from somewhere else."</p>
+    <p>"In a sense," you say carefully, "I did."</p>
+    <p>She looks at you then — directly, for the first time in this conversation — and her face in the firelight is the face of someone running a very fast internal calculation. Whatever she concludes, she keeps it.</p>
+    <p>"My mother told me," she says, in a different register — not political, not professional, but something more interior, the register of people speaking from the part of themselves they usually keep out of negotiation, "that the world is always ending and always beginning and that the only question is which side of the ending you are standing on. I have been on both sides. I think perhaps you have too."</p>
+    <p>You look at her. You think about everything you know about her life — the noble birth, the betrayal, the years in slavery, the quick intelligence that turned every difficulty into a tool. You think about the fact that the histories remember her primarily as Cortés's interpreter, as if language were the only thing she brought to this enterprise.</p>
+    <p>"Your mother was right," you say.</p>
+    <p>She nods once, as if confirming something she already knew, and pours more into your cup from the clay pot by the fire, and after that you talk about other things — a Totonac elder she has been corresponding with, a rumor about Tlaxcala — and neither of you names what just happened between those two silences.</p>
+    <p>It is that kind of thing. The kind that doesn't have a name yet.</p>
+    <p>You will sit by many fires over the coming years. You will not fall in love with her — or you will fall in love with her in the specific way that people who cannot act on a thing fall in love with it, from a slight distance, with full awareness that the distance is necessary, loving the distance and hating it simultaneously. She knows this. You know that she knows. The thing between you lives in the evening reports, in the corrected case endings, in the cup poured without asking, in the way she sometimes laughs at your Nahuatl and the way you sometimes laugh back — in a territory that has no political name because no political category covers it.</p>
+    <p>It is not nothing. It is also not more than it is.</p>
+    <p>This, you will come to understand, is how most of the important things in a life arrange themselves.</p>
+  </div>
+  <div class="ch-end">Continue · Chapter Ten ↓</div>
+</article>
+
+<article class="chapter">
+  <div class="ch-head">
+    <div class="ch-eyebrow"><span class="ch-num">Chapter Ten</span><div class="ch-rule"></div></div>
+    <h2 class="ch-title">The Sickness That Runs Ahead</h2>
+    <p class="ch-loc"><strong>The highland road</strong> · June, 1519</p>
+  </div>
+  <div class="ch-body">
+    <span class="stamp">What You Cannot Stop</span>
+    <p>You see the first village three days before Tlaxcala. It is empty.</p>
+    <p>Not abandoned in the way villages abandon when an army approaches — not with the fast untidy departure of people who had warning, the scattered cooking pots and still-warm hearths. Empty in the way of something that has been empty for weeks. The corn in the fields has grown past harvest height and started to fall. The dogs are gone. The gods in the small shrine at the village center — clay figures painted red and black, flowers dried to brown at their feet — are still there because no one was left to carry them.</p>
+    <p>Ichtaca, the Totonac scout, stops at the entrance to the village and will not go in. He makes a gesture that means contamination — fingers spread and swept outward, like scattering something you don't want to touch. He says one word in Totonac that Malintzin does not immediately translate.</p>
+    <p>"What did he say," you ask her.</p>
+    <p>She is looking at the village with an expression you have not seen on her face before. Not fear exactly — she is not a person fear sits on easily — but a specific gravity, the weight of something recognized. "The spotted death," she says.</p>
+    <p>Smallpox.</p>
+    <p>You stand at the edge of the empty village and you feel it — the thing you could not prevent, the thing you knew was coming from the moment you set foot in Cuba, the thing that no knowledge and no strategy and no amount of careful preparation can touch. The virus traveled faster than you did. It moved through the population of this continent with the specific efficiency of a disease encountering an immune system that has never met it before.</p>
+    <p>Fifty million people live in the Americas. You know what is going to happen to most of them.</p>
+    <p>You stand at the edge of the empty village for a long time, longer than is tactically necessary, and nobody speaks to you, and the corn moves in the hot highland wind.</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>"Can you do nothing," Olmedo says. He says it not as an accusation but with the specific bewildered grief of a man whose framework for the world is built on the assumption that sufficient faith produces sufficient protection, discovering that assumption has limits.</p>
+    <p>"Not against this. Not directly." You look at the empty shrine. "Olmedo. In every territory we administer — every city we work with, every alliance we make — I want a protocol. Isolate anyone with fever and spots immediately. No exceptions. The people who care for them must not go near anyone else until two weeks after the last case clears." You pause. "Write it down. Make it a standing order from the municipality of Villa Rica, under legal seal. I want it distributed to every allied lord we have."</p>
+    <p>"Quarantine," he says. He knows the word from the Venetian practice — forty days' isolation for ships from plague ports.</p>
+    <p>"Quarantine. It will not stop it. But it will slow it. And slowing it saves people."</p>
+    <p>"How many."</p>
+    <p>You do not answer this. The mathematics of it — the gap between what the quarantine saves and what the disease takes regardless — is a number you do not have the capacity to say out loud. "Enough," you say, which is the best answer you have.</p>
+    <div class="scene">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p>That night you sit outside your tent and you do not do the evening report. Malintzin sits beside you anyway. She does not ask about the report. She does not ask about the village. She sits in the dark with you in the specific way that some people can sit with someone else's weight without trying to lift it or explain it away, which is rarer than any military skill and more valuable.</p>
+    <p>After a long time she says: "You knew it was coming."</p>
+    <p>"Yes."</p>
+    <p>"And there was nothing to be done."</p>
+    <p>"Very little. I have ordered quarantine protocols distributed to every allied lord. It will help at the margins."</p>
+    <p>"The margins," she repeats, and in the way she says it — not bitter, not accusing, just precise — you hear her understanding the scale of what <em>the margins</em> means when the base number is large enough.</p>
+    <p>She pours wine into your cup. You drink it. The fire burns down. Somewhere in the dark, moving ahead of you on invisible roads, something is running toward Tenochtitlan that you cannot outpace and cannot stop and can only, at best, slow at the edges, and you drink your wine and look at the stars and you accept this the way you have to accept all the things you cannot change in a world you are trying, imperfectly and incompletely, to make slightly less terrible than the one you read about.</p>
+    <p>Slightly less terrible. The margins.</p>
+    <p>Tomorrow you will be one day closer to Tlaxcala. Tomorrow the alliance that will decide the entire campaign takes its first real step. Tomorrow Xicotencatl the Younger is going to send warriors to find you on the highland road, and how that encounter goes will determine the shape of the next two years.</p>
+    <p>Tonight you sit in the dark and grieve for a village you never met.</p>
+    <p>You will carry this all the way to the end — not as paralysis but as ballast, the weight that keeps a ship from rolling in heavy seas. The knowledge of what you cannot fix. The discipline of continuing to fix what you can.</p>
+    <p>The stars move overhead in their slow indifferent arcs, the same stars that turned above this valley a thousand years before you arrived and will turn a thousand years after you are gone, and the fire burns to coals, and the night passes, and eventually — because this is the one thing time does without being asked — morning comes.</p>
+  </div>
+  <div class="ch-end">End of Part One &nbsp;·&nbsp; Part Two Follows ↓</div>
+</article>
+
+</main>
+
+<div id="book-end">
+  <span class="end-orn">✦ &nbsp; ✦ &nbsp; ✦</span>
+  <p class="end-txt">
+    End of Part One<br>
+    The Shore of Everything<br>
+    ·<br>
+    Cuba to the Highland Road<br>
+    October 1518 — June 1519
+  </p>
+  <p class="end-cont">
+    <em>Part Two: The Republic of Fire</em><br>
+    <em>Tlaxcala · The alliance that broke an empire</em>
+  </p>
+</div>
+
+<script>
+  const els = document.querySelectorAll('.chapter, #book-end');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

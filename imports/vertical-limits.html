@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertical Limits — The Complete Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=Zilla+Slab:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #111214;
+  --bg2:       #181a1e;
+  --bg3:       #1f2228;
+  --bg4:       #272c35;
+  --text:      #ece9e2;
+  --text-mid:  #c8c4bb;
+  --text-dim:  #7a7870;
+  --amber:     #d4854a;
+  --amber-dk:  #8a4e22;
+  --amber-lt:  #f0ab78;
+  --amber-bg:  rgba(212,133,74,.1);
+  --glacier:   #8ab4c8;
+  --glacier-dk:#3a6880;
+  --glacier-lt:#b8d4e4;
+  --glacier-bg:rgba(138,180,200,.08);
+  --gold:      #c8a050;
+  --gold-dk:   #7a5e20;
+  --gold-lt:   #e0be78;
+  --gold-bg:   rgba(200,160,80,.08);
+  --border:    rgba(255,255,255,.07);
+  --border-a:  rgba(212,133,74,.2);
+  --border-g:  rgba(138,180,200,.16);
+  --border-gld:rgba(200,160,80,.2);
+  --stone:     #6a7882;
+  --crimson:   #b84040;
+  --crimson-bg:rgba(184,64,64,.08);
+  --crimson-bd:rgba(184,64,64,.2);
+  --nav-w:     320px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Zilla Slab',serif;font-size:18px;line-height:1.95;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+#sidebar{position:fixed;top:0;left:0;width:var(--nav-w);height:100vh;background:var(--bg2);border-right:1px solid var(--border-a);z-index:200;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .32s cubic-bezier(.16,1,.3,1);overflow:hidden;}
+#sidebar.open{transform:translateX(0);}
+.sb-head{padding:1.4rem 1.4rem 1rem;border-bottom:1px solid var(--border-a);flex-shrink:0;}
+.sb-head-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;}
+.sb-logo{font-family:'Lato',sans-serif;font-weight:700;font-size:.5rem;letter-spacing:.45em;color:var(--amber);text-transform:uppercase;}
+.sb-close{width:32px;height:32px;background:none;border:1px solid var(--border-a);color:var(--text-dim);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:4px;transition:border-color .2s,color .2s;font-size:1rem;flex-shrink:0;}
+.sb-close:hover{border-color:var(--amber);color:var(--amber);}
+.sb-seasons{display:flex;flex-wrap:wrap;gap:.4rem;padding:.8rem 1.4rem 1rem;border-bottom:1px solid var(--border);flex-shrink:0;}
+.sb-stab{font-family:'Lato',sans-serif;font-weight:700;font-size:.46rem;letter-spacing:.2em;padding:.3rem .6rem;border:1px solid var(--border-a);background:none;color:var(--text-dim);cursor:pointer;border-radius:3px;transition:all .2s;text-transform:uppercase;}
+.sb-stab:hover,.sb-stab.active{background:var(--amber-bg);border-color:var(--amber);color:var(--amber-lt);}
+.sb-list{overflow-y:auto;flex:1;padding:.5rem 0;scrollbar-width:thin;scrollbar-color:var(--amber-dk) transparent;}
+.sb-list::-webkit-scrollbar{width:4px;}
+.sb-list::-webkit-scrollbar-track{background:transparent;}
+.sb-list::-webkit-scrollbar-thumb{background:var(--amber-dk);border-radius:2px;}
+.sb-season-group{display:none;}
+.sb-season-group.visible{display:block;}
+.sb-season-label{font-family:'Lato',sans-serif;font-weight:700;font-size:.44rem;letter-spacing:.4em;color:var(--amber);text-transform:uppercase;padding:.8rem 1.4rem .4rem;display:block;}
+.sb-ch-link{display:block;padding:.42rem 1.4rem;font-family:'Lato',sans-serif;font-weight:300;font-size:.78rem;color:var(--text-dim);text-decoration:none;transition:background .15s,color .15s;border-left:2px solid transparent;line-height:1.35;}
+.sb-ch-link:hover{background:var(--amber-bg);color:var(--text);border-left-color:var(--amber-dk);}
+.sb-ch-link.reading{background:rgba(212,133,74,.08);color:var(--amber-lt);border-left-color:var(--amber);}
+.sb-ch-num{font-family:'Lato',sans-serif;font-size:.55rem;color:var(--amber);font-weight:700;letter-spacing:.1em;display:block;margin-bottom:.05rem;}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:199;opacity:0;pointer-events:none;transition:opacity .32s;backdrop-filter:blur(2px);}
+#overlay.on{opacity:1;pointer-events:all;}
+#topbar{position:sticky;top:0;z-index:100;background:rgba(17,18,20,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-a);padding:0 1.5rem;height:52px;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.tb-left{display:flex;align-items:center;gap:1rem;min-width:0;}
+#burger{width:38px;height:38px;background:none;border:1px solid var(--border-a);color:var(--text-dim);cursor:pointer;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:border-color .2s,color .2s;flex-shrink:0;}
+#burger:hover{border-color:var(--amber);color:var(--amber);}
+#burger span{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .3s,opacity .3s;}
+#breadcrumb{font-family:'Lato',sans-serif;font-weight:300;font-size:.75rem;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+#breadcrumb .bc-season{color:var(--amber);font-weight:700;}
+.tb-right{font-family:'Lato',sans-serif;font-weight:300;font-size:.55rem;letter-spacing:.3em;color:var(--text-dim);text-transform:uppercase;white-space:nowrap;flex-shrink:0;}
+#hero{min-height:100vh;background:var(--bg2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;border-bottom:1px solid var(--border-a);}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%,rgba(212,133,74,.12) 0%,transparent 55%),radial-gradient(ellipse at 30% 20%,rgba(138,180,200,.06) 0%,transparent 45%),radial-gradient(ellipse at 70% 10%,rgba(212,133,74,.04) 0%,transparent 40%);pointer-events:none;}
+.hero-eyebrow{font-family:'Lato',sans-serif;font-weight:700;font-size:.5rem;letter-spacing:.55em;color:var(--amber);text-transform:uppercase;margin-bottom:2rem;opacity:0;animation:appear 1.2s ease .3s forwards;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,7.5rem);font-weight:900;line-height:.95;color:var(--text);letter-spacing:-.02em;margin-bottom:.8rem;opacity:0;animation:appear 1.2s ease .6s forwards;}
+.hero-title em{font-style:italic;font-weight:400;color:var(--amber-lt);display:block;font-size:clamp(2rem,5vw,4.8rem);}
+.hero-sub{font-family:'Zilla Slab',serif;font-style:italic;font-size:1.05rem;color:var(--text-dim);max-width:520px;line-height:1.75;margin-top:1.5rem;opacity:0;animation:appear 1.2s ease .9s forwards;}
+.hero-divider{width:1px;height:60px;background:linear-gradient(to bottom,var(--amber),transparent);margin:2.5rem auto 0;opacity:0;animation:appear 1.2s ease 1.2s forwards;}
+.hero-stats{display:flex;gap:3rem;margin-top:2.5rem;opacity:0;animation:appear 1.2s ease 1.5s forwards;}
+.hero-stat{text-align:center;}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--amber-lt);line-height:1;}
+.hero-stat-label{font-family:'Lato',sans-serif;font-weight:300;font-size:.48rem;letter-spacing:.3em;color:var(--text-dim);text-transform:uppercase;margin-top:.4rem;display:block;}
+.hero-seasons{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:2.5rem;opacity:0;animation:appear 1.2s ease 1.8s forwards;}
+.hero-season-btn{font-family:'Lato',sans-serif;font-weight:300;font-size:.62rem;padding:.5rem 1.1rem;border:1px solid var(--border-a);background:none;color:var(--text-dim);cursor:pointer;border-radius:4px;transition:all .2s;text-transform:uppercase;letter-spacing:.15em;text-decoration:none;display:inline-block;}
+.hero-season-btn:hover{background:var(--amber-bg);border-color:var(--amber);color:var(--amber-lt);}
+.season-banner{padding:5rem 2rem 3rem;text-align:center;position:relative;border-bottom:1px solid var(--border-a);background:var(--bg2);scroll-margin-top:52px;}
+.season-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(212,133,74,.07) 0%,transparent 60%);pointer-events:none;}
+.sb-roman{font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;color:rgba(212,133,74,.06);line-height:1;position:absolute;top:1.5rem;right:2rem;pointer-events:none;user-select:none;}
+.sb-tag{font-family:'Lato',sans-serif;font-weight:700;font-size:.48rem;letter-spacing:.52em;color:var(--amber);text-transform:uppercase;margin-bottom:1rem;display:block;}
+.sb-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:700;color:var(--text);line-height:1.05;margin-bottom:.5rem;}
+.sb-title em{font-style:italic;font-weight:400;color:var(--amber-lt);}
+.sb-subtitle{font-family:'Zilla Slab',serif;font-style:italic;font-size:.95rem;color:var(--text-dim);margin-top:.5rem;}
+.elevation-badge{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;padding:.4rem 1rem;border:1px solid var(--border-a);background:var(--amber-bg);font-family:'Lato',sans-serif;font-size:.42rem;letter-spacing:.3em;color:var(--amber-lt);text-transform:uppercase;}
+.elevation-badge .elev-arrow{font-size:.8rem;color:var(--amber);}
+.season-content{max-width:720px;margin:0 auto;padding:0 1.5rem;}
+.arc-divider,.arc{padding:4rem 0 1.8rem;text-align:center;border-bottom:1px solid var(--border-a);margin-bottom:.5rem;}
+.arc-tag{font-family:'Lato',sans-serif;font-weight:700;font-size:.46rem;letter-spacing:.5em;color:var(--amber);text-transform:uppercase;display:block;}
+.arc-name{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3.2vw,2.4rem);font-weight:400;font-style:italic;color:var(--text);margin-top:.6rem;}
+.ch,.chapter{padding:5rem 0 3rem;border-bottom:1px solid var(--border);scroll-margin-top:52px;}
+.ch:last-child,.chapter:last-child{border-bottom:none;}
+.ch-num,.chapter-number{font-family:'Lato',sans-serif;font-weight:700;font-size:.43rem;letter-spacing:.5em;color:var(--amber);text-transform:uppercase;display:block;margin-bottom:.8rem;}
+.ch-title,.chapter-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--text);line-height:1.1;margin-bottom:.4rem;}
+.ch-title em,.chapter-title em{font-style:italic;font-weight:400;color:var(--amber-lt);}
+.ch-date,.chapter-date{font-family:'Lato',sans-serif;font-weight:300;font-size:.43rem;letter-spacing:.28em;color:var(--text-dim);text-transform:uppercase;display:block;margin-bottom:1.5rem;}
+.ch-rule,.chapter-divider{width:36px;height:3px;background:var(--amber-dk);margin-bottom:2.2rem;}
+.alt-stamp,.wx{display:inline-block;font-family:'Lato',sans-serif;font-weight:300;font-size:.42rem;letter-spacing:.26em;color:var(--stone);text-transform:uppercase;border:1px solid rgba(106,120,130,.22);padding:.38rem .85rem;margin-bottom:1.8rem;}
+.prose p{margin-bottom:1.6rem;color:var(--text-mid);font-weight:300;}
+.prose p:first-of-type::first-letter{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;float:left;line-height:.72;margin-right:.09em;margin-top:.15em;color:var(--amber);}
+.dlg,.dialogue{margin:1.8rem 0;padding-left:1.4rem;border-left:2px solid var(--border-a);}
+.dl,.dlg-line{margin-bottom:.82rem;font-style:italic;color:var(--text-dim);}
+.dl:last-child,.dlg-line:last-child{margin-bottom:0;}
+.sp,.speaker{display:block;font-family:'Lato',sans-serif;font-style:normal;font-weight:700;font-size:.43rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:.1rem;}
+.sb-content,.sb,.scene-break{text-align:center;color:var(--text-dim);font-size:.6rem;letter-spacing:.65em;margin:2.2rem 0;opacity:.5;}
+.pq,.pull-quote{margin:2.8rem 0;padding:1.8rem 2rem;background:var(--amber-bg);border-left:4px solid var(--amber-dk);font-family:'Playfair Display',serif;font-style:italic;font-size:1.22rem;color:var(--text);line-height:1.55;font-weight:400;}
+.summit{margin:2.8rem 0;padding:2rem 2rem;background:rgba(212,133,74,.05);border:1px solid var(--border-a);border-left:4px solid var(--amber);position:relative;}
+.summit::before{content:'&#9650;';position:absolute;top:1.2rem;right:1.5rem;font-size:.7rem;color:var(--amber);opacity:.4;}
+.summit-tag{font-family:'Lato',sans-serif;font-weight:700;font-size:.41rem;letter-spacing:.38em;color:var(--amber);text-transform:uppercase;display:block;margin-bottom:.65rem;}
+.summit p{font-family:'Playfair Display',serif;font-style:italic;color:var(--text);font-size:1.05rem;line-height:1.65;margin-bottom:.6rem;}
+.summit p:last-child{margin-bottom:0;}
+.beat{margin:2rem 0;padding:1.4rem 1.6rem;background:var(--glacier-bg);border-left:3px solid var(--glacier-dk);border-radius:0 4px 4px 0;}
+.beat-tag{font-family:'Lato',sans-serif;font-weight:700;font-size:.41rem;letter-spacing:.35em;color:var(--glacier);text-transform:uppercase;display:block;margin-bottom:.55rem;}
+.beat p{font-style:italic;color:var(--text-dim);font-size:.94rem;line-height:1.82;margin-bottom:.8rem;}
+.beat p:last-child{margin-bottom:0;}
+.warm{margin:2.2rem 0;padding:1.6rem 1.8rem;background:var(--gold-bg);border-top:1px solid var(--border-gld);border-bottom:1px solid var(--border-gld);font-style:italic;color:var(--text-mid);line-height:1.85;}
+.warm-tag{font-family:'Lato',sans-serif;font-weight:700;font-style:normal;font-size:.41rem;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:.65rem;}
+.inner,.mono,.think{margin:2rem 0;padding:1.5rem 1.8rem;background:var(--amber-bg);border-left:2px solid var(--amber-dk);font-style:italic;color:var(--text-dim);font-size:.95rem;line-height:1.85;}
+.inner-tag,.mono-tag,.think-tag{font-family:'Lato',sans-serif;font-weight:700;font-style:normal;font-size:.41rem;letter-spacing:.3em;color:var(--amber);text-transform:uppercase;display:block;margin-bottom:.55rem;}
+.inner p,.mono p{font-style:italic;color:var(--text-dim);font-size:.95rem;line-height:1.85;margin-bottom:.85rem;}
+.inner p:last-child,.mono p:last-child{margin-bottom:0;}
+.cliff{margin-top:2.5rem;padding:1.4rem 1.8rem;background:var(--crimson-bg);border-left:3px solid var(--crimson);font-style:italic;color:var(--text-mid);font-size:.97rem;line-height:1.82;}
+.cliff-tag{font-family:'Lato',sans-serif;font-weight:700;font-style:normal;font-size:.41rem;letter-spacing:.35em;color:var(--crimson);text-transform:uppercase;display:block;margin-bottom:.55rem;}
+.tech{margin:1.8rem 0;padding:1.2rem 1.6rem;background:var(--bg3);border:1px solid var(--border-g);border-left:3px solid var(--glacier-dk);}
+.tech-tag{font-family:'Lato',sans-serif;font-weight:700;font-size:.41rem;letter-spacing:.35em;color:var(--glacier);text-transform:uppercase;display:block;margin-bottom:.55rem;}
+.tech p{font-family:'Lato',sans-serif;font-weight:300;font-size:.82rem;color:var(--text-dim);line-height:1.7;margin-bottom:.55rem;}
+.tech p:last-child{margin-bottom:0;}
+.letter,.msg{margin:2rem 0;padding:1.4rem 1.8rem;background:var(--bg3);border:1px solid var(--border-a);font-style:italic;color:var(--text-dim);font-size:.94rem;line-height:1.85;}
+.letter-from,.msg-from{font-family:'Lato',sans-serif;font-weight:700;font-style:normal;font-size:.42rem;letter-spacing:.28em;color:var(--amber);text-transform:uppercase;margin-bottom:.6rem;display:block;}
+.letter-sign{font-style:normal;font-size:.85rem;color:var(--text-dim);margin-top:1rem;display:block;}
+.crisis{margin:2rem 0;padding:1.5rem 2rem;background:var(--crimson-bg);border:1px solid var(--crimson-bd);border-left:3px solid var(--crimson);}
+.crisis-tag{font-family:'Lato',sans-serif;font-weight:700;font-size:.42rem;letter-spacing:.35em;color:var(--crimson);text-transform:uppercase;display:block;margin-bottom:.6rem;}
+.crisis p{font-size:.95rem;color:var(--text-dim);margin-bottom:.85rem;font-style:italic;}
+.crisis p:last-child{margin-bottom:0;}
+.note{font-family:'Lato',sans-serif;font-weight:300;font-size:.44rem;letter-spacing:.17em;color:var(--text-dim);text-transform:uppercase;padding:.55rem .9rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:1.6rem 0;}
+.char{margin:1.8rem 0;padding:1.3rem 1.6rem;border:1px solid var(--border-a);background:var(--bg2);}
+.char-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:.3rem;}
+.char-role{font-family:'Lato',sans-serif;font-weight:300;font-size:.43rem;letter-spacing:.28em;color:var(--amber);text-transform:uppercase;display:block;margin-bottom:.75rem;}
+.char p{font-size:.92rem;color:var(--text-dim);font-style:italic;margin-bottom:.5rem;}
+#footer{text-align:center;padding:5rem 2rem 4rem;background:var(--bg2);border-top:1px solid var(--border-a);margin-top:3rem;}
+#footer p{font-family:'Lato',sans-serif;font-weight:300;font-size:.44rem;letter-spacing:.32em;color:var(--text-dim);text-transform:uppercase;}
+#footer p+p{margin-top:.5rem;opacity:.5;}
+#progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--amber-dk),var(--amber),var(--amber-lt));z-index:300;width:0%;transition:width .1s;}
+#btt{position:fixed;bottom:1.5rem;right:1.5rem;width:40px;height:40px;background:var(--bg3);border:1px solid var(--border-a);color:var(--text-dim);cursor:pointer;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;opacity:0;pointer-events:none;transition:opacity .3s,border-color .2s,color .2s;z-index:150;}
+#btt.show{opacity:1;pointer-events:all;}
+#btt:hover{border-color:var(--amber);color:var(--amber);}
+@keyframes appear{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:640px){
+  :root{--nav-w:85vw;}
+  body{font-size:17px;}
+  .hero-stats{gap:2rem;}
+  .hero-stat-num{font-size:1.8rem;}
+  .prose p:first-of-type::first-letter{font-size:3.2rem;}
+  .beat,.warm,.cliff,.think,.inner,.mono,.summit,.tech{padding:1.2rem 1.3rem;}
+  .dlg,.dialogue{padding-left:1rem;}
+  .season-content{padding:0 1.2rem;}
+  #topbar{padding:0 1rem;}
+  .tb-right{display:none;}
+  .pq,.pull-quote{padding:1.4rem 1.5rem;}
+  .ch,.chapter{padding:4rem 0 2.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<aside id="sidebar" role="navigation" aria-label="Chapter navigation">
+  <div class="sb-head">
+    <div class="sb-head-top">
+      <span class="sb-logo">Vertical Limits &middot; Ten Seasons</span>
+      <button class="sb-close" id="close-btn" aria-label="Close menu">&#10005;</button>
+    </div>
+  </div>
+  <div class="sb-seasons" id="season-tabs">
+    <button class="sb-stab active" data-season="all">All</button>
+    <button class="sb-stab" data-season="1">1</button>
+    <button class="sb-stab" data-season="2">2</button>
+    <button class="sb-stab" data-season="3">3</button>
+    <button class="sb-stab" data-season="4">4</button>
+    <button class="sb-stab" data-season="5">5</button>
+    <button class="sb-stab" data-season="6">6</button>
+    <button class="sb-stab" data-season="7">7</button>
+    <button class="sb-stab" data-season="8">8</button>
+    <button class="sb-stab" data-season="9">9</button>
+    <button class="sb-stab" data-season="10">10</button>
+  </div>
+  <div class="sb-list" id="chapter-list">
+
+    <div class="sb-season-group visible" data-season="1">
+      <span class="sb-season-label">Season 1 &mdash; The First Step</span>
+      <a class="sb-ch-link" href="#ch1" data-id="ch1"><span class="sb-ch-num">Ch 1</span>The Summit He Has Never Touched</a>
+      <a class="sb-ch-link" href="#ch2" data-id="ch2"><span class="sb-ch-num">Ch 2</span>Everything the Mountain Takes</a>
+      <a class="sb-ch-link" href="#ch3" data-id="ch3"><span class="sb-ch-num">Ch 3</span>Kakoskala &mdash; The Evil Staircase</a>
+      <a class="sb-ch-link" href="#ch4" data-id="ch4"><span class="sb-ch-num">Ch 4</span>Back to the Ceiling</a>
+      <a class="sb-ch-link" href="#ch5" data-id="ch5"><span class="sb-ch-num">Ch 5</span>Vertical Mind &mdash; The Education Begins</a>
+      <a class="sb-ch-link" href="#ch6" data-id="ch6"><span class="sb-ch-num">Ch 6</span>Someone Who Already Knows</a>
+      <a class="sb-ch-link" href="#ch7" data-id="ch7"><span class="sb-ch-num">Ch 7</span>How to Fall Correctly</a>
+      <a class="sb-ch-link" href="#ch8" data-id="ch8"><span class="sb-ch-num">Ch 8</span>Ice, and What It Teaches</a>
+      <a class="sb-ch-link" href="#ch9" data-id="ch9"><span class="sb-ch-num">Ch 9</span>Stone Towers and Suspended Air</a>
+      <a class="sb-ch-link" href="#ch10" data-id="ch10"><span class="sb-ch-num">Ch 10</span>The List &mdash; Said Out Loud</a>
+      <a class="sb-ch-link" href="#ch11" data-id="ch11"><span class="sb-ch-num">Ch 11</span>Spring Training and What It Builds</a>
+      <a class="sb-ch-link" href="#ch12" data-id="ch12"><span class="sb-ch-num">Ch 12</span>What You Don&rsquo;t Tell the People You Love</a>
+      <a class="sb-ch-link" href="#ch13" data-id="ch13"><span class="sb-ch-num">Ch 13</span>April in the Hills</a>
+      <a class="sb-ch-link" href="#ch14" data-id="ch14"><span class="sb-ch-num">Ch 14</span>A Harder Route</a>
+      <a class="sb-ch-link" href="#ch15" data-id="ch15"><span class="sb-ch-num">Ch 15</span>The Pull in Two Directions</a>
+      <a class="sb-ch-link" href="#ch16" data-id="ch16"><span class="sb-ch-num">Ch 16</span>Olympus Again &mdash; But Different</a>
+      <a class="sb-ch-link" href="#ch17" data-id="ch17"><span class="sb-ch-num">Ch 17</span>The Mountains He Hasn&rsquo;t Stood On Yet</a>
+      <a class="sb-ch-link" href="#ch18" data-id="ch18"><span class="sb-ch-num">Ch 18</span>What Greece Gave Him</a>
+      <a class="sb-ch-link" href="#ch19" data-id="ch19"><span class="sb-ch-num">Ch 19</span>The Night Before</a>
+      <a class="sb-ch-link" href="#ch20" data-id="ch20"><span class="sb-ch-num">Ch 20</span>The Alps Are Waiting</a>
+    </div>
+
+    <div class="sb-season-group visible" data-season="2">
+      <span class="sb-season-label">Season 2 &mdash; Europe</span>
+      <a class="sb-ch-link" href="#ch21" data-id="ch21"><span class="sb-ch-num">Ch 21</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch22" data-id="ch22"><span class="sb-ch-num">Ch 22</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch23" data-id="ch23"><span class="sb-ch-num">Ch 23</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch24" data-id="ch24"><span class="sb-ch-num">Ch 24</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch25" data-id="ch25"><span class="sb-ch-num">Ch 25</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch26" data-id="ch26"><span class="sb-ch-num">Ch 26</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch27" data-id="ch27"><span class="sb-ch-num">Ch 27</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch28" data-id="ch28"><span class="sb-ch-num">Ch 28</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch29" data-id="ch29"><span class="sb-ch-num">Ch 29</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch30" data-id="ch30"><span class="sb-ch-num">Ch 30</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch31" data-id="ch31"><span class="sb-ch-num">Ch 31</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch32" data-id="ch32"><span class="sb-ch-num">Ch 32</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch33" data-id="ch33"><span class="sb-ch-num">Ch 33</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch34" data-id="ch34"><span class="sb-ch-num">Ch 34</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch35" data-id="ch35"><span class="sb-ch-num">Ch 35</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch36" data-id="ch36"><span class="sb-ch-num">Ch 36</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch37" data-id="ch37"><span class="sb-ch-num">Ch 37</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch38" data-id="ch38"><span class="sb-ch-num">Ch 38</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch39" data-id="ch39"><span class="sb-ch-num">Ch 39</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch40" data-id="ch40"><span class="sb-ch-num">Ch 40</span>Coming Soon</a>
+    </div>
+
+    <div class="sb-season-group visible" data-season="3">
+      <span class="sb-season-label">Season 3 &mdash; Africa &amp; The Middle East</span>
+      <a class="sb-ch-link" href="#ch41" data-id="ch41"><span class="sb-ch-num">Ch 41</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch42" data-id="ch42"><span class="sb-ch-num">Ch 42</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch43" data-id="ch43"><span class="sb-ch-num">Ch 43</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch44" data-id="ch44"><span class="sb-ch-num">Ch 44</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch45" data-id="ch45"><span class="sb-ch-num">Ch 45</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch46" data-id="ch46"><span class="sb-ch-num">Ch 46</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch47" data-id="ch47"><span class="sb-ch-num">Ch 47</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch48" data-id="ch48"><span class="sb-ch-num">Ch 48</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch49" data-id="ch49"><span class="sb-ch-num">Ch 49</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch50" data-id="ch50"><span class="sb-ch-num">Ch 50</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch51" data-id="ch51"><span class="sb-ch-num">Ch 51</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch52" data-id="ch52"><span class="sb-ch-num">Ch 52</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch53" data-id="ch53"><span class="sb-ch-num">Ch 53</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch54" data-id="ch54"><span class="sb-ch-num">Ch 54</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch55" data-id="ch55"><span class="sb-ch-num">Ch 55</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch56" data-id="ch56"><span class="sb-ch-num">Ch 56</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch57" data-id="ch57"><span class="sb-ch-num">Ch 57</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch58" data-id="ch58"><span class="sb-ch-num">Ch 58</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch59" data-id="ch59"><span class="sb-ch-num">Ch 59</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch60" data-id="ch60"><span class="sb-ch-num">Ch 60</span>Coming Soon</a>
+    </div>
+
+    <div class="sb-season-group visible" data-season="4">
+      <span class="sb-season-label">Season 4 &mdash; The Americas</span>
+      <a class="sb-ch-link" href="#ch61" data-id="ch61"><span class="sb-ch-num">Ch 61</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch62" data-id="ch62"><span class="sb-ch-num">Ch 62</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch63" data-id="ch63"><span class="sb-ch-num">Ch 63</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch64" data-id="ch64"><span class="sb-ch-num">Ch 64</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch65" data-id="ch65"><span class="sb-ch-num">Ch 65</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch66" data-id="ch66"><span class="sb-ch-num">Ch 66</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch67" data-id="ch67"><span class="sb-ch-num">Ch 67</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch68" data-id="ch68"><span class="sb-ch-num">Ch 68</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch69" data-id="ch69"><span class="sb-ch-num">Ch 69</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch70" data-id="ch70"><span class="sb-ch-num">Ch 70</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch71" data-id="ch71"><span class="sb-ch-num">Ch 71</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch72" data-id="ch72"><span class="sb-ch-num">Ch 72</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch73" data-id="ch73"><span class="sb-ch-num">Ch 73</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch74" data-id="ch74"><span class="sb-ch-num">Ch 74</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch75" data-id="ch75"><span class="sb-ch-num">Ch 75</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch76" data-id="ch76"><span class="sb-ch-num">Ch 76</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch77" data-id="ch77"><span class="sb-ch-num">Ch 77</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch78" data-id="ch78"><span class="sb-ch-num">Ch 78</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch79" data-id="ch79"><span class="sb-ch-num">Ch 79</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch80" data-id="ch80"><span class="sb-ch-num">Ch 80</span>Coming Soon</a>
+    </div>
+
+    <div class="sb-season-group visible" data-season="5">
+      <span class="sb-season-label">Season 5 &mdash; Russia &amp; Oceania</span>
+      <a class="sb-ch-link" href="#ch81" data-id="ch81"><span class="sb-ch-num">Ch 81</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch82" data-id="ch82"><span class="sb-ch-num">Ch 82</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch83" data-id="ch83"><span class="sb-ch-num">Ch 83</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch84" data-id="ch84"><span class="sb-ch-num">Ch 84</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch85" data-id="ch85"><span class="sb-ch-num">Ch 85</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch86" data-id="ch86"><span class="sb-ch-num">Ch 86</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch87" data-id="ch87"><span class="sb-ch-num">Ch 87</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch88" data-id="ch88"><span class="sb-ch-num">Ch 88</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch89" data-id="ch89"><span class="sb-ch-num">Ch 89</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch90" data-id="ch90"><span class="sb-ch-num">Ch 90</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch91" data-id="ch91"><span class="sb-ch-num">Ch 91</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch92" data-id="ch92"><span class="sb-ch-num">Ch 92</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch93" data-id="ch93"><span class="sb-ch-num">Ch 93</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch94" data-id="ch94"><span class="sb-ch-num">Ch 94</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch95" data-id="ch95"><span class="sb-ch-num">Ch 95</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch96" data-id="ch96"><span class="sb-ch-num">Ch 96</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch97" data-id="ch97"><span class="sb-ch-num">Ch 97</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch98" data-id="ch98"><span class="sb-ch-num">Ch 98</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch99" data-id="ch99"><span class="sb-ch-num">Ch 99</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch100" data-id="ch100"><span class="sb-ch-num">Ch 100</span>Coming Soon</a>
+    </div>
+
+    <div class="sb-season-group visible" data-season="6">
+      <span class="sb-season-label">Season 6 &mdash; The Himalaya Apprenticeship</span>
+      <a class="sb-ch-link" href="#ch101" data-id="ch101"><span class="sb-ch-num">Ch 101</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch102" data-id="ch102"><span class="sb-ch-num">Ch 102</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch103" data-id="ch103"><span class="sb-ch-num">Ch 103</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch104" data-id="ch104"><span class="sb-ch-num">Ch 104</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch105" data-id="ch105"><span class="sb-ch-num">Ch 105</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch106" data-id="ch106"><span class="sb-ch-num">Ch 106</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch107" data-id="ch107"><span class="sb-ch-num">Ch 107</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch108" data-id="ch108"><span class="sb-ch-num">Ch 108</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch109" data-id="ch109"><span class="sb-ch-num">Ch 109</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch110" data-id="ch110"><span class="sb-ch-num">Ch 110</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch111" data-id="ch111"><span class="sb-ch-num">Ch 111</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch112" data-id="ch112"><span class="sb-ch-num">Ch 112</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch113" data-id="ch113"><span class="sb-ch-num">Ch 113</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch114" data-id="ch114"><span class="sb-ch-num">Ch 114</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch115" data-id="ch115"><span class="sb-ch-num">Ch 115</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch116" data-id="ch116"><span class="sb-ch-num">Ch 116</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch117" data-id="ch117"><span class="sb-ch-num">Ch 117</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch118" data-id="ch118"><span class="sb-ch-num">Ch 118</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch119" data-id="ch119"><span class="sb-ch-num">Ch 119</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch120" data-id="ch120"><span class="sb-ch-num">Ch 120</span>Coming Soon</a>
+    </div>
+
+    <div class="sb-season-group visible" data-season="7">
+      <span class="sb-season-label">Season 7 &mdash; First 8000m</span>
+      <a class="sb-ch-link" href="#ch121" data-id="ch121"><span class="sb-ch-num">Ch 121</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch122" data-id="ch122"><span class="sb-ch-num">Ch 122</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch123" data-id="ch123"><span class="sb-ch-num">Ch 123</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch124" data-id="ch124"><span class="sb-ch-num">Ch 124</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch125" data-id="ch125"><span class="sb-ch-num">Ch 125</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch126" data-id="ch126"><span class="sb-ch-num">Ch 126</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch127" data-id="ch127"><span class="sb-ch-num">Ch 127</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch128" data-id="ch128"><span class="sb-ch-num">Ch 128</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch129" data-id="ch129"><span class="sb-ch-num">Ch 129</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch130" data-id="ch130"><span class="sb-ch-num">Ch 130</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch131" data-id="ch131"><span class="sb-ch-num">Ch 131</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch132" data-id="ch132"><span class="sb-ch-num">Ch 132</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch133" data-id="ch133"><span class="sb-ch-num">Ch 133</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch134" data-id="ch134"><span class="sb-ch-num">Ch 134</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch135" data-id="ch135"><span class="sb-ch-num">Ch 135</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch136" data-id="ch136"><span class="sb-ch-num">Ch 136</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch137" data-id="ch137"><span class="sb-ch-num">Ch 137</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch138" data-id="ch138"><span class="sb-ch-num">Ch 138</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch139" data-id="ch139"><span class="sb-ch-num">Ch 139</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch140" data-id="ch140"><span class="sb-ch-num">Ch 140</span>Coming Soon</a>
+    </div>
+
+    <div class="sb-season-group visible" data-season="8">
+      <span class="sb-season-label">Season 8 &mdash; The Hard 8000ers</span>
+      <a class="sb-ch-link" href="#ch141" data-id="ch141"><span class="sb-ch-num">Ch 141</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch142" data-id="ch142"><span class="sb-ch-num">Ch 142</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch143" data-id="ch143"><span class="sb-ch-num">Ch 143</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch144" data-id="ch144"><span class="sb-ch-num">Ch 144</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch145" data-id="ch145"><span class="sb-ch-num">Ch 145</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch146" data-id="ch146"><span class="sb-ch-num">Ch 146</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch147" data-id="ch147"><span class="sb-ch-num">Ch 147</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch148" data-id="ch148"><span class="sb-ch-num">Ch 148</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch149" data-id="ch149"><span class="sb-ch-num">Ch 149</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch150" data-id="ch150"><span class="sb-ch-num">Ch 150</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch151" data-id="ch151"><span class="sb-ch-num">Ch 151</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch152" data-id="ch152"><span class="sb-ch-num">Ch 152</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch153" data-id="ch153"><span class="sb-ch-num">Ch 153</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch154" data-id="ch154"><span class="sb-ch-num">Ch 154</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch155" data-id="ch155"><span class="sb-ch-num">Ch 155</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch156" data-id="ch156"><span class="sb-ch-num">Ch 156</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch157" data-id="ch157"><span class="sb-ch-num">Ch 157</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch158" data-id="ch158"><span class="sb-ch-num">Ch 158</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch159" data-id="ch159"><span class="sb-ch-num">Ch 159</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch160" data-id="ch160"><span class="sb-ch-num">Ch 160</span>Coming Soon</a>
+    </div>
+
+    <div class="sb-season-group visible" data-season="9">
+      <span class="sb-season-label">Season 9 &mdash; The Cost</span>
+      <a class="sb-ch-link" href="#ch161" data-id="ch161"><span class="sb-ch-num">Ch 161</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch162" data-id="ch162"><span class="sb-ch-num">Ch 162</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch163" data-id="ch163"><span class="sb-ch-num">Ch 163</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch164" data-id="ch164"><span class="sb-ch-num">Ch 164</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch165" data-id="ch165"><span class="sb-ch-num">Ch 165</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch166" data-id="ch166"><span class="sb-ch-num">Ch 166</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch167" data-id="ch167"><span class="sb-ch-num">Ch 167</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch168" data-id="ch168"><span class="sb-ch-num">Ch 168</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch169" data-id="ch169"><span class="sb-ch-num">Ch 169</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch170" data-id="ch170"><span class="sb-ch-num">Ch 170</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch171" data-id="ch171"><span class="sb-ch-num">Ch 171</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch172" data-id="ch172"><span class="sb-ch-num">Ch 172</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch173" data-id="ch173"><span class="sb-ch-num">Ch 173</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch174" data-id="ch174"><span class="sb-ch-num">Ch 174</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch175" data-id="ch175"><span class="sb-ch-num">Ch 175</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch176" data-id="ch176"><span class="sb-ch-num">Ch 176</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch177" data-id="ch177"><span class="sb-ch-num">Ch 177</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch178" data-id="ch178"><span class="sb-ch-num">Ch 178</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch179" data-id="ch179"><span class="sb-ch-num">Ch 179</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch180" data-id="ch180"><span class="sb-ch-num">Ch 180</span>Coming Soon</a>
+    </div>
+
+    <div class="sb-season-group visible" data-season="10">
+      <span class="sb-season-label">Season 10 &mdash; Everest</span>
+      <a class="sb-ch-link" href="#ch181" data-id="ch181"><span class="sb-ch-num">Ch 181</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch182" data-id="ch182"><span class="sb-ch-num">Ch 182</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch183" data-id="ch183"><span class="sb-ch-num">Ch 183</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch184" data-id="ch184"><span class="sb-ch-num">Ch 184</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch185" data-id="ch185"><span class="sb-ch-num">Ch 185</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch186" data-id="ch186"><span class="sb-ch-num">Ch 186</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch187" data-id="ch187"><span class="sb-ch-num">Ch 187</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch188" data-id="ch188"><span class="sb-ch-num">Ch 188</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch189" data-id="ch189"><span class="sb-ch-num">Ch 189</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch190" data-id="ch190"><span class="sb-ch-num">Ch 190</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch191" data-id="ch191"><span class="sb-ch-num">Ch 191</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch192" data-id="ch192"><span class="sb-ch-num">Ch 192</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch193" data-id="ch193"><span class="sb-ch-num">Ch 193</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch194" data-id="ch194"><span class="sb-ch-num">Ch 194</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch195" data-id="ch195"><span class="sb-ch-num">Ch 195</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch196" data-id="ch196"><span class="sb-ch-num">Ch 196</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch197" data-id="ch197"><span class="sb-ch-num">Ch 197</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch198" data-id="ch198"><span class="sb-ch-num">Ch 198</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch199" data-id="ch199"><span class="sb-ch-num">Ch 199</span>Coming Soon</a>
+      <a class="sb-ch-link" href="#ch200" data-id="ch200"><span class="sb-ch-num">Ch 200</span>Coming Soon</a>
+    </div>
+
+  </div>
+</aside>
+
+<div id="overlay"></div>
+
+<nav id="topbar">
+  <div class="tb-left">
+    <button id="burger" aria-label="Open chapter menu">
+      <span></span><span></span><span></span>
+    </button>
+    <span id="breadcrumb">Vertical Limits &middot; John</span>
+  </div>
+  <span class="tb-right">Ten seasons &middot; 200 chapters &middot; One life</span>
+</nav>
+
+<header id="hero">
+  <span class="hero-eyebrow">A Story of Human Perseverance</span>
+  <h1 class="hero-title">
+    Vertical
+    <em>Limits</em>
+  </h1>
+  <p class="hero-sub">From the scree of Olympus to the death zone of the Himalaya &mdash; a man learning that the only real summit is the one you find inside yourself.</p>
+  <div class="hero-divider"></div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">200</div>
+      <span class="hero-stat-label">Chapters</span>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">10</div>
+      <span class="hero-stat-label">Seasons</span>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">8,849m</div>
+      <span class="hero-stat-label">The Summit</span>
+    </div>
+  </div>
+  <div class="hero-seasons">
+    <a class="hero-season-btn" href="#season-1">Season 1</a>
+    <a class="hero-season-btn" href="#season-2">Season 2</a>
+    <a class="hero-season-btn" href="#season-3">Season 3</a>
+    <a class="hero-season-btn" href="#season-4">Season 4</a>
+    <a class="hero-season-btn" href="#season-5">Season 5</a>
+    <a class="hero-season-btn" href="#season-6">Season 6</a>
+    <a class="hero-season-btn" href="#season-7">Season 7</a>
+    <a class="hero-season-btn" href="#season-8">Season 8</a>
+    <a class="hero-season-btn" href="#season-9">Season 9</a>
+    <a class="hero-season-btn" href="#season-10">Season 10</a>
+  </div>
+</header>
+
+<!-- ============================================================ SEASON 1 ============================================================ -->
+<section class="season-banner" id="season-1">
+  <span class="sb-roman">1</span>
+  <span class="sb-tag">Season One</span>
+  <h2 class="sb-title">The First <em>Step</em></h2>
+  <p class="sb-subtitle">Greece &middot; The Alps &middot; Chapters 1&ndash;20</p>
+  <div class="elevation-badge"><span class="elev-arrow">&#9650;</span> 2,918m &middot; Greece</div>
+</section>
+
+<div class="season-content">
+
+  <div class="arc-divider">
+    <span class="arc-tag">Arc One</span>
+    <div class="arc-name">The Mountain He Has Always Avoided</div>
+  </div>
+
+      <article class="ch" id="ch1">
+    <span class="ch-num">Chapter 1 &middot; Season 1</span>
+    <h2 class="ch-title">The Summit He Has <em>Never Touched</em></h2>
+    <span class="ch-date">Late September &mdash; Litochoro</span>
+    <div class="ch-rule"></div>
+    <div class="alt-stamp">Mytikas &middot; 2,918m &middot; Olympus &middot; Prionia trailhead, 1,100m</div>
+    <div class="prose">
+      <p>He drove to Litochoro at three in the morning and sat in the car park for twenty minutes without getting out.</p>
+      <p>This was not fear. John had been telling himself for two years that it wasn't fear, and he still believed it, mostly. What it was, sitting there with the engine ticking as it cooled and the town dark around him and the mountain invisible above it, was something harder to name. The mountain had been there his whole life. From the right angle on the ring road north of Thessaloniki, on clear days, you could see the whole massif — the high peaks pale in winter, dark in summer, always there the way the sea was always there. Present. Waiting. Not for him specifically. That was the thing. The mountain wasn't waiting for him at all. He was the one doing all the waiting.</p>
+      <p>Two attempts. The first one he had come with Nikos two summers ago, and the weather had genuinely broken — thunderheads piling over the summit at noon, the warden at Spilios Agapitos calling people back. That one didn't count. The second attempt he had looked at the same sky from the same refuge and decided it looked like rain, and turned around, and it hadn't rained. He had driven back to Thessaloniki in bright afternoon sun and spent the next week not thinking about it, which was a way of thinking about it constantly.</p>
+      <p>Nikos, when John mentioned he was going again, had said: <em>"Third time. You know what that means."</em></p>
+      <p><em>"It means I'm going a third time."</em></p>
+      <p><em>"It means either you summit or you have to actually look at why you keep not summiting."</em></p>
+      <p>Nikos was not a philosophical person. He said practical things and they landed like philosophy because he never meant them to. John had not answered. He had packed his bag that evening — 28 litres, same Osprey he'd carried both times before, Scarpa boots broken in enough now, two litres of water, food for two days, headlamp with fresh batteries because on the second attempt one had corroded and he'd filed that away in the category of small things that hadn't mattered until they might. He'd driven three hours south in the dark and now he was sitting in a car park in Litochoro at 3:40 AM not getting out of the car.</p>
+      <p>The town was the way towns are at that hour: completely itself, no performance for anyone. A dog somewhere. A single lit window above a shuttered kafeneion. The smell of the Enipeas river, cold and mineral, coming down off the mountain. John breathed it in and thought about nothing useful for a while. Then he got out.</p>
+      <p>The pack went on. The headlamp went on. His boots on the road made the sound of someone who had decided something. He walked toward the trailhead and the mountain waited above him in the dark, not for him, not for anyone, just the way it always was — enormous and indifferent and, he thought, absolutely worth the trouble.</p>
+      <div class="think">
+        <span class="think-tag">What he was thinking, walking through the dark town</span>
+        He was twenty-four. He worked HVAC installation and he was good at it and he didn't resent it and it was not enough. He had known for some time that it was not enough in the specific sense that three meals a day is not enough if you are also hungry for something with no name on any menu. He didn't think about this often. He was thinking about it now because it was 3:40 in the morning and there was no one to perform being fine for.
+      </div>
+      <p>The trailhead was a wooden sign and a path going up into the trees. He turned his headlamp on and went in.</p>
+    </div>
+  </article>
+
+  <article class="ch" id="ch2">
+    <span class="ch-num">Chapter 2 &middot; Season 1</span>
+    <h2 class="ch-title">Everything the Mountain <em>Takes</em></h2>
+    <span class="ch-date">4:20 AM &mdash; Prionia to Spilios Agapitos</span>
+    <div class="ch-rule"></div>
+    <div class="alt-stamp">E4 Trail &middot; 7.4km &middot; 1,000m gain &middot; Refuge at 2,100m</div>
+    <div class="prose">
+      <p>The forest in the dark was a different place than the forest in daylight. He had forgotten this. On both previous attempts he had come with Nikos, talking the whole way, and the talk had filled the space the mountain was trying to offer him. Now there was only the crunch of his boots and his own breathing and the headlamp cone moving ahead of him, and the pines very close on both sides and the trail a lighter strip of dark between them.</p>
+      <p>He had expected it to feel lonely. It didn't. It felt like a long-postponed thing finally happening at the right pace.</p>
+      <p>The first hour was through old-growth pine — Bosnian pine, twisted and enormous, roots buckling the trail into steps and ridges that wanted attention. The mountain was teaching him something even here, in the dark, before the terrain got serious: pay attention. The next step is not the same as the last one. He had been doing HVAC work long enough that this was how he moved through all problems — one decision at a time, not reaching ahead, trusting the next piece of the system to show itself when he got there. The mountain, he was realising, worked the same way.</p>
+      <p>He passed Prionia in the dark and kept climbing. The trees began to thin above 1,800 metres and the sky opened up — stars, properly, the way they looked only at altitude or far from the city. He stopped for a moment and looked up and felt something move through him that wasn't thought and wasn't quite emotion either. Something more bodily than that. Like a frequency he'd been missing.</p>
+      <p>He kept moving. The trail crossed scree fields, loose limestone pale under his headlamp, and the gradient steepened. His breathing found its rhythm — not comfortable exactly, but sustainable. He had been running in the mornings since August, loaded pack walks in the hills above Thessaloniki, and it was paying off in the specific currency of being able to keep moving without stopping to calculate whether he could keep moving.</p>
+      <p>Spilios Agapitos refuge materialised out of the dark at 7:15 AM. A stone building with light in the windows, the smell of coffee and eggs reaching him twenty metres out. He pushed open the door and a wall of warmth hit him and a man behind the counter handed him a key card without being asked, the automatic hospitality of people who have received exhausted hikers for many years and know exactly what they need.</p>
+      <p>He sat at a table with a coffee and looked at the route map on the wall. Mytikas was there — the summit marked with a small triangle — and between here and there was the Kakoskala traverse. The evil staircase. He had studied it online, read every description, watched three different helmet-camera videos, and all of them said the same thing: it looks worse from Skala than it is. Trust your feet. The rock is solid where it matters.</p>
+      <p>The warden came to refill his coffee without asking.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Warden</span>&ldquo;Going up today?&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Yes.&rdquo;</div>
+        <div class="dl"><span class="sp">Warden</span>&ldquo;Weather&rsquo;s clean until two. Be off Mytikas by noon.&rdquo; He set the pot down and looked at John the way people look at someone they&rsquo;ve seen a hundred versions of. &ldquo;First time on the Kakoskala?&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Yes.&rdquo;</div>
+        <div class="dl"><span class="sp">Warden</span>&ldquo;It looks worse from Skala than it is. Trust your feet. The rock is solid if you read it right.&rdquo; He picked up the pot and moved to the next table.</div>
+      </div>
+      <p>John looked at his hand. He had written two words on the back of it before he left Thessaloniki, between the knuckle and the base of the thumb where he would see them: <em>trust your feet.</em> He hadn't known the warden would say the same thing. It felt like the mountain confirming something.</p>
+      <p>He ate. He drank a litre of water. At 8:10 he stood up, put the pack on, and walked back out into the morning.</p>
+      <div class="think">
+        <span class="think-tag">What he noticed, stepping back outside</span>
+        The light was different up here. Lower. Sharper. Like the air itself had fewer filters. The peaks above the refuge were visible for the first time — he could see Skala, and above Skala the ridgeline, and somewhere beyond that ridgeline the summit he had been not-going-to for two years. He felt something tighten in his chest that wasn't dread. It was the opposite of dread. He didn't have a word for it. He started walking.
+      </div>
+    </div>
+  </article>
+
+  <article class="ch" id="ch3">
+    <span class="ch-num">Chapter 3 &middot; Season 1</span>
+    <h2 class="ch-title">Kakoskala &mdash; <em>The Evil Staircase</em></h2>
+    <span class="ch-date">9:35 AM &mdash; Skala, 2,866m</span>
+    <div class="ch-rule"></div>
+    <div class="alt-stamp">Kakoskala traverse &middot; Mytikas 2,918m &middot; Summit 10:42 AM</div>
+    <div class="prose">
+      <p>The traverse looked exactly as bad as every description had said it would and worse than the videos.</p>
+      <p>He stood on the summit of Skala at 9:35 and looked across at it. Two hundred metres of exposed limestone face, dropping away sharply on the left into a chasm that had no floor he could see — it just went down into shadow and kept going. Mytikas was directly across, close enough that he could see the metal survey stake on the summit, far enough that three other people on the traverse were still small figures picking their way across. The wind off the northeast face pressed against his left side in a steady, considered way, as though it was deciding something.</p>
+      <p>He stood there for longer than he should have.</p>
+      <p>His body was doing things without his permission. His hands had gone cold inside his gloves. His breathing had changed from the steady rhythm of the climb into something shallower and faster, which was wrong, which was fear, which he had told himself this wasn't. He looked at his hand. <em>Trust your feet.</em> He looked at the traverse. He looked at his hand again.</p>
+      <p>Then he started down into the couloir entrance and onto the face.</p>
+      <p>The first section was fine. The rock was solid — he had been told it would be and it was, proper limestone with clear edges, the kind of surface that told you where to put your hands. He moved slowly. He tested everything. His feet were good feet, his boots were broken in, the rubber found the rock the way it was supposed to. He breathed. He kept moving.</p>
+      <p>And then there was the shelf.</p>
+      <p>A smooth section of rock that angled outward, maybe five degrees, pointing toward the drop on the left. Both feet on it at once. The angle was small — five degrees was nothing, he stood on steeper rooftops for work — but the drop below those five degrees was a hundred metres and his body knew it and did not care about geometry. He stopped moving.</p>
+      <p>He stood completely still on a ledge on the side of a mountain and his legs were shaking slightly and he was aware, with a clarity that felt almost peaceful, that he was genuinely frightened for the first time in his adult life. Not the abstract fear of something bad that might happen. The specific, present fear of the body understanding its own smallness against a very large thing.</p>
+      <p>He looked at his hand one more time. Two words.</p>
+      <p>He moved his left foot six inches to a small edge he had already seen but hadn't committed to. He put his weight on it. He found the next handhold with his right hand. He moved his right foot. The shelf was behind him. He kept moving and he didn't stop again and four minutes later he was on the other side and there was rock under his hands and feet that was no longer exposed and his heart was going at a speed that seemed excessive but would, he knew, settle.</p>
+      <p>He reached the summit of Mytikas at 10:42.</p>
+      <p>It was a small flat area of pale limestone barely wide enough for six people. A metal survey stake. The Aegean to the east, pale and distant, hardly real. The other peaks of the Olympus massif below him on all sides — Skolio, Agios Antonios, Stefani — and below them the valleys and the roads and eventually, forty minutes north and invisible, the city where he lived and worked and had been telling himself this was fine.</p>
+      <p>He stood there and felt the wind and tried to locate what he had expected to feel. Triumph, maybe. Relief. The clean resolution of a thing accomplished. None of those were what arrived.</p>
+      <p>What arrived was a question.</p>
+      <p>There was a woman already on the summit when he got there — sitting on the highest point with her legs over the edge, eating an apple, wearing a red jacket so old the elbows had gone pale. She glanced at him when he came over the final step with the specific look of someone who has been here before and is comfortable sharing the space. Not welcoming exactly. Just untroubled.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">The woman</span>&ldquo;First time?&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Third attempt.&rdquo;</div>
+        <div class="dl"><span class="sp">The woman</span>&ldquo;Ah.&rdquo; She bit the apple and looked out at the Aegean and didn&rsquo;t say anything else about it, which was the right response. After a moment: &ldquo;What stopped you the first two?&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Weather. Then I told myself it was going to be weather.&rdquo;</div>
+        <div class="dl"><span class="sp">The woman</span>&ldquo;Yes.&rdquo; Like she recognised this. Like it was a very ordinary human thing. She offered him half the apple. He took it because you don&rsquo;t refuse an apple on a summit you have been avoiding for two years. It tasted like cold and altitude and something tart he couldn&rsquo;t name. &ldquo;Thessaloniki?&rdquo; she said.</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Yes.&rdquo;</div>
+        <div class="dl"><span class="sp">The woman</span>&ldquo;I come up here when I need to think.&rdquo; She was looking south now, toward Thessalia, toward the long flat plain that Greece became below the mountain. &ldquo;It&rsquo;s a good place for it. Everything gets small enough to see properly.&rdquo;</div>
+      </div>
+      <p>He stood on the top of Greece for twenty-two minutes. He looked at everything. He ate the apple. He tried to identify what the question was that had arrived when the triumph hadn't, and he couldn't quite get to it — it kept moving when he looked at it directly, the way some things do. He only knew it was there, and that it had something to do with the distance still in front of him rather than the distance behind.</p>
+      <div class="summit">
+        <span class="summit-tag">Mytikas &middot; 2,918m &middot; 10:42 AM</span>
+        <p>He didn&rsquo;t know yet what the question was. He knew it wasn&rsquo;t: <em>was this worth it?</em> It had obviously been worth it. He knew it wasn&rsquo;t: <em>what do I do now?</em> He already knew what he was going to do — go back down, go back to work, go back to Thessaloniki. The question was something underneath those. Something about the size of the world relative to the size of the life he was living in it. He didn&rsquo;t have words for it yet. The mountain had asked it and then gone quiet, the way mountains do, leaving him to carry it back down himself.</p>
+      </div>
+      <p>He started down at 11:06. The woman in the red jacket was still there, looking east, working through the rest of the apple with the contentment of someone with nowhere else to be. He never learned her name. He thought about her on the descent and on the drive back and, intermittently, for years afterward &mdash; the specific quality of ease she had up there, as if the summit was simply where she happened to be on a Tuesday in September. As if altitude were her natural condition. He wanted that. He wanted it in a way he didn't know how to articulate yet, which was fine. The wanting was enough to start with.</p>
+    </div>
+  </article>
+
+  <article class="ch" id="ch4">
+    <span class="ch-num">Chapter 4 &middot; Season 1</span>
+    <h2 class="ch-title">Back to the Ceiling &mdash; <em>And What He Does About It</em></h2>
+    <span class="ch-date">October &mdash; Thessaloniki</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>He came back from Olympus on a Wednesday and went back to work on Thursday. Three HVAC units in a new build in Panorama. The bracket on the second-floor unit kept pulling out of the plasterboard and he fixed it with a longer bolt and a better anchor and made a note in the job file and answered two calls from the client and drove home.</p>
+      <p>That evening he sat on his bed and felt the specific flatness that follows something you have been building toward for a long time. Not depression. Closer to the feeling after a very loud concert when the music stops — the sudden awareness of the shape of the silence. He had summited Mytikas. It had been hard and real and worth it. And now he was sitting on his bed in Thessaloniki looking at his boots on the floor and the question from the summit was still there, unresolved, like a word on the tip of the tongue that you can feel the shape of but can't quite reach.</p>
+      <p>He started reading.</p>
+      <p>Not casually — he had always read casually, a book on the nightstand for weeks, picked up and put down. This was different. He pulled Messner's autobiography from a pile at the bottom of his shelf, a book he had bought two years ago and skimmed, and he read it properly this time, from the beginning, with a pen in his hand marking things. Then he found Dick Bass's account of the Seven Summits online and read that. Then a climbing journal, then a forum, then another book. He was at it until two in the morning three nights running and Nikos, who kept odd hours anyway, noticed the light under John's door and said nothing because Nikos understood that some processes needed room.</p>
+      <p>By the following Thursday he had a notebook. Small, black, bought from the newsagent on the corner. Lists implied a seriousness about the future that John had always been wary of — a commitment to a version of things that might not hold, that the world might alter on you, leaving you holding a plan that no longer matched the territory. He had historically preferred to keep his intentions loose enough that failing them could feel like a choice. He had never bought a notebook for a plan before in his life.</p>
+      <p>He wrote the Seven Summits. Messner definition, not Bass — Carstensz Pyramid over Kosciuszko, the harder and more respected version of the list. He wrote the elevations. He wrote what he knew about the routes. He wrote approximate costs in a column on the right side of the page, knowing the numbers were wrong but wanting the shape of the thing in front of him. He looked at the shape for a long time.</p>
+      <p>Then he wrote 8,849 at the bottom. Everest. The top of the world, which was not just a peak on a list but the logical end of the sentence the mountain had started asking him on the summit three days ago. He underlined it. Then he underlined it again, pressing harder the second time, and put the pen down.</p>
+      <p>He sat with the notebook open on his lap and felt something settle in him that had been unsettled for longer than he could account for. Not excitement exactly. More like recognition. Like the feeling of turning a corner in a city you've been walking for an hour and suddenly knowing exactly where you are.</p>
+      <p>He found the gym on a Saturday.</p>
+      <p>Vertical Mind, on Egnatia Street, in a converted industrial building that still had the bones of whatever it had been before — high ceilings, concrete floors, the smell of chalk and effort and rubber. He stood outside for a moment looking at the hand-painted sign and a corkboard with used gear for sale and a laminated sheet showing the week's timetable. Then he went in.</p>
+      <p>The man behind the desk was short and deliberate, with the particular leanness of someone who had been spending their calories on something difficult for a long time. Sun-damage around the eyes. Hands that looked like tools. He handed John a harness and shoes without asking his experience level and pointed him at the beginner wall and said one thing before walking away:</p>
+      <p>&ldquo;The most important thing is not technique. It is learning to read rock. Anyone can be told how to move. Almost nobody learns to see.&rdquo;</p>
+      <p>John climbed the beginner wall. He fell off four times. The fifth time he made it to the top and rang the bell at the anchor and came back down and his forearms were burning and his fingers felt strange and he was already thinking about what he had done wrong on the third attempt.</p>
+      <p>He signed up for the Saturday course before he left. He drove home through the Saturday afternoon traffic of Thessaloniki thinking about a route on a wall in a gym, which was not a mountain, but was — he was already certain — the beginning of the road to one.</p>
+      <div class="think">
+        <span class="think-tag">That evening, notebook open again</span>
+        He looked at the list. Seven peaks. The distances involved — Africa, South America, Alaska, Nepal — had a quality of absurdity when laid out in a column in a small black notebook in a flat in Thessaloniki. He was an HVAC technician who had just fallen off a beginner climbing wall four times. He knew this. He kept looking at the list anyway. The absurdity of a thing had never once in his life been a reason not to do it.
+      </div>
+    </div>
+    <div class="cliff">
+      <span class="cliff-tag">End of Chapter 4</span>
+      He called his mother that evening because he called her every Sunday and it was Sunday and she asked if he was eating properly and he said yes and she said he didn't sound like himself and he said he was fine, just tired, the Olympus trip. She said: &ldquo;Did you summit?&rdquo; He said yes. There was a pause on the line, not long, and then she said: &ldquo;Good. Your father always said you would eventually.&rdquo; She said it the way she said things about his father now — factually, without weight, the way you learn to say things you have made your peace with. He said goodnight and sat for a while after he hung up, looking at the notebook, not reading it. Just looking.
+    </div>
+  </article>
+
+  <article class="ch" id="ch5">
+    <span class="ch-num">Chapter 5 &middot; Season 1</span>
+    <h2 class="ch-title">Vertical Mind &mdash; <em>The Education Begins</em></h2>
+    <span class="ch-date">October &mdash; November &middot; Thessaloniki</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>The Saturday course met at nine in a room that smelled of chalk and sweat and the specific synthetic rubber of climbing shoes, eight people arranged around a crash mat while Kostas stood at the front with his arms folded and waited for them to stop shuffling. He did not introduce himself. He did not explain what the course would cover. He looked at each of them in turn and then said:</p>
+      <p>&ldquo;You are all going to fall. The question is whether you fall well or badly. We start with falling.&rdquo;</p>
+      <p>John liked him immediately.</p>
+      <p>The October intake was eight people. A couple in matching technical jackets who had clearly bought all their gear in the same trip. A university student who kept checking his phone. A woman in her fifties who had the focused quiet of someone doing something they had waited too long to start. And John, who had a small notebook in his back pocket with a list in it that he had told nobody about.</p>
+      <p>Kostas taught with an economy that suggested he had given these instructions many times and had at some point decided that every extra word was a waste of everyone's time. He taught belaying first, then footwork — specifically the difference between a climber who climbs with their arms and a climber who climbs with their legs — then the fundamentals of reading a route before touching it. He corrected technique without praise and without criticism, only accuracy: <em>your hip is here, it should be here. Your weight is on your arms, put it on your feet. You're looking at your hands, look at the wall.</em></p>
+      <p>He said this last thing to John on the first Saturday. And the second Saturday. And the third.</p>
+      <p>On the fourth Saturday he said: &ldquo;Better. Now you're looking at where you need to go instead of where you are. This is the correct change.&rdquo; He walked away before John could respond, which was how John understood it was the closest Kostas got to enthusiasm.</p>
+      <p>He came twice a week through October and three times in November when the HVAC work slowed. His forearms went from burning after twenty minutes to burning after an hour, then longer. The colours on the wall — the tape marking routes from beginner to advanced — moved in the direction of difficult at a rate that satisfied him. He stayed after sessions until Kostas was locking up, working problems on the bouldering section, falling and trying again, falling and trying again. The gym had a regulars population in layers — beginners cycling in and out, intermediates more stable, and at the far end of the space, mostly on the overhang wall, the serious climbers who were a smaller quieter group and moved through their sessions with the contained intensity of people doing something that matters.</p>
+      <p>He watched them. Kostas had told him watching was part of it — reading movement before attempting it — and he was good at watching, had always been good at the kind of attention that doesn't announce itself. He learned things from the overhang wall that no instruction covered: the way a good climber's body organised itself differently around a difficult move, the quality of stillness before a crux, the way someone efficient could climb the same route as someone strong and make it look like a different activity entirely.</p>
+      <div class="beat">
+        <span class="beat-tag">A Tuesday in November, after the gym closed</span>
+        <p>Kostas sat on the mat beside him while John stretched and said, without preamble: &ldquo;You want something specific from this.&rdquo; Not a question. John said yes. Kostas said: &ldquo;Most people who come here want to not be afraid of heights. Or they want exercise. Or they want to meet someone.&rdquo; He looked at the wall. &ldquo;You want something from the mountains themselves.&rdquo; John said yes again and waited for the follow-up. It took a moment. &ldquo;That makes you more coachable and more dangerous at the same time. Both at once. It&rsquo;s always both at once.&rdquo; He stood up and walked away and turned the lights off in the section they were in, which was Kostas&rsquo;s way of ending a conversation.</p>
+      </div>
+      <p>John drove home that Tuesday thinking about <em>dangerous</em>. Not in the sense of reckless — Kostas didn't mean that. He meant: a person with a destination is harder to redirect than a person who is just moving. The destination could take you somewhere good. It could also take you somewhere that cost you things you hadn't accounted for.</p>
+      <p>He thought about this for exactly as long as it took to get home. Then he went inside and did forty minutes on the fingerboard he had mounted in his bedroom doorframe, and then he opened the notebook, and the list was still there, and he was still going to do it.</p>
+    </div>
+    <div class="cliff">
+      <span class="cliff-tag">End of Chapter 5</span>
+      It was on the fourth Saturday of November that he first noticed the woman on the overhang wall. He had been watching the serious climbers all month but this was different — different in the way that you can observe a room full of people and then suddenly one of them is the only person in it, and you don't know why, and the not-knowing-why is part of it. She was on the 6b route, halfway up, and she stopped and traversed sideways to a hold he hadn't seen from the ground and shook out her forearms for thirty seconds and then kept going. He watched her reach the top and come down and look at her hand where she'd chalked a small mark and make a note in a notebook she pulled from her bag. He felt, obscurely, that he recognised something. Not her — he was sure he'd never seen her before. Something in the way she moved, or the way she treated the wall, or the notebook, or all of it together. He didn't say anything. He went back to his own route. But before he left he looked at the overhang wall one more time, and she was still there, and he drove home thinking about something he couldn't quite name.
+    </div>
+  </article>
+
+
+  <article class="ch" id="ch6">
+    <span class="ch-num">Chapter 6 &middot; Season 1</span>
+    <h2 class="ch-title">Someone Who Already <em>Knows</em></h2>
+    <span class="ch-date">Late November &mdash; Vertical Mind</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>Her name was Elena and she had been climbing since she was sixteen and she had, he would understand later, already taken his measure before he said a word to her.</p>
+      <p>He arrived early on the fifth Saturday and she was already on the beginner wall doing footwork drills, which made no sense to him because she was clearly well past the stage where beginner walls had anything to offer. He watched her for a minute from across the room before he crossed to the warm-up section, and when he passed close enough he asked — not to start something, just because he genuinely wanted to know — why she was on the beginner wall.</p>
+      <p>She didn't look down. She was placing her feet with a precision that looked almost surgical, one at a time, full attention on each placement.</p>
+      <p>&ldquo;Footwork is always below your level,&rdquo; she said. &ldquo;That's what makes it worth going back to.&rdquo;</p>
+      <p>He thought about this during his warm-up and kept thinking about it on the main wall and by the time he came down from his third route he had decided it was one of the more useful things anyone had said to him in years. He went back and told her so. She was on the 6b overhang by then, halfway up, and she was doing the thing he had watched the previous Saturday — the traverse sideways to a rest hold he couldn't see from the ground. She reached it, shook out her forearms, and kept going.</p>
+      <p>When she came down he was still there.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">John</span>&ldquo;I still can&rsquo;t see that hold from here.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;It&rsquo;s not obvious from the ground. You have to be looking for it before you need it.&rdquo; She was chalking her hands, not really looking at him. &ldquo;You&rsquo;re on Kostas&rsquo;s Saturday course.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Five weeks.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Your footwork is better than most people at five weeks.&rdquo; She said it like she was reading off a data point. Not warm. Not cold. Just accurate. &ldquo;You still look at your hands too much.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Kostas says the same thing.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Kostas is right.&rdquo; She turned back to the wall and studied the next section and he understood that the conversation was over.</div>
+      </div>
+      <p>He went back to his own routes. But he was aware of her in the peripheral way you are aware of something you are pretending not to watch. He noticed that she moved through difficulty the way very few people moved through anything — without excess. No wasted motion. No posturing. When she fell she fell cleanly, looked at the section she'd fallen off, and tried again. When she succeeded she didn't celebrate. She came down and made a note in the small notebook she kept in her chalk bag and went back to the beginning of the route.</p>
+      <p>He learned her name from Kostas at the end of the session, which meant Kostas had noticed him noticing, which meant he had been less subtle than he thought. Elena Stavros. Twenty-two. Structural engineering master's at the Aristotle University. Had been climbing since her father took her to a wall when she was sixteen. Kostas said all of this without inflection, reporting facts, and then said: &ldquo;She's serious. About the climbing and about everything else.&rdquo; John said he had gathered that. Kostas said: &ldquo;No, I don't think you have yet.&rdquo; And went to lock the equipment room.</p>
+      <div class="think">
+        <span class="think-tag">Driving home</span>
+        He thought about what Kostas meant. He thought about the way she had said <em>Kostas is right</em> — not <em>I agree</em>, not <em>that&rsquo;s true</em>, but the shorter and more certain version. He thought about the notebook in the chalk bag. He thought about the footwork drills on the beginner wall, the return to basics as a form of discipline rather than a regression. He thought about how she had known he was on Kostas&rsquo;s course without being introduced, which meant she had already been paying attention. He drove past his exit and had to double back.
+      </div>
+    </div>
+  </article>
+
+  <article class="ch" id="ch7">
+    <span class="ch-num">Chapter 7 &middot; Season 1</span>
+    <h2 class="ch-title">How to Fall <em>Correctly</em></h2>
+    <span class="ch-date">December &mdash; Thessaloniki</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>Kostas taught him to fall in December, and it was the hardest thing he learned all year.</p>
+      <p>Not technically hard. The mechanics were simple enough: push slightly off the wall at the moment of release so the rope catches cleanly, keep the feet up, let the harness do what it was built for. The hard part was the instinct. The instinct was ancient and completely convinced of itself — it said <em>grip, hold on, do not let go</em> — and overwriting it required the kind of repetition that goes below the level of thought, down into the nervous system, where the real decisions about survival get made before the brain is consulted.</p>
+      <p>&ldquo;You are training your body to trust a system it cannot see,&rdquo; Kostas said, watching John fall badly for the sixth time in a row. &ldquo;The rope holds. The belay holds. The system works. But your body doesn't believe in systems it can't feel with its hands. So you fall a hundred times until your body believes it.&rdquo;</p>
+      <p>&ldquo;Is this a metaphor for something?&rdquo; John said, from below, rubbing his palms.</p>
+      <p>&ldquo;It is a technique,&rdquo; Kostas said. &ldquo;Fall again.&rdquo;</p>
+      <p>Elena watched one of the fall sessions from the other side of the gym. She didn't say anything during it — she was on her own routes, minding her own process — but afterward, when John came down for the last time and was breathing hard and chalking his hands, she paused beside him without quite stopping and said: &ldquo;Better. You stopped fighting it at the end.&rdquo; She kept walking. He watched her go and thought: she was watching while working, which meant she had divided her attention between her own climbing and his falling without letting either suffer. He filed this away.</p>
+      <p>He asked her to dinner that week. Not that evening — he had learned enough in five weeks of watching her to know that the car park on a Tuesday after a training session, with both of them cold and tired and smelling of chalk, was not the moment. He waited for the Saturday session and asked her afterward in the entrance, while they were putting their shoes back in their bags, in a tone he worked hard to keep ordinary.</p>
+      <p>&ldquo;Sure,&rdquo; she said. Then, before he could say anything: &ldquo;I want to tell you something first. I'm serious about climbing. I do it a lot and it takes time and I'm not going to stop doing it for anyone. If that's going to be a problem it's better you know that now.&rdquo; She said it the way you say something you have said before, or at least thought through before, carefully and without aggression, as a fact about herself that was non-negotiable. &ldquo;Thursday?&rdquo;</p>
+      <p>&ldquo;Thursday,&rdquo; he said.</p>
+      <p>He drove home and thought about the way she had said it — the forward placement of the information, the lack of apology, the implicit assumption that he might have a problem with it. He didn't. It wasn't going to be a problem. He believed this completely. What he didn't know yet — couldn't have known — was the specific irony waiting for him: that he was standing on the threshold of becoming someone who would be exactly as difficult to accommodate as she was warning him she might be. He said this to no one. He made a note of the restaurant he wanted to take her to and went to bed.</p>
+      <div class="warm">
+        <span class="warm-tag">Thursday dinner, a taverna near the university</span>
+        The owner knew her order, which told him she came here often and alone and didn't always have the energy to decide things. They ate and she asked what he was reading and he said mountaineering books mostly and she nodded as if this confirmed something. He asked what she was studying and she described the torsional resistance of Byzantine dome structures under lateral loading with the focus of someone who found the problem genuinely beautiful. He listened and watched her hands move when she described a structural concept — not dramatic, just precise, tracing shapes in the air — and thought: she is someone for whom the world divides cleanly into what is well-built and what is not. He could see why climbing made sense to her. He could see why he made sense to her, a little. He was not sure yet what she made sense to in him, but he was paying attention.
+      </div>
+      <div class="dlg">
+        <div class="dl"><span class="sp">John</span>&ldquo;How far have you climbed? Outside a gym, I mean.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Meteora twice. Kalymnos last summer. The crags above the city in spring and autumn.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Mountains?&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Olympus. Mytikas. A few times.&rdquo; She said it without display. &ldquo;You just did it for the first time.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;How did you know?&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Kostas mentioned it. Also you have the look of someone who recently answered a question they&rsquo;d been avoiding.&rdquo;</div>
+      </div>
+      <p>He walked her home because her building was forty minutes from the restaurant and it was cold and she didn't object. They walked mostly without talking, which should have been uncomfortable and wasn't. At the door she said goodnight in the final way of someone who means it and he walked back to his car through the December streets of Thessaloniki thinking about the phrase she'd used: <em>the look of someone who recently answered a question they'd been avoiding.</em> He thought: she already knew the answer to the question I just asked her. She knew it before I asked. He found this unsettling and interesting in roughly equal parts.</p>
+    </div>
+  </article>
+
+  <article class="ch" id="ch8">
+    <span class="ch-num">Chapter 8 &middot; Season 1</span>
+    <h2 class="ch-title">Ice, and What It <em>Teaches</em></h2>
+    <span class="ch-date">January &mdash; Vermio Mountain</span>
+    <div class="ch-rule"></div>
+    <div class="alt-stamp">Vermio &middot; Frozen waterfall &middot; Western Macedonia &middot; 2 hours from Thessaloniki</div>
+    <div class="prose">
+      <p>Kostas announced the Vermio weekend in the second week of January, which was the coldest January John could remember, the kind of cold that came off the Thermaic Gulf and found every gap in whatever you were wearing. A frozen waterfall in the hills above Naoussa, two hours west. Ice climbing. Eight spots. John signed up without looking at the cost.</p>
+      <p>Elena was going too, she told him at the gym the following Tuesday. Not as part of the beginner group — she was past that — but to work on her own technique on the harder line. She said this as information, not as an invitation. He took it as both.</p>
+      <p>Ice climbing was not like rock climbing. He had expected the transition to feel more continuous — same body, same principles, different surface. What he found instead was that ice was its own language entirely. On rock the holds existed already and your job was to read them; on ice there were no holds, you made them, each swing of the axe a small act of creation that either held your weight or didn't. The crampon front-points bit into the ice and you stood on them and they either bit or they didn't and the quality of the bite depended on the angle of the kick and the quality of the ice and whether you had read the ice correctly beforehand, and reading ice was a completely different skill from reading rock and he had none of it.</p>
+      <p>He fell off the waterfall four times on Saturday. The rope held all four times and he came off cleanly, the way Kostas had been training him, and each time he came back to the ice he tried something different. The fourth fall was off a section three metres below the first anchor that had a sequence problem he couldn't solve — front-pointing straight up required his heels to drop and his heels dropping was pulling his front-points out and the front-points pulling out was causing the fall. He tried three different body positions and fell three different ways.</p>
+      <p>Elena was on the harder line to his left, working on something in her own axe swing. He watched her between his own attempts — not instead of climbing, alongside it. She tried the same difficult section four times and each attempt was different from the last in a specific and intentional way: she was running an experiment, not repeating an error. On the fourth attempt something in her shoulder position changed and the swing landed clean and stuck, and she moved through it and kept going, and he saw it happen, the exact moment the experiment produced a result.</p>
+      <p>On his fifth attempt on his own section he changed his hip angle. It was a small change, barely visible from outside, based on something he had absorbed watching her without knowing he had absorbed it. The front-points held. He made the anchor. He clipped in and looked down at the valley and the snow and the other climbers small below him and felt the particular brightness of a thing that took five attempts to get.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena, when he came down</span>&ldquo;Hip position.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Yes.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;You watched me solve mine and applied it.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I didn&rsquo;t realise I was doing it.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;That&rsquo;s when it works best.&rdquo; She looked up at the waterfall, calculating something. &ldquo;Do it again. Same sequence. Make sure it wasn&rsquo;t a fluke.&rdquo;</div>
+      </div>
+      <p>It wasn't a fluke.</p>
+      <p>That night in the hut: eight people, a table, a bottle of tsipouro that went around twice, the mountain dark outside the small windows. Kostas asked each of them why they started climbing. The stories were ordinary in the way that the real versions of important things usually are — a friend who climbed, a fear of heights that became a curiosity, a bet. When it came to John he said: &ldquo;I summited Olympus in September and it opened something I hadn't expected. I'm trying to find out what.&rdquo; Several people nodded. Elena, at the far end of the table, looked at him with an expression he was learning to read — not the nodding of recognition, something quieter and more particular. The look of someone filing something away.</p>
+      <p>Later, when the table had thinned and it was just the two of them and the last of the tsipouro:</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;What did it open?&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I don&rsquo;t know yet. Something about the size of things. The size of the world versus the size of the life I&rsquo;ve been living in it.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;That&rsquo;s an honest answer.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;It&rsquo;s the only one I have.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Most people would give you a tidier one.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Most people would have figured it out by now.&rdquo;</div>
+      </div>
+      <p>She looked at him for a moment. Not studying him — she had done that already. Something more like acknowledgment. Then she poured the last of the tsipouro into both their glasses and they drank and the fire in the corner of the hut settled and outside the mountain was dark and silent and completely unbothered by any of this.</p>
+    </div>
+    <div class="cliff">
+      <span class="cliff-tag">End of Chapter 8</span>
+      He drove her back to Thessaloniki on Sunday because her car's heating had given up in October and she hadn't had it fixed yet, which he suspected was less about the money and more about not quite getting around to it, which was the first thing he had noticed about her that was imperfect and which made her more real to him in a way he hadn't anticipated needing. She fell asleep an hour outside the city with her head against the window and her climbing shoes on his dashboard where she had put them to dry, and he drove through the Macedonian plain in the January dark thinking about ice and hip angles and the specific quality of a person who was asleep in your car and didn't feel like an imposition at all.
+    </div>
+  </article>
+
+  <article class="ch" id="ch9">
+    <span class="ch-num">Chapter 9 &middot; Season 1</span>
+    <h2 class="ch-title">Stone Towers and <em>Suspended Air</em></h2>
+    <span class="ch-date">February &mdash; Meteora, Thessalia</span>
+    <div class="ch-rule"></div>
+    <div class="alt-stamp">Meteora &middot; Conglomerate pillars &middot; 300&ndash;400m above the Plain of Thessaly</div>
+    <div class="prose">
+      <p>She said yes to Meteora without making a thing of it. He had asked on a Wednesday at the gym, casually, because he had been thinking about asking for two weeks and had decided that the longer he thought about it the less casual it would sound. She said: &ldquo;I know a 5c multi-pitch on Doupiani that's good for where you are. Saturday?&rdquo; He said Saturday. They drove four hours west the following Saturday morning with her guidebook and a rack she lent him because his was not yet complete.</p>
+      <p>Meteora. The word means suspended in air and the naming was done by someone who understood that the point of a thing is sometimes not its appearance but the feeling it puts in you. The pillars rose out of the plain — conglomerate spires, hundreds of metres of compressed river pebble and sandstone standing where a river once was, topped by monasteries built by monks who had apparently decided that proximity to God required proximity to falling. He stood at the base of the first approach and looked up and felt something in his chest shift sideways.</p>
+      <p>&ldquo;First time?&rdquo; Elena said, watching him look.</p>
+      <p>&ldquo;Yes.&rdquo;</p>
+      <p>&ldquo;It does that.&rdquo; She was already sorting the gear from the guidebook, checking the rack against the route description, completely businesslike. &ldquo;It keeps doing it, actually. I've been here twice and it still does it.&rdquo; She said this last part quietly, almost to herself, and he understood it as a rare small disclosure — that she was not immune to the same thing he was feeling, just more practised at carrying it.</p>
+      <p>She led the whole route. He seconded, following her placements up 5c limestone on a rock that felt completely different from anything in the gym — no coloured tape, no guaranteed holds, just the rock itself offering what it offered and withholding what it withheld. He had to read it himself for the first time. He got it wrong three times on the first pitch and right on the fourth try, each time a small lesson in the difference between what he thought he saw from below and what the rock actually was when he put his weight on it.</p>
+      <p>On the second pitch he stopped.</p>
+      <p>Not from the climb — the route was within him. He stopped because the view below him was doing something to his chest that the climb hadn't warned him about. The plain of Thessaly, flat and brown in the February light, stretching south toward the horizon with the mountains of central Greece visible in the distance. The monastery of the Great Meteoron on its pillar to the north, enormous and improbable and somehow tender. The sky a specific pale winter blue. Everything below him small and arranged and quiet in the way the world only looked from altitude.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena, from the anchor above</span>&ldquo;You okay?&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Yes. Just &mdash;&rdquo; He looked at the plain. &ldquo;I&rsquo;m okay.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Take the time. There&rsquo;s nobody behind you.&rdquo;</div>
+      </div>
+      <p>He took the time. He stood on a ledge halfway up a rock pillar in Thessalia and looked at the world below and felt the thing from Mytikas — the question, the opening, the sense of the distance still in front of him — but louder now, more insistent, no longer a whisper. He thought: I want more of this. He thought: I want a lot more of this. He thought: I want this in a way that is going to be inconvenient for everyone including me.</p>
+      <p>He kept climbing.</p>
+      <p>At the top she was already at the anchor, looking south, the rope coiled in her lap. They ate lunch up there — bread and cheese she had packed, which he hadn't thought to do, another small disclosure, that she planned ahead in ways that didn't announce themselves. The plain below. The other pillars with their improbable cargo of monasteries. The cold February air.</p>
+      <p>He looked at her sitting there and felt something he recognised but had no name for yet. Not desire exactly — or not only. More like: this person is already inside my idea of what this life should contain. Which was a large thought for a lunch break halfway up a rock pillar in February, and he put it away carefully, the way you put away something fragile you're not ready to use yet.</p>
+    </div>
+    <div class="cliff">
+      <span class="cliff-tag">End of Chapter 9</span>
+      She fell asleep again on the drive back. Same position — head against the window, shoes on his dashboard, coat pulled up to her chin. He drove through the dark Macedonian plain watching the road and occasionally the window and thought about the view from the second pitch and thought about the notebook and thought about her and found that these thoughts, which by rights should have been competing, were not. They occupied the same space without friction. He wasn't sure yet what that meant. He was fairly sure it meant something.
+    </div>
+  </article>
+
+  <article class="ch" id="ch10">
+    <span class="ch-num">Chapter 10 &middot; Season 1</span>
+    <h2 class="ch-title">The List &mdash; <em>Said Out Loud</em></h2>
+    <span class="ch-date">March &mdash; Thessaloniki</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>He told her in March over dinner at her flat.</p>
+      <p>He had been planning the moment for weeks — turning over different versions of the approach, different framings, different amounts of context to include. He had the instinct, which he had identified and was not proud of, to soften it. To say <em>I want to do more serious climbing</em> rather than <em>I want to climb Everest</em>. To present the destination without the full itinerary, let her see the ambition in stages rather than all at once, give her time to adjust to each step before showing her the next one.</p>
+      <p>He recognised this instinct as a kind of dishonesty. It was the same instinct that had made him look at the weather on the second Olympus attempt and decide it was going to rain when it wasn't. The instinct to make things safer by not quite looking at them directly.</p>
+      <p>So he looked directly.</p>
+      <p>&ldquo;I want to climb the Seven Summits. The Messner definition — all seven. Starting this summer with a trip to the Alps and building from there. The end point is Everest.&rdquo;</p>
+      <p>She set her fork down. Not dramatically — she set it down the way you set something down when you need both hands free to think properly. She looked at him with the look he was learning: not the diagnostic one, not the filing-away one. This was different. This was the look of someone who has received information they were already carrying a version of and is now placing the two versions next to each other to see how they align.</p>
+      <p>She said nothing for a long time. He waited. He had learned that her silences were not empty.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Seven Summits meaning Carstensz, not Kosciuszko.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Yes.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Timeline.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Years. Probably eight if the early expeditions go well. The Alps first, then Africa, the Americas, then altitude work in Nepal before anything above 8,000 metres.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;You&rsquo;ve been planning this since October.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;September. Since the summit.&rdquo;</div>
+      </div>
+      <p>She picked up her fork and ate a bite of food and he watched her process something he couldn't see. He felt the table between them as a physical thing in a way he hadn't before.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;You understand that people die doing this.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Yes.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Not occasionally. Regularly. The mountains you&rsquo;re describing have real death rates that don&rsquo;t care about preparation.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I know.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;And you&rsquo;ve decided to do it anyway.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Yes.&rdquo;</div>
+      </div>
+      <p>She looked at him. He looked back. He wanted badly to say something that would make this easier and he had nothing that would make it easier that wasn't also a lie, so he said nothing.</p>
+      <p>When she spoke again her voice had changed slightly — not softer, but a degree more careful, the way you become careful with something you've decided matters.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;I&rsquo;m not going to tell you not to. That&rsquo;s not my place and I wouldn&rsquo;t if it was. But I need to say this once so it exists between us: I see what this is. The mountains will be the centre. Everything else orbits them. I&rsquo;ve watched it happen to people and I know what it looks like and I can see it already in you.&rdquo; A pause. &ldquo;I&rsquo;m not saying this as a complaint. I&rsquo;m saying it because I don&rsquo;t want to be someone who finds out three years from now that you were always going to be this and I just hadn&rsquo;t understood it yet.&rdquo;</div>
+      </div>
+      <p>He thought about denying it. He thought: <em>the mountains aren't the centre, you don't know that yet.</em> But even as he formed the sentence he could feel it was wrong, could feel the dishonesty of it in his chest the same way he had felt the dishonesty of the second Olympus weather excuse. The mountains were going to be the centre. He had known it since the summit in September. He had been arranging everything since then — the notebook, the gym, the list — around that central fact.</p>
+      <p>&ldquo;You're right,&rdquo; he said.</p>
+      <p>She nodded. One nod. Confirming receipt.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">John</span>&ldquo;Is that a problem?&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;I don&rsquo;t know yet. Ask me again in a year.&rdquo;</div>
+      </div>
+      <p>They finished dinner. They washed the dishes. He drove home through the March city and felt the specific uneasiness of someone who has told the truth and found that it didn't resolve anything, that the truth was not the end of the conversation but the real beginning of it.</p>
+      <div class="think">
+        <span class="think-tag">Walking up to his flat</span>
+        He thought about what she hadn&rsquo;t said. She hadn&rsquo;t said she would leave. She hadn&rsquo;t said she couldn&rsquo;t handle it. She hadn&rsquo;t said she was already half-out. She had said: I see it. I know what it is. I&rsquo;m not pretending otherwise. He thought: that is either the foundation of something real or a way of keeping one foot out the door, and he didn&rsquo;t know which yet, and the not-knowing had a weight to it that he carried up the stairs and into the flat and to bed with him, where it kept him company for most of the night.
+      </div>
+    </div>
+  </article>
+
+  <article class="ch" id="ch11">
+    <span class="ch-num">Chapter 11 &middot; Season 1</span>
+    <h2 class="ch-title">Spring Training and What <em>It Builds</em></h2>
+    <span class="ch-date">March &mdash; May &middot; Thessaloniki</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>Spring came and the training changed.</p>
+      <p>Not in kind — he had been coming to the gym five days a week since January — but in quality. Something had shifted after the March dinner, some internal permission granted or obstacle removed, and he stopped half-measures. Up before five three mornings a week for loaded pack walks in the hills above Thessaloniki, the city lights below and the smell of wet stone and the specific loneliness of exercise that nobody is watching you do. The fingerboard in his bedroom doorframe for thirty minutes before work. Runs in the evening at a pace that was slower than he wanted and more sustainable, the kind of pace you needed to hold for hours not minutes.</p>
+      <p>Kostas noticed and moved him to the advanced group without comment, which was the highest form of acknowledgment Kostas offered.</p>
+      <p>Elena trained alongside him on many sessions, not following his programme but running parallel to it — she was preparing for a trip to Kalymnos in June with two university friends, working on sport climbing technique, specific hard moves rather than endurance. Watching her train was useful and occasionally difficult in the way that watching someone do a thing better than you do it is useful and difficult at the same time. She was not trying to make him feel less capable. She didn't think about it in those terms. She was simply doing her own work, and her own work happened to be more precise and efficient than his, and this was a fact he either made peace with or didn't.</p>
+      <p>He made peace with it. Mostly.</p>
+      <div class="beat">
+        <span class="beat-tag">An April evening, crash mat, after training</span>
+        <p>They were sitting against the bouldering wall, both too tired to move with any efficiency. His forearms were done. Her notebook was open on her knee. She asked without looking up: &ldquo;Show me what you have.&rdquo; He got the notebook from his bag and opened it and handed it to her. She read through it without touching the pages, reading with her eyes only, the way she read everything — carefully and with full attention. The list, the elevations, the routes, the rough cost estimates. The 8,849 at the bottom with the two underlines. She read it for a long time. Then she handed it back and said: &ldquo;The acclimatisation schedule for the high-altitude peaks is wrong. You&rsquo;ve underestimated the time above 6,000 metres before you can function.&rdquo; He said he knew, it was a placeholder. She said: &ldquo;Don&rsquo;t let it stay a placeholder. Bad numbers become assumptions.&rdquo; He said he wouldn&rsquo;t. She went back to her own notebook. He sat there holding his and thought: she took it seriously. She didn&rsquo;t smile at it or be moved by it or treat it as a dream. She read it like a plan and found the error. He was more grateful for that than he knew how to say.</p>
+      </div>
+      <p>His mother called in May, on the Sunday he had missed calling her the previous two weeks because the training had eaten the weekends. She did not reproach him for the missed calls. She asked if he was eating and he said yes and she said he sounded different and he said he was fine and she said: &ldquo;I know you're fine. Different isn't fine or not fine. What's happening?&rdquo;</p>
+      <p>He told her. Not everything — not the notebook, not the number at the bottom — but the shape of it. The gym, the plan, the Alps this summer. His mother listened without interrupting, which was how he knew she was giving it serious consideration rather than waiting for her turn to speak.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">His mother</span>&ldquo;And the girl?&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;What girl.&rdquo;</div>
+        <div class="dl"><span class="sp">His mother</span>&ldquo;Nikos mentioned you&rsquo;ve been bringing someone to the gym.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;We train in the same place. That&rsquo;s not the same as bringing her.&rdquo;</div>
+        <div class="dl"><span class="sp">His mother</span>&ldquo;Mm.&rdquo; She let that sit. &ldquo;Bring her to Sunday dinner before you go to the Alps. I want to meet her.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;It&rsquo;s not—&rdquo;</div>
+        <div class="dl"><span class="sp">His mother</span>&ldquo;I&rsquo;m not asking because it&rsquo;s formal. I&rsquo;m asking because I want to know who has your attention when you&rsquo;re not somewhere I can see you.&rdquo;</div>
+      </div>
+      <p>He hung up and sat for a while. <em>Who has your attention.</em> His mother never said the thing she meant; she said the thing beside it, which was always more accurate.</p>
+      <p>He asked Elena to Sunday dinner at his mother's in June. He asked in the way he had learned to ask her things — directly, without preamble, taking responsibility for the ask rather than burying it in context. She said: &ldquo;Yes. What time and what do I bring?&rdquo; Which was how she agreed to things she had already decided about.</p>
+      <p>His mother made too much food and asked Elena about her thesis and then talked with her about Byzantine load-bearing structures for forty minutes while John cleared the plates, and when he came back to the table his mother caught his eye over Elena's shoulder with a look he had not seen before — not approval exactly, something more complicated. The look of a woman who had been worrying about something and has had the worry replaced by a different worry, better and harder at the same time.</p>
+    </div>
+    <div class="cliff">
+      <span class="cliff-tag">End of Chapter 11</span>
+      On the drive back Elena said: &ldquo;Your mother asked me what I thought about the Alps.&rdquo; He looked at the road. &ldquo;What did you say?&rdquo; &ldquo;I said you were prepared and the route was not beyond your current level.&rdquo; A pause. &ldquo;She asked if I was worried.&rdquo; He waited. &ldquo;I said that worried wasn&rsquo;t the right word. That I understood what it was and what it wasn&rsquo;t.&rdquo; He drove and thought about what she meant by that. He thought about it for most of the rest of the drive and didn&rsquo;t ask, because asking would have meant she had to say it out loud and he was not certain either of them was ready for that yet.
+    </div>
+  </article>
+
+  <article class="ch" id="ch12">
+    <span class="ch-num">Chapter 12 &middot; Season 1</span>
+    <h2 class="ch-title">What You Don&rsquo;t Tell <em>the People You Love</em></h2>
+    <span class="ch-date">June &mdash; Thessaloniki</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>He had a bank account she didn't know about. He had named it <em>mountains</em> in the banking app and had been putting money into it since October — the months accumulating, the number growing, the plan becoming financial as well as physical. He hadn't hidden it. He also hadn't mentioned it, which he was coming to understand were not the same thing.</p>
+      <p>She found it on a Wednesday when his laptop was open on the kitchen counter and she sat down to look something up for her thesis and the banking dashboard was sitting there with the account labelled in plain letters. She read it. She closed the laptop. She made her tea and sat at the kitchen table and when he came in from the shower she was looking out the window at the street.</p>
+      <p>He knew immediately. He could tell from the quality of her stillness, which was different from her normal stillness — that was concentrated, pointed inward. This was a stillness pointing outward, at something.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;The bank account.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Yes.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;I don&rsquo;t need to know the number. I&rsquo;m not asking about the number.&rdquo; She turned from the window. &ldquo;I need you to understand that I don&rsquo;t want to be someone who pieces your life together from what I happen to see. I need to be someone you tell things to. In advance. Not after.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I told you about the plan. You know about the plan.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;I know the outline. You told me in March. But you&rsquo;ve been building this since September and there&rsquo;s a whole version of it — detailed, costed, real — that you&rsquo;ve been carrying privately and I find it by accident in your banking app.&rdquo; Her voice was very level. It was the voice she used when she had decided to be precise rather than reactive. &ldquo;I&rsquo;m not angry about the money. I&rsquo;m telling you that that kind of keeping-to-yourself is how I end up feeling like a guest in your life instead of someone who&rsquo;s in it.&rdquo;</div>
+      </div>
+      <p>He sat down. He thought about defending himself and found he couldn't locate a defence that held. She was right. He had been carrying the full version of the plan — the spreadsheet, the account, the gear progression, the detailed route notes accumulating in a folder on his laptop — as a private thing, not because he was hiding it but because the private carrying of it had been how he had built it, and he had not thought about what it communicated to be built privately.</p>
+      <p>&ldquo;I'll show you,&rdquo; he said. &ldquo;All of it.&rdquo;</p>
+      <p>&ldquo;You don't have to show me all of it,&rdquo; she said. &ldquo;I'm not asking for full access to your plans. I'm asking to be told the real version of things, not the version you decide I can handle.&rdquo;</p>
+      <p>That one hit. He felt it in the way you feel an accurate thing — not like an accusation, like a door opening onto something you had been facing away from. He had been deciding what she could handle. He had been managing the information. And the managing had been a form of not-trusting, which was a form of keeping distance, which was the exact thing he had been telling himself he wasn't doing.</p>
+      <p>He showed her the spreadsheet. The full one, with all the columns — peaks, timelines, cost estimates, gear list by expedition, the acclimatisation schedule she had already told him was wrong, the account balance. She read it without comment for several minutes. He watched her face and could not read it.</p>
+      <p>When she looked up she said: &ldquo;The acclimatisation schedule is still wrong.&rdquo;</p>
+      <p>And then, more quietly: &ldquo;This is serious.&rdquo;</p>
+      <p>&ldquo;Yes.&rdquo;</p>
+      <p>&ldquo;You were always going to do this.&rdquo;</p>
+      <p>&ldquo;Yes.&rdquo;</p>
+      <p>She closed the laptop and handed it back and looked at him for a moment and then looked out the window again. He waited. Outside a tram went past in the afternoon light.</p>
+      <p>&ldquo;Thank you for showing me,&rdquo; she said finally. &ldquo;Don't make me find things by accident again.&rdquo;</p>
+      <div class="warm">
+        <span class="warm-tag">June, after the conversation</span>
+        Something changed in June. Not dramatically — there was no declaration, no named shift. But the quality of the time between them changed in the way that time changes when a thing that was half-hidden has been brought into the light and found bearable. She knew everything now. He had stopped managing what she saw. The specific exhaustion of partial disclosure lifted and in its place was something simpler: two people in the same city in summer, training hard, eating together most evenings, going to sleep in the same place more often than not, neither of them saying the word for what this was because the word felt like a weight neither of them was ready to pick up yet.
+      </div>
+    </div>
+  </article>
+
+  <article class="ch" id="ch13">
+    <span class="ch-num">Chapter 13 &middot; Season 1</span>
+    <h2 class="ch-title">April in the Hills &mdash; <em>The First Real Rock</em></h2>
+    <span class="ch-date">April &mdash; Limestone crags above Thessaloniki</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>Kostas took the advanced group to the limestone crags above the city on a Saturday in April. An hour's drive north, then a forty-minute approach through scrub pine, then rock: proper outdoor limestone in the warm spring air, grey and pocketed, nothing like the plastic of the gym.</p>
+      <p>John had been climbing for six months. Six months of the gym, of Vermio, of Meteora. He knew technique in the way you know something you have practised but not yet tested against the real conditions. What he found on the limestone was that the gym had given him the vocabulary and the rock was an entirely different language using the same letters. The holds were real but they didn't announce themselves. They were hidden in the texture of the rock itself, and finding them required the reading Kostas had talked about from the beginning — not just reading with the eyes, but reading with the fingertips, understanding what a limestone surface was telling you about where the friction was.</p>
+      <p>Elena was there. She had come on the advanced group trip three times before and knew the crags. She moved through the first route — a four-pitch 5c — with the fluid absence of drama that characterised everything she did outside: not showboating, not cautious, simply present, reading the rock and responding to it. He climbed the same route an hour after her and found evidence of her passage in the small decisions she had made: a rest position she had created by the way she had stood on a sloping ledge, a traverse that was not in the guidebook but which she had used and which he could see clearly was better than the direct line.</p>
+      <p>On the third pitch he stopped to rest at a stance and looked north. The city was visible in the distance, grey and white in the spring haze, the Thermaic Gulf beyond it flat and pale. He was higher than he had been in six months — not much by any real alpine standard, maybe 300 metres above the valley floor — but high enough that the city had become a texture rather than a collection of specific places. High enough that he was outside it. He felt the thing from Meteora again, from Mytikas, the thing that was becoming familiar enough now that he could name it: the feeling of being in the right place relative to everything else. Of having climbed into the correct proportion.</p>
+      <p>On the descent he fell into step beside Elena on the path down through the pines.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">John</span>&ldquo;That traverse on the third pitch.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;I know. The direct line is harder and slower.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I saw where you&rsquo;d stood. On the sloper.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Yes.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;How do you see those?&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;You stop looking for holds and start looking for the route. The route isn&rsquo;t the holds. The holds are evidence of the route.&rdquo; She stepped over a root in the path without looking down at it. &ldquo;Kostas has been saying this.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;He has. I understand it better after watching you.&rdquo;</div>
+      </div>
+      <p>She looked at him sideways at that — not the diagnostic look, not the filing-away look. Something more unguarded, quickly recovered. He stored it. He was getting a catalogue of her expressions and this one was the rarest: the look of someone who has been seen more clearly than they expected to be and doesn't quite know what to do with it.</p>
+      <p>At the cars in the afternoon light, Kostas looked at John with the particular assessment he usually kept to himself and said: &ldquo;You're not the same climber who came in October. You know that.&rdquo;</p>
+      <p>&ldquo;Yes.&rdquo;</p>
+      <p>&ldquo;Good. Know it without letting it make you careless. The two things always come together and the carelessness is the dangerous part.&rdquo;</p>
+      <p>He drove back to the city in the late afternoon beside Elena, who was looking out the window at the hills rolling back toward the plain. She had the notebook out and was writing something, the small handwriting he couldn't read from the side. He didn't ask what she was writing. Some things didn't need to be asked about. He drove and the hills went past and he thought about the route and the traverse and the city small in the distance and the Alps in two months and the notebook in his bag with the list in it and the 8,849 at the bottom, and he felt — for the first time in his adult life — exactly where he was. He felt it the way you feel a place you have been trying to get to and have just arrived at. The feeling of: <em>this. Here. This is the direction.</em></p>
+    </div>
+    <div class="cliff">
+      <span class="cliff-tag">End of Chapter 13</span>
+      Two days later she came to his flat and they were on the sofa reading, both of them, her thesis materials and his newest climbing book, and she fell asleep against his shoulder at ten o&rsquo;clock and he sat very still for a long time not reading, just present, her weight against him, the city outside doing its city things. He thought about the Alps. He thought about the notebook. He thought about her, specifically, the warm weight of her, the small handwriting in the notebook, the traverse on the third pitch, the thing she had said in March — <em>ask me in a year</em> — and he thought: I don&rsquo;t want to ask you in a year. I want to know now. And then he thought: you already know. You just haven&rsquo;t said it yet. And then he went back to his book because there was nothing useful to do with any of this at ten o&rsquo;clock on a Tuesday with her asleep on his shoulder, except to be there, which he was.
+    </div>
+  </article>
+
+
+  <article class="ch" id="ch14">
+    <span class="ch-num">Chapter 14 &middot; Season 1</span>
+    <h2 class="ch-title">A Harder Route &mdash; <em>What He Finds There</em></h2>
+    <span class="ch-date">May &mdash; The crags above Veria</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>In May Kostas pointed him toward a route above Veria that was outside the group trips — a five-pitch 6a that he could attempt with a partner but not alone, not yet. He asked Elena. She said: &ldquo;I've done it. It's good for where you are. When?&rdquo;</p>
+      <p>They drove west on a Saturday morning, Veria in the plain below the Vermio foothills, the approach through beech forest that was still coming into leaf, pale green and thin in the May light. He had been climbing outdoors regularly since April and he felt the difference in his body — the way the rope felt in his hands, the way his feet found limestone without the deliberate searching of six months ago. The rock was starting to talk to him in a language he was starting to understand. Not fluent. But past the phase where everything required translation.</p>
+      <p>She led the first three pitches. He led the fourth — a 5c crack that was within his grade but felt harder because it was his, his responsibility, his decision at every move — and brought her up and tried not to think about how it felt to know she had been watching him lead from below.</p>
+      <p>The fifth pitch was the hard one. A 6a sequence on a sustained wall with no obvious rest, the moves sequential and committed, no place to stop and think. He fell twice on it. Both clean falls, both managed, both absorbed as information rather than defeat. On the third attempt he went through it without stopping — not because he had solved it intellectually but because he had stopped trying to solve it and just moved, let the body apply what it had been learning for seven months without the brain getting in the way.</p>
+      <p>At the top anchor he let out a breath that had been waiting a while.</p>
+      <p>When Elena topped out behind him she looked at the sequence he had just done and said: &ldquo;Third attempt.&rdquo;</p>
+      <p>&ldquo;Yes.&rdquo;</p>
+      <p>&ldquo;Third attempts are where the real learning is. First attempt is reconnaissance. Second is identifying the problem. Third is the problem becoming yours.&rdquo;</p>
+      <p>He looked at her. She was coiling the rope, matter-of-fact, not making a lesson of it. She just said true things when they were relevant and moved on. He thought: I am going to miss her in July. He thought it clearly and then noticed he had thought it clearly and put it away.</p>
+      <p>They sat on the summit ledge for half an hour eating the food she had packed — she always packed food for both of them without discussing it, a quiet decision he had stopped trying to reciprocate and started simply accepting. Below them the Macedonian plain spread north toward the Thessaloniki smear on the horizon and west toward the Albanian hills. The world at this scale was very large and very quiet.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">John</span>&ldquo;I&rsquo;ve been looking at the smaller Alpine peaks. What you do before Mont Blanc.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;The Aiguilles. The standard AD routes in the Chamonix area.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Yes. I want a month there. Build up properly. Mont Blanc at the end if everything goes right.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;That&rsquo;s the right way to do it.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I know. I just wanted to say it to someone who would tell me if it wasn&rsquo;t.&rdquo;</div>
+      </div>
+      <p>She looked at him with the unguarded look, the rare one. Just for a moment. Then she handed him the last of the bread and looked back out at the plain.</p>
+    </div>
+  </article>
+
+  <article class="ch" id="ch15">
+    <span class="ch-num">Chapter 15 &middot; Season 1</span>
+    <h2 class="ch-title">The Pull in <em>Two Directions</em></h2>
+    <span class="ch-date">May &mdash; Thessaloniki</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>May was a good month. It was also the month he understood that good and difficult were not opposites.</p>
+      <p>The training was going well. Kostas had been pushing him on technical mixed terrain — a discipline that lived between rock climbing and ice climbing, crampon and axe work on rock and frozen ground, the skill set the Alps would actually demand. He was responding. His body, which had been mostly used for squeezing into ceiling voids and carrying equipment up stairs, was becoming something different: stronger in specific ways, leaner, with the particular efficiency of someone who has been spending their calories on a consistent and demanding task.</p>
+      <p>The evenings were good. Elena's thesis was finished — submitted in April, defence scheduled for July — and she had a quality of spaciousness he hadn't seen in her before, a few evenings a week where she wasn't working, where she sat on his sofa and read actual novels and cooked food slowly and talked about things that weren't structural engineering or climbing. He liked this version of her too. He liked most versions of her that he had encountered, which was becoming a long list.</p>
+      <p>One evening in May he was on the roof of his building watching the sunset over the city and the gulf and she came up with two coffees and sat beside him and they watched it go from orange to red to the dark purple that Thessaloniki sunsets did in May, and he felt the thing he had been accumulating all year sitting in his chest like a stone he hadn't put down. Not a bad stone. Just present. Just weight.</p>
+      <p>He didn't say anything. She didn't say anything. They drank their coffee and the city went dark below them.</p>
+      <p>Later, inside:</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;You were thinking about the Alps.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I was thinking about you and the Alps at the same time.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Which is not the same as just thinking about the Alps.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;No.&rdquo;</div>
+      </div>
+      <p>She looked at him. He looked back. The thing between them that they hadn't named sat in the room with them, visible, patient.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;I know what you&rsquo;re going to say.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;What am I going to say?&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;That you don&rsquo;t want to leave. And also that you have to.&rdquo;</div>
+      </div>
+      <p>He had been about to say something else — something less precise and more fumbling — and she had taken it from him and said it better. He felt the specific quality of being understood before you have finished speaking. It was uncomfortable. It was also the best thing he could think of.</p>
+      <p>&ldquo;Yes,&rdquo; he said. &ldquo;Both of those.&rdquo;</p>
+      <p>&ldquo;I know,&rdquo; she said. &ldquo;I know both of those things.&rdquo;</p>
+      <p>She said it without resentment. Without bravery, either — it wasn't the tone of someone being courageous about something painful. It was simply the tone of someone who had already done the processing and arrived at the fact. He was going. The going was real. She knew both parts of it and she was still here. He didn't know what to do with that except to be here too, for now, which was what he did.</p>
+      <div class="think">
+        <span class="think-tag">Later, lying awake</span>
+        He thought about the duality. The mountains pulling north and west toward everything he was becoming, and the city and the person asleep beside him pulling here, toward the particular gravity of an ordinary life with good things in it. He had thought, when the list was still new, that the two pulls would be in opposition — that you would have to choose, that the mountains demanded the sacrifice of the life. Reinhold Messner&rsquo;s wives, the Alpinist divorces, all the cautionary literature. But what he was finding was more complicated and harder in a different way: not opposition but coexistence, two forces in the same body pointing in different directions at full strength, and the living of it was not choosing between them but being the person who contained both, which was exhausting and clarifying in equal measure and he did not know yet what it was going to cost.
+      </div>
+    </div>
+  </article>
+
+  <article class="ch" id="ch16">
+    <span class="ch-num">Chapter 16 &middot; Season 1</span>
+    <h2 class="ch-title">Olympus Again &mdash; <em>But Different</em></h2>
+    <span class="ch-date">June &mdash; Mytikas, 2,918m</span>
+    <div class="ch-rule"></div>
+    <div class="alt-stamp">Mytikas &middot; 2,918m &middot; John&rsquo;s second summit &middot; Elena&rsquo;s fourth</div>
+    <div class="prose">
+      <p>They went to Olympus together in the second week of June.</p>
+      <p>Her idea, not his — she had said on a Tuesday at the gym: &ldquo;I want to do Olympus before you go. Come with me next weekend.&rdquo; He said yes before he'd thought about whether to think about it.</p>
+      <p>It was different from the first time in every way that mattered. He drove to Litochoro without the twenty-minute wait in the car park. He started the trail not with the ambiguity of someone approaching something avoided but with the directness of someone going to a known place. His body knew the climb — the pine forest, the treeline break, the scree, the refuge — and moved through it with the confidence of familiarity. They arrived at Spilios Agapitos in the morning and ate and talked to the warden and went on up.</p>
+      <p>Elena had been to Mytikas three times. She moved through the Kakoskala with the ease of the woman in the red jacket — legs over the edge, completely at home. John moved through it with the ease of someone who had fallen apart on the shelf nine months ago and had been working ever since. Different kinds of ease. Both real.</p>
+      <p>At the summit they sat together on the highest point. The Aegean to the east. The massif below them. Everything John had been looking at for twenty-two months from the plain forty minutes north, now beneath his feet.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Different from the first time.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Completely different. The first time I was trying to finish something. This time I&rsquo;m here because I actually want to be here.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;That&rsquo;s the whole game, that difference.&rdquo; She looked south toward Thessalia. &ldquo;When are you going?&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;July. I want to be in Chamonix by the eighth.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;My defence is the fourteenth.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I know.&rdquo;</div>
+      </div>
+      <p>She said: &ldquo;I'm not saying that as a—&rdquo; and then stopped. He waited. She tried again: &ldquo;I'm not using it as a reason. I just wanted it said.&rdquo;</p>
+      <p>&ldquo;I know,&rdquo; he said again, more carefully.</p>
+      <p>They sat on the summit of Greece in the June sun and he looked at the world spread out below them and then at her, who was looking at the same world with a different expression — not the ease of the summit, something more contained. She was feeling something and had decided not to show it, which was how he knew it was large.</p>
+      <p>He wanted to say something that was equal to the moment. He had nothing that was equal to the moment. He put his hand over hers on the rock between them and she turned her hand over and held his hand and they stayed like that for a while, looking at the same view, not saying anything, which was its own kind of saying something.</p>
+      <div class="summit">
+        <span class="summit-tag">Mytikas &middot; 2,918m &middot; Second time</span>
+        <p>The first time this summit had been the beginning of a question. The second time it was an answer, and the answer was: yes. Yes to the list. Yes to the Alps. Yes to whatever was sitting here between them on the highest point of Greece with the whole country below and the whole world ahead. Yes, with the full understanding that yes was complicated and costly and he was choosing it anyway.</p>
+      </div>
+      <p>He said: &ldquo;I'm going to the Alps and I'm going to keep going after that. You know that.&rdquo;</p>
+      <p>&ldquo;I know that,&rdquo; she said.</p>
+      <p>&ldquo;I wanted to say it here. On this.&rdquo;</p>
+      <p>She looked at him then, straight on, the unguarded look full and held this time rather than recovered from. &ldquo;I know what you're saying,&rdquo; she said. &ldquo;I'm not pretending I don't.&rdquo;</p>
+      <p>He kissed her. She kissed him back. Below them, Greece went on being Greece, indifferent and beautiful and very far below.</p>
+    </div>
+    <div class="cliff">
+      <span class="cliff-tag">End of Chapter 16</span>
+      On the descent she was quiet in a way that was different from her normal quiet. He walked behind her and watched her pick her way down the Kakoskala with the ease she always had there and thought: she is carrying something. He thought: she is carrying it so I don't have to, which is its own kind of love and its own kind of unfairness. He thought: I need to be better at noticing this. He thought: I will be, eventually. He did not know yet how many years eventually would take.
+    </div>
+  </article>
+
+  <article class="ch" id="ch17">
+    <span class="ch-num">Chapter 17 &middot; Season 1</span>
+    <h2 class="ch-title">The Mountains He Hasn&rsquo;t <em>Stood On Yet</em></h2>
+    <span class="ch-date">June &mdash; Zagori, Northwestern Greece</span>
+    <div class="ch-rule"></div>
+    <div class="alt-stamp">Zagori &middot; Vikos Gorge &middot; Astraka limestone walls &middot; Northwestern Epirus</div>
+    <div class="prose">
+      <p>Kostas organised a group trip to Zagori in the last week of June — the limestone walls above the Vikos Gorge, the deepest canyon in Europe by some measures, the kind of place that made Greek geography feel like it had been arranged specifically to produce climbers. Eight people, three days, camping at the base of the Astraka walls.</p>
+      <p>Elena came. John came. Nikos came too, which surprised John until he remembered that Nikos had been climbing occasionally for years, casually, and had no particular ambition about it, which was characteristic of Nikos. They drove across northern Greece in two cars — the road west through Grevena and Ioannina, the mountains getting higher and less visited, the towns smaller, the landscape losing its Thessaloniki familiarity and becoming something older and more private.</p>
+      <p>The climbing was the best he had done. Not the hardest — he was still mid-grade and honest about it — but the best in the sense of being the most fully present. Three days in Zagori taught him things that six months in the gym and a dozen outdoor sessions had been building toward: the reading of a big wall from the ground, the way a long route changes character at different heights, the specific decision-making of someone responsible for where they are going rather than following a marked path. He led his first serious multi-pitch. He made two mistakes and corrected both in real time. He came down at the end of the third day feeling like someone who had been tested and passed, not easily but genuinely.</p>
+      <p>On the last evening they sat above the gorge on a ledge that dropped 900 metres to the river below. The group spread out along it in the way groups spread in the evenings after a day's climbing — tired and good, nobody performing anything. Nikos had somehow produced a bottle of tsipouro from his pack and was distributing it with the satisfaction of a man who had planned this moment.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Nikos</span>&ldquo;So when do you go?&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;July 8.&rdquo;</div>
+        <div class="dl"><span class="sp">Nikos</span>&ldquo;The Alps.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;The Alps.&rdquo;</div>
+        <div class="dl"><span class="sp">Nikos</span>&ldquo;And then?&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;And then the rest of them.&rdquo;</div>
+      </div>
+      <p>Nikos looked at him with the look John had been receiving from Nikos their entire lives — the look of someone who was not surprised and was going to pretend to be surprised anyway for social reasons. &ldquo;Rest of which?&rdquo;</p>
+      <p>&ldquo;Seven Summits.&rdquo;</p>
+      <p>Nikos was quiet for a moment. Then: &ldquo;You've been planning this since the Mytikas thing.&rdquo;</p>
+      <p>&ldquo;Since the first time I tried and turned back.&rdquo;</p>
+      <p>Nikos looked at Elena, who was sitting slightly apart from the group, looking out at the gorge. Then back at John. His expression said several things at once, none of them spoken. He passed the tsipouro. The conversation moved on. John looked at Elena looking at the gorge and thought about what she was looking at — what specific version of the future she was calculating behind those eyes, with full information, in the quiet efficient way she calculated everything.</p>
+      <p>He stood up and went and sat beside her.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">John</span>&ldquo;What are you thinking?&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;About the gorge. It&rsquo;s very old. All that water making all that stone into nothing, for a long time.&rdquo; A pause. &ldquo;And about you going.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;What about me going?&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;I&rsquo;m thinking about how I&rsquo;m going to feel when you do, and I&rsquo;m thinking about the fact that I already know how I&rsquo;m going to feel and I&rsquo;m thinking about how to feel that way without making it your problem.&rdquo;</div>
+      </div>
+      <p>He looked at her. The gorge was enormous below them and the sky above the opposite rim was going dark and the first stars were appearing in the way they appeared up here, suddenly and in quantity.</p>
+      <p>&ldquo;It can be my problem,&rdquo; he said. &ldquo;You don't have to manage everything.&rdquo;</p>
+      <p>She looked at him sideways. &ldquo;You're going to be in the Alps. There's nothing you can do with it from there.&rdquo;</p>
+      <p>&ldquo;I can know about it.&rdquo;</p>
+      <p>She was quiet for a moment. Then she said, quietly, looking back at the gorge: &ldquo;I'm going to miss you. I wanted to say that out loud before you go.&rdquo;</p>
+      <p>He had not been expecting it. Not the content — he had known, had been fairly certain — but the saying of it. Elena, who felt deeply and managed those feelings with great precision, choosing to say this out loud rather than carry it. He understood what it cost her. He understood it was a gift and also an act of trust and also a warning, all at once.</p>
+      <p>&ldquo;I'm going to miss you too,&rdquo; he said. He meant it in a way that went all the way down. He was not practiced at saying things like that, not yet, so it came out plain and insufficient and entirely true. She nodded once. The small definitive nod. Confirming receipt.</p>
+      <p>Below them the gorge held nine hundred metres of darkness and the sound of water far below, old and patient and completely unaware of the two of them sitting at its edge trying to say true things to each other before one of them left for a mountain.</p>
+    </div>
+  </article>
+
+  <article class="ch" id="ch18">
+    <span class="ch-num">Chapter 18 &middot; Season 1</span>
+    <h2 class="ch-title">What Greece Gave Him &mdash; <em>A Reckoning</em></h2>
+    <span class="ch-date">July &mdash; Thessaloniki, the week before departure</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>The week before he left, he took stock.</p>
+      <p>Not intentionally. It happened the way stocktaking usually happens — not as a deliberate act but as a consequence of having enough hours alone to let the mind do what it does when it isn't being directed. He was packing and repacking the equipment laid out on his bedroom floor, the gear that had been accumulating since October, and somewhere between the second and third time through the list he stopped and sat on the edge of his bed and looked at it all.</p>
+      <p>Nine months. In September he had been an HVAC technician who had never summited Olympus. Now he was an HVAC technician who had summited Olympus twice, ice-climbed in Vermio, led multi-pitch routes in Meteora and Zagori and above Veria, moved through the Kakoskala without freezing, understood footwork well enough to stop thinking about it. He had a notebook with a list in it and a bank account with a plan in it and a body that had been rebuilt from the inside in the specific way that consistent physical demand rebuilds a body. He had Kostas, who was as close to a mentor as he had ever had and who expressed this entirely through the allocation of increasingly difficult routes. He had Nikos, who had known this was coming before he had.</p>
+      <p>He had Elena.</p>
+      <p>That was the one that sat differently. Everything else on the inventory had been built deliberately, one decision at a time, the notebook a record of intention turned into action. Elena had not been on any list. She had appeared on the overhang wall in November and he had, without deciding to, begun organising the rest of his life around her presence in it. He had not named this to himself clearly until now, sitting on the edge of his bed with the Alps a week away, and the naming of it produced a specific discomfort — not regret, not fear, closer to the feeling of looking at a structure you have been building and realising it is both more solid and more load-bearing than you knew.</p>
+      <div class="think">
+        <span class="think-tag">What he was actually sitting with</span>
+        He was twenty-four years old and he was going to the Alps and he was going to keep going after that, through Africa and the Americas and Nepal and all the way to the top of the world, and he was in love with a woman he had not told he was in love with, and he was leaving in a week, and the leaving was right and the loving was right and the combination of the two was something nobody had told him how to navigate. He sat on the edge of his bed and looked at the gear on the floor and thought: this is what it is. This is the actual shape of the thing. Not the list, not the plan — this, specifically. The two directions at full strength. The specific cost of each. He was not going to stop going to the mountains. He was not going to stop loving her. He was going to have to learn to live inside that, and the living of it was going to be the actual story, and it was going to be harder and better than the notebook had suggested.
+      </div>
+      <p>He went to her flat that evening. She was cooking, something with the unhurried focus of someone who had decided the evening deserved full attention. He came in and sat at the kitchen counter and watched her cook and they talked about nothing important for a while — her work, his work, a film they'd been meaning to watch — and then she put the food on the table and they ate, and at some point during the eating he looked at her and the thing he had been sitting with all week was right there in the look, visible, probably, if she was paying attention, which she always was.</p>
+      <p>She looked back at him. She said nothing. She reached across the table and put her hand over his for a moment, briefly, and then took it back and kept eating. It was a small gesture. It was the exact right gesture. It said: <em>I see it. I know. It's okay. Eat your dinner.</em></p>
+      <p>He ate his dinner.</p>
+    </div>
+  </article>
+
+  <article class="ch" id="ch19">
+    <span class="ch-num">Chapter 19 &middot; Season 1</span>
+    <h2 class="ch-title">The Night Before &mdash; <em>And What She Says</em></h2>
+    <span class="ch-date">July 7th &mdash; Thessaloniki</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>His flight was at 7:20 the next morning. He had packed three times. The gear was in order. Everything that could be planned had been planned. He was as ready as someone who had spent nine months preparing for something could be, which was ready in all the technical ways and completely unprepared for the feeling of the night before.</p>
+      <p>They spent the evening at his flat. She had brought food and cooked it, which was how she showed up for important things — not with declarations or ceremony but with practical kindness, with the implicit statement that whatever was happening, people still needed to eat and someone was going to take care of that. They ate on the roof because July demanded it. The city below. The gulf beyond. The dark shape of Olympus, somewhere to the south.</p>
+      <p>She had his route notes spread on the table between them — the Alps trip plan, the acclimatisation schedule for the smaller peaks before the Mont Blanc attempt, the emergency protocols, the guide contacts she had found and annotated herself. She was going through them methodically, the way she went through everything, finding the places where his planning was insufficient.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;You don&rsquo;t have a day built in for weather delay on the Cosmiques route.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I have the buffer at the end of the month.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;The buffer at the end is for the Mont Blanc attempt. You need buffer earlier or the delays compound.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I&rsquo;ll rework it on the train to Chamonix.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;Do it now. I want to look at it.&rdquo;</div>
+      </div>
+      <p>He reworked the schedule. She looked at it. She found two more problems and told him how to fix them. He fixed them. This was not romantic in the conventional sense. He found it more moving than romance.</p>
+      <p>Later, the notes put away, the city quieter, the second bottle of wine half-finished:</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;When you call, call in the evenings your time. I&rsquo;m better in the evenings.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Okay.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;And actually call. Don&rsquo;t send messages instead of calling because you think I&rsquo;m busy. I&rsquo;d rather be interrupted.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;Okay.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;And if something goes wrong &mdash; I mean if you&rsquo;re in trouble, not just if it&rsquo;s a difficult day — you tell me immediately. You don&rsquo;t protect me from it.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I won&rsquo;t.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;You will. Everyone does. Don&rsquo;t.&rdquo;</div>
+      </div>
+      <p>He looked at her. She was looking at the table. He could see — he had learned to see it — the thing she was holding. Not grief. Not fear. Something more controlled and harder to carry: the feeling of someone who has made a decision about a situation they don't fully control and is living inside the decision with full awareness of what it cost.</p>
+      <p>&ldquo;Elena.&rdquo;</p>
+      <p>She looked up.</p>
+      <p>He said: &ldquo;I know what I'm asking of you.&rdquo;</p>
+      <p>She held his gaze for a long moment. Something moved across her face and was controlled. &ldquo;I know you do,&rdquo; she said. &ldquo;I don't think you know all of it yet. But you know the shape of it.&rdquo;</p>
+      <p>He wanted to tell her. He had the words close — had had them since the roof in May, since the gorge in Zagori, since the kitchen table gesture three nights ago. He kept them where they were. It was not the right moment. He told himself it was not the right moment. He told himself he would tell her when he came back, that it was better said when he was here and staying than said the night before he left, which would turn it into a farewell gift rather than a true thing.</p>
+      <p>He was probably wrong about this. He would figure out later that the thing you want to say is rarely served by waiting for the perfect moment, because the perfect moment does not exist and the waiting becomes its own kind of withholding. But he was twenty-four and still learning, and what he did instead was put his arm around her and she put her head on his shoulder and they sat on the roof in the July heat until the city went quiet below them and neither of them said anything, which was right enough for tonight.</p>
+    </div>
+    <div class="cliff">
+      <span class="cliff-tag">End of Chapter 19</span>
+      She left at midnight because she had work in the morning. At the door she held him for a moment — longer than usual, shorter than she wanted, he could tell by the specific quality of the letting-go — and then she stepped back and looked at him and said: &ldquo;Come back.&rdquo; Two words. Everything she had decided to allow through after holding back considerably more. He said: &ldquo;I will.&rdquo; She nodded once and went down the stairs and he stood in the open doorway and listened to the sound of the street door closing below him and stood there for a moment after the sound, in the quiet, holding the two words like something given him to carry.
+    </div>
+  </article>
+
+  <article class="ch" id="ch20">
+    <span class="ch-num">Chapter 20 &middot; Season 1</span>
+    <h2 class="ch-title">The Alps Are Waiting &mdash; <em>And So Is Everything Else</em></h2>
+    <span class="ch-date">July 8th &mdash; Thessaloniki to Geneva</span>
+    <div class="ch-rule"></div>
+    <div class="prose">
+      <p>She drove him to the airport at five in the morning. She had offered the night before, matter-of-factly, and he had said yes because it was practical and also because the offer was a kindness and he was learning to receive kindness without deflecting it, which was its own ongoing work.</p>
+      <p>The city at five in the morning was the city at its most private: the delivery trucks, the street cleaners, the kafeneion owners arriving to unlock, all the invisible maintenance that kept the visible thing running. He watched it through the passenger window while she drove — she knew the airport route, had driven it before, for whom he didn't ask — and thought about nothing very specific, which was what he did when he was too full of things to think about any of them individually.</p>
+      <p>At the departure drop-off she pulled over and the engine idled and they sat for a moment.</p>
+      <div class="dlg">
+        <div class="dl"><span class="sp">Elena</span>&ldquo;The Aiguille du Midi first. Acclimatise properly before anything technical.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I know.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;And don&rsquo;t go for Mont Blanc if the window is marginal. Wait for the right window even if it means extending the trip.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I know.&rdquo;</div>
+        <div class="dl"><span class="sp">Elena</span>&ldquo;And call.&rdquo;</div>
+        <div class="dl"><span class="sp">John</span>&ldquo;I&rsquo;ll call.&rdquo;</div>
+      </div>
+      <p>He got out and got the pack from the boot and she got out too and stood on the pavement in the early morning light and he looked at her — the specific her, the climbing shoes perpetually in her bag, the small notebook, the way she went still when she was thinking, the unguarded look she gave him now at five in the morning outside the departures terminal, holding nothing back for once, letting him see it.</p>
+      <p>He kissed her. She held on. He held on. The departures terminal went on around them doing what departures terminals do at five in the morning and neither of them was paying attention to it.</p>
+      <p>When they stepped back she looked at him with the clear look she had given him in Zagori and she said: &ldquo;Come back.&rdquo;</p>
+      <p>&ldquo;I will.&rdquo;</p>
+      <p>&ldquo;And tell me things.&rdquo;</p>
+      <p>&ldquo;I will.&rdquo;</p>
+      <p>She got back in the car. He watched the car pull away and disappear into the early morning and stood there for a moment in the space where it had been. Then he picked up the pack and went in.</p>
+      <p>The flight was three hours to Geneva. He sat in the window seat and the sky went from dark to grey to pale gold as they flew west and he thought about the month ahead — the smaller peaks first, the Cosmiques ridge, the glacier approaches, the altitude building day by day until his blood and his lungs and his judgement had adapted to thin air, and at the end of the month, if the weather held and his body held and his nerve held, Mont Blanc. 4,808 metres. The highest point in the Alps, the highest in Western Europe, the next thing on the list after Mytikas.</p>
+      <p>He thought about the notebook. He thought about Kostas saying <em>almost nobody learns to see.</em> He thought about Elena's route notes with her handwriting in the margins finding the problems he had missed. He thought about her face at the departures door and the two words she had given him to carry.</p>
+      <p>Below the plane, the Adriatic was a flat grey light in the early morning. The coast of Italy appeared and then the Alps came up out of the haze — white and enormous and real in a way that photographs had never suggested, peaks arranged like a sentence in a language he was only beginning to read.</p>
+      <div class="cliff">
+        <span class="cliff-tag">End of Season 1</span>
+        He pressed his face to the cold glass and looked at them. He had been looking at them in books and photographs and online for nine months, learning their names and their routes and their histories, and now they were below him, actual, the scale of them something no image had been able to prepare him for. He felt the thing from Mytikas — the question, the opening — but bigger now, pitched at the right frequency for this much mountain. He was going down there. He was going to stand at the base of those peaks and then on top of them, one by one, and they were going to teach him things that couldn&rsquo;t be learned from below. He was twenty-four years old. He had a notebook and a plan and a woman who had told him to come back and a life that was pulling in two directions at once. The Alps were waiting. So was everything else.
+      </div>
+    </div>
+  </article>
+
+
+</div><!-- /season-content s1 -->
+
+<!-- ============================================================ SEASONS 2–10 BANNERS + PLACEHOLDER CONTENT ============================================================ -->
+
+<section class="season-banner" id="season-2">
+  <span class="sb-roman">2</span>
+  <span class="sb-tag">Season Two</span>
+  <h2 class="sb-title"><em>Europe</em></h2>
+  <p class="sb-subtitle">The Alps &middot; Dolomites &middot; Pyrenees &middot; Chapters 21&ndash;40</p>
+  <div class="elevation-badge"><span class="elev-arrow">&#9650;</span> Matterhorn &middot; 4,478m</div>
+</section>
+<div class="season-content">
+  <article class="ch" id="ch21">
+    <span class="ch-num">Chapter 21 &middot; Season 2</span>
+    <h2 class="ch-title">Coming <em>Soon</em></h2>
+    <div class="ch-rule"></div>
+    <div class="prose"><p>Season 2 chapters will be added as the story progresses.</p></div>
+  </article>
+</div>
+
+<section class="season-banner" id="season-3">
+  <span class="sb-roman">3</span>
+  <span class="sb-tag">Season Three</span>
+  <h2 class="sb-title">Africa &amp; <em>The Middle East</em></h2>
+  <p class="sb-subtitle">Kilimanjaro &middot; Mount Kenya &middot; Atlas Mountains &middot; Chapters 41&ndash;60</p>
+  <div class="elevation-badge"><span class="elev-arrow">&#9650;</span> Uhuru Peak &middot; 5,895m</div>
+</section>
+<div class="season-content">
+  <article class="ch" id="ch41">
+    <span class="ch-num">Chapter 41 &middot; Season 3</span>
+    <h2 class="ch-title">Coming <em>Soon</em></h2>
+    <div class="ch-rule"></div>
+    <div class="prose"><p>Season 3 chapters will be added as the story progresses.</p></div>
+  </article>
+</div>
+
+<section class="season-banner" id="season-4">
+  <span class="sb-roman">4</span>
+  <span class="sb-tag">Season Four</span>
+  <h2 class="sb-title">The <em>Americas</em></h2>
+  <p class="sb-subtitle">Cotopaxi &middot; Aconcagua &middot; Denali &middot; Chapters 61&ndash;80</p>
+  <div class="elevation-badge"><span class="elev-arrow">&#9650;</span> Aconcagua &middot; 6,962m</div>
+</section>
+<div class="season-content">
+  <article class="ch" id="ch61">
+    <span class="ch-num">Chapter 61 &middot; Season 4</span>
+    <h2 class="ch-title">Coming <em>Soon</em></h2>
+    <div class="ch-rule"></div>
+    <div class="prose"><p>Season 4 chapters will be added as the story progresses.</p></div>
+  </article>
+</div>
+
+<section class="season-banner" id="season-5">
+  <span class="sb-roman">5</span>
+  <span class="sb-tag">Season Five</span>
+  <h2 class="sb-title">Russia &amp; <em>Oceania</em></h2>
+  <p class="sb-subtitle">Mount Elbrus &middot; Carstensz Pyramid &middot; Chapters 81&ndash;100</p>
+  <div class="elevation-badge"><span class="elev-arrow">&#9650;</span> Elbrus &middot; 5,642m</div>
+</section>
+<div class="season-content">
+  <article class="ch" id="ch81">
+    <span class="ch-num">Chapter 81 &middot; Season 5</span>
+    <h2 class="ch-title">Coming <em>Soon</em></h2>
+    <div class="ch-rule"></div>
+    <div class="prose"><p>Season 5 chapters will be added as the story progresses.</p></div>
+  </article>
+</div>
+
+<section class="season-banner" id="season-6">
+  <span class="sb-roman">6</span>
+  <span class="sb-tag">Season Six</span>
+  <h2 class="sb-title">The Himalaya <em>Apprenticeship</em></h2>
+  <p class="sb-subtitle">Nepal &middot; Island Peak &middot; Mera Peak &middot; Chapters 101&ndash;120</p>
+  <div class="elevation-badge"><span class="elev-arrow">&#9650;</span> Mera Peak &middot; 6,476m</div>
+</section>
+<div class="season-content">
+  <article class="ch" id="ch101">
+    <span class="ch-num">Chapter 101 &middot; Season 6</span>
+    <h2 class="ch-title">Coming <em>Soon</em></h2>
+    <div class="ch-rule"></div>
+    <div class="prose"><p>Season 6 chapters will be added as the story progresses.</p></div>
+  </article>
+</div>
+
+<section class="season-banner" id="season-7">
+  <span class="sb-roman">7</span>
+  <span class="sb-tag">Season Seven</span>
+  <h2 class="sb-title">First <em>8000m</em></h2>
+  <p class="sb-subtitle">Cho Oyu &middot; 8,188m &middot; Chapters 121&ndash;140</p>
+  <div class="elevation-badge"><span class="elev-arrow">&#9650;</span> Cho Oyu &middot; 8,188m</div>
+</section>
+<div class="season-content">
+  <article class="ch" id="ch121">
+    <span class="ch-num">Chapter 121 &middot; Season 7</span>
+    <h2 class="ch-title">Coming <em>Soon</em></h2>
+    <div class="ch-rule"></div>
+    <div class="prose"><p>Season 7 chapters will be added as the story progresses.</p></div>
+  </article>
+</div>
+
+<section class="season-banner" id="season-8">
+  <span class="sb-roman">8</span>
+  <span class="sb-tag">Season Eight</span>
+  <h2 class="sb-title">The Hard <em>8000ers</em></h2>
+  <p class="sb-subtitle">Manaslu &middot; Dhaulagiri &middot; Chapters 141&ndash;160</p>
+  <div class="elevation-badge"><span class="elev-arrow">&#9650;</span> Dhaulagiri &middot; 8,167m</div>
+</section>
+<div class="season-content">
+  <article class="ch" id="ch141">
+    <span class="ch-num">Chapter 141 &middot; Season 8</span>
+    <h2 class="ch-title">Coming <em>Soon</em></h2>
+    <div class="ch-rule"></div>
+    <div class="prose"><p>Season 8 chapters will be added as the story progresses.</p></div>
+  </article>
+</div>
+
+<section class="season-banner" id="season-9">
+  <span class="sb-roman">9</span>
+  <span class="sb-tag">Season Nine</span>
+  <h2 class="sb-title">The <em>Cost</em></h2>
+  <p class="sb-subtitle">K2 &middot; 8,611m &middot; Chapters 161&ndash;180</p>
+  <div class="elevation-badge"><span class="elev-arrow">&#9650;</span> K2 &middot; 8,611m</div>
+</section>
+<div class="season-content">
+  <article class="ch" id="ch161">
+    <span class="ch-num">Chapter 161 &middot; Season 9</span>
+    <h2 class="ch-title">Coming <em>Soon</em></h2>
+    <div class="ch-rule"></div>
+    <div class="prose"><p>Season 9 chapters will be added as the story progresses.</p></div>
+  </article>
+</div>
+
+<section class="season-banner" id="season-10">
+  <span class="sb-roman">10</span>
+  <span class="sb-tag">Season Ten</span>
+  <h2 class="sb-title"><em>Everest</em></h2>
+  <p class="sb-subtitle">8,849m &middot; The Summit of Everything &middot; Chapters 181&ndash;200</p>
+  <div class="elevation-badge"><span class="elev-arrow">&#9650;</span> Everest &middot; 8,849m</div>
+</section>
+<div class="season-content">
+  <article class="ch" id="ch181">
+    <span class="ch-num">Chapter 181 &middot; Season 10</span>
+    <h2 class="ch-title">Coming <em>Soon</em></h2>
+    <div class="ch-rule"></div>
+    <div class="prose"><p>Season 10 chapters will be added as the story progresses.</p></div>
+  </article>
+  <article class="ch" id="ch200">
+    <span class="ch-num">Chapter 200 &middot; Season 10</span>
+    <h2 class="ch-title">The <em>Last Chapter</em></h2>
+    <div class="ch-rule"></div>
+    <div class="prose"><p>Coming soon.</p></div>
+  </article>
+</div>
+
+<footer id="footer">
+  <p>Vertical Limits &middot; The Complete Story &middot; Ten Seasons &middot; 200 Chapters</p>
+  <p>John &middot; From Olympus to the Top of the World</p>
+  <p style="margin-top:1rem;font-size:.38rem;opacity:.3;">The mountain does not care whether you summit. That is precisely why you go.</p>
+</footer>
+
+<button id="btt" aria-label="Back to top">&#8593;</button>
+
+<script>
+const sidebar=document.getElementById('sidebar');
+const overlay=document.getElementById('overlay');
+const burger=document.getElementById('burger');
+const closeBtn=document.getElementById('close-btn');
+const progressBar=document.getElementById('progress-bar');
+const bttBtn=document.getElementById('btt');
+const breadcrumb=document.getElementById('breadcrumb');
+const chapterLinks=document.querySelectorAll('.sb-ch-link');
+const chapters=document.querySelectorAll('.ch,.chapter');
+
+function openSidebar(){sidebar.classList.add('open');overlay.classList.add('on');document.body.style.overflow='hidden';}
+function closeSidebar(){sidebar.classList.remove('open');overlay.classList.remove('on');document.body.style.overflow='';}
+burger.addEventListener('click',openSidebar);
+closeBtn.addEventListener('click',closeSidebar);
+overlay.addEventListener('click',closeSidebar);
+chapterLinks.forEach(l=>l.addEventListener('click',closeSidebar));
+
+const tabs=document.querySelectorAll('.sb-stab');
+const groups=document.querySelectorAll('.sb-season-group');
+tabs.forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    tabs.forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const season=tab.dataset.season;
+    groups.forEach(g=>{
+      if(season==='all'||g.dataset.season===season){g.classList.add('visible');}
+      else{g.classList.remove('visible');}
+    });
+    document.getElementById('chapter-list').scrollTop=0;
+  });
+});
+
+function updateProgress(){
+  const scrollTop=window.scrollY;
+  const docHeight=document.documentElement.scrollHeight-window.innerHeight;
+  const pct=docHeight>0?(scrollTop/docHeight)*100:0;
+  progressBar.style.width=pct+'%';
+  bttBtn.classList.toggle('show',scrollTop>400);
+}
+
+let currentId='';
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id=entry.target.id;
+      if(id!==currentId){
+        currentId=id;
+        chapterLinks.forEach(l=>l.classList.remove('reading'));
+        const active=document.querySelector('.sb-ch-link[data-id="'+id+'"]');
+        if(active){
+          active.classList.add('reading');
+          const list=document.getElementById('chapter-list');
+          const rect=active.getBoundingClientRect();
+          const listRect=list.getBoundingClientRect();
+          if(rect.top<listRect.top||rect.bottom>listRect.bottom){active.scrollIntoView({behavior:'smooth',block:'nearest'});}
+          const numEl=active.querySelector('.sb-ch-num');
+          const numText=numEl?numEl.textContent:'';
+          const titleText=active.textContent.replace(numText,'').trim();
+          const group=active.closest('.sb-season-group');
+          const sNum=group?group.dataset.season:'';
+          const sLabel=sNum?'Season '+sNum:'';
+          breadcrumb.innerHTML='<span class="bc-season">'+sLabel+'</span> &middot; '+numText+' &middot; '+titleText;
+        }
+      }
+    }
+  });
+},{threshold:0.15,rootMargin:'-52px 0px -40% 0px'});
+
+chapters.forEach(c=>io.observe(c));
+window.addEventListener('scroll',updateProgress,{passive:true});
+updateProgress();
+bttBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('open'))closeSidebar();});
+</script>
+</body>
+</html>

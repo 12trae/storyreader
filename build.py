@@ -1,6 +1,7 @@
 """Build a static, offline-friendly reader from the story folders. Python 3.10+, no dependencies."""
 from pathlib import Path
 import html, json, re, shutil
+from legacy_import import load as load_legacy
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / 'site'
 OUT = ROOT / 'docs'
@@ -45,7 +46,11 @@ def build():
         if meta.get('draft',False): continue
         for key in ('title','genre','status','description'):
             if not isinstance(meta.get(key),str) or not meta[key].strip(): raise ValueError(f'{path}: missing {key}')
-        chapters=[chapter(p) for p in sorted(path.glob('*.md')) if not p.name.startswith('_')]
+        chapters=load_legacy(ROOT,meta.get('legacy',[]))
+        chapters += [chapter(p) for p in sorted(path.glob('*.md')) if not p.name.startswith('_')]
+        if len({c['id'] for c in chapters}) != len(chapters): raise ValueError(f'{path}: duplicate chapter IDs')
+        chapters.sort(key=lambda c:c['id'])
+        meta.pop('legacy',None)
         if not chapters: raise ValueError(f'{path}: no published chapters')
         stories.append({**meta,'id':path.name,'chapters':chapters})
     if OUT.exists(): shutil.rmtree(OUT)
