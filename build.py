@@ -1,0 +1,56 @@
+"""Build a static, offline-friendly reader from the story folders. Python 3.10+, no dependencies."""
+from pathlib import Path
+import html, json, re, shutil
+ROOT = Path(__file__).resolve().parent
+SITE = ROOT / 'site'
+OUT = ROOT / 'docs'
+
+def inline(text):
+    text = html.escape(text, quote=False)
+    text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+    text = re.sub(r'(?<!\*)\*([^*]+)\*', r'<em>\1</em>', text)
+    return text
+
+def markdown(text):
+    result=[]
+    for block in re.split(r'\n\s*\n', text.strip()):
+        block=block.strip()
+        if not block: continue
+        if re.fullmatch(r'(?:\*\s*){3,}|-{3,}',block): result.append('<hr>')
+        elif block.startswith('> '): result.append('<blockquote><p>'+inline(' '.join(x.removeprefix('> ') for x in block.splitlines()))+'</p></blockquote>')
+        elif block.startswith('### '): result.append('<h3>'+inline(block[4:])+'</h3>')
+        elif block.startswith('## '): result.append('<h2>'+inline(block[3:])+'</h2>')
+        else: result.append('<p>'+inline(' '.join(block.splitlines()))+'</p>')
+    return '\n'.join(result)
+
+def chapter(path):
+    text=path.read_text(encoding='utf-8-sig').replace('\r\n','\n')
+    if not text.startswith('---\n'): raise ValueError(f'{path}: front matter required')
+    front, sep, body=text[4:].partition('\n---\n')
+    if not sep or not body.strip(): raise ValueError(f'{path}: chapter body required')
+    meta={}
+    for line in front.splitlines():
+        key, sep, value=line.partition(':')
+        if not sep: raise ValueError(f'{path}: invalid metadata line {line!r}')
+        meta[key.strip()]=value.strip()
+    if not meta.get('title'): raise ValueError(f'{path}: title required')
+    return {'id':path.stem,'title':meta['title'],'group':meta.get('group',''),'words':len(re.findall(r"\b[\w’'-]+\b",body)), 'html':markdown(body)}
+
+def build():
+    stories=[]
+    for path in sorted((ROOT/'stories').iterdir()):
+        if not path.is_dir() or not (path/'story.json').is_file(): continue
+        if not re.fullmatch('[a-z0-9-]+',path.name): raise ValueError(f'Invalid story folder: {path.name}')
+        meta=json.loads((path/'story.json').read_text(encoding='utf-8'))
+        if meta.get('draft',False): continue
+        for key in ('title','genre','status','description'):
+            if not isinstance(meta.get(key),str) or not meta[key].strip(): raise ValueError(f'{path}: missing {key}')
+        chapters=[chapter(p) for p in sorted(path.glob('*.md')) if not p.name.startswith('_')]
+        if not chapters: raise ValueError(f'{path}: no published chapters')
+        stories.append({**meta,'id':path.name,'chapters':chapters})
+    if OUT.exists(): shutil.rmtree(OUT)
+    shutil.copytree(SITE,OUT)
+    (OUT/'catalog.js').write_text('window.STORIES = '+json.dumps(stories,ensure_ascii=True)+';\n',encoding='utf-8')
+    (OUT/'.nojekyll').touch()
+    print(f'Built {len(stories)} stories, {sum(len(s["chapters"]) for s in stories)} chapters -> {OUT}')
+if __name__=='__main__': build()
