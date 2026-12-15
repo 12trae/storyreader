@@ -19,5 +19,50 @@ function library(){const q=$('search').value.toLowerCase().trim(), filtered=cata
 function renderToc(){const nodes=[];let group=null;active.chapters.forEach((c,i)=>{if(c.group!==group){group=c.group;if(group)nodes.push(el('div','toc-group',group))}const a=link('toc-link'+(c===current?' active':''),'',url(active,c));a.append(el('span','',String(i+1).padStart(2,'0')),el('div','',c.title));if(c===current)a.setAttribute('aria-current','page');nodes.push(a)});$('toc').replaceChildren(...nodes)}
 function renderCover(){const s=active,old=records[s.id],resume=s.chapters.find(c=>c.id===old?.chapter);$('cover').replaceChildren(el('div','symbol',s.symbol||'✧'),el('div','eyebrow',s.genre+' · '+s.status),el('h1','',s.title),el('p','',s.description),el('div','cover-meta',`${s.chapters.length} chapters · ${s.chapters.reduce((sum,c)=>sum+c.words,0).toLocaleString()} words`),link('primary',resume?'Continue reading →':'Begin reading →',url(s,resume||s.chapters[0])));if(resume&&resume!==s.chapters[0])$('cover').append(link('back-link','Start from chapter one',url(s,s.chapters[0])))}
 function renderChapter(){const c=current,i=active.chapters.indexOf(c),prev=active.chapters[i-1],next=active.chapters[i+1];$('chapter-kicker').textContent=[c.group,`Chapter ${String(i+1).padStart(2,'0')}`].filter(Boolean).join(' / ');$('chapter-title').textContent=c.title;$('chapter-meta').textContent=`${Math.max(1,Math.ceil(c.words/220))} min read · ${c.words.toLocaleString()} words`;$('prose').innerHTML=c.html;const a=link('nav-card','',prev?url(active,prev):url(active));a.append(el('small','','← PREVIOUS'),el('span','',prev?.title||'Story cover'));const b=link('nav-card','',next?url(active,next):'#');b.append(el('small','',next?'NEXT CHAPTER →':'BACK TO LIBRARY →'),el('span','',next?.title||'End of available chapters'));b.addEventListener('click',markComplete);$('chapter-nav').replaceChildren(a,b)}
-function route(){clearTimeout(timer);const token=++generation;restoring=true;const parts=location.hash.slice(1).split('/').filter(Boolean);let s,c;try{if(parts[0]==='story'){s=catalog.find(x=>x.id===decodeURIComponent(parts[1]||''));c=s?.chapters.find(x=>x.id===decodeURIComponent(parts[2]||''))}}catch{}active=s||null;current=c||null;theme(active);closeSettings();$('library').hidden=!!active;$('reader-view').hidden=!active;$('contents-toggle').hidden=!active;$('progress-line').style.width='0';document.title=active?`${current?current.title+' · ':''}${active.title} — The Story Archive`:'The Story Archive';$('top-context').textContent=active?active.title:'A collection of worlds';if(!active){library();drawer(false);if(location.hash==='#shelf')requestAnimationFrame(()=>$('shelf').scrollIntoView());else window.scrollTo({top:0,behavior:'instant'});restoring=false;return}$('story-title').textContent=active.title;$('story-genre').textContent=active.genre;storyProgress();renderToc();drawer(!matchMedia('(max-width:850px)').matches);$('cover').hidden=!!current;$('chapter').hidden=!current;if(current){renderChapter();const old=records[active.id], y=old?.chapter===current.id?old.scroll||0:0;const storyId=active.id,chapterId=current.id;requestAnimationFrame(()=>{if(token!==generation)return;window.scrollTo({top:y,behavior:'instant'});restoring=false;records[storyId]={...(records[storyId]||{completed:[]}),chapter:chapterId,scroll:y,updated:Date.now()};updateProgress()})}else{renderCover();window.scrollTo({top:0,behavior:'instant'});restoring=false}}
-$('settings-toggle').addEventListener('click',()=>{const open=$('settings').hidden;$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open))});for(const id of ['mode','typeface','spacing','motion'])$(id).addEventListener('change',()=>{prefs[id]=$(id).value;applyPrefs()});for(const [id,d] of [['smaller',-1],['larger',1]])$(id).addEventListener('click',()=>{prefs.size=Math.min(32,Math.max(16,prefs.size+d));applyPrefs()});$('contents-toggle').addEventListener('click',()=>drawer($('contents-toggle').getAttribute('aria-expanded')!=='true'));$('backdrop').addEventListener('click',()=>drawer(false));$('search').addEventListener('input',library);window.addEventListener('hashchange',route);window.addEventListener('scroll',()=>{if(restoring||!current)return;clearTimeout(timer);timer=setTimeout(updateProgress,100)},{passive:true});window.addEventListener('pagehide',updateProgress);window.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSettings();if(matchMedia('(max-width:850px)').matches)drawer(false)}});matchMedia('(max-width:850px)').addEventListener('change',()=>drawer(!matchMedia('(max-width:850px)').matches));applyPrefs();route();
+function route(){if(photoViewer.open){photoOrigin=null;closePhoto();root.classList.remove('photo-viewing');}clearTimeout(timer);const token=++generation;restoring=true;const parts=location.hash.slice(1).split('/').filter(Boolean);let s,c;try{if(parts[0]==='story'){s=catalog.find(x=>x.id===decodeURIComponent(parts[1]||''));c=s?.chapters.find(x=>x.id===decodeURIComponent(parts[2]||''))}}catch{}active=s||null;current=c||null;theme(active);closeSettings();$('library').hidden=!!active;$('reader-view').hidden=!active;$('contents-toggle').hidden=!active;$('progress-line').style.width='0';document.title=active?`${current?current.title+' · ':''}${active.title} — The Story Archive`:'The Story Archive';$('top-context').textContent=active?active.title:'A collection of worlds';if(!active){library();drawer(false);if(location.hash==='#shelf')requestAnimationFrame(()=>$('shelf').scrollIntoView());else window.scrollTo({top:0,behavior:'instant'});restoring=false;return}$('story-title').textContent=active.title;$('story-genre').textContent=active.genre;storyProgress();renderToc();drawer(!matchMedia('(max-width:850px)').matches);$('cover').hidden=!!current;$('chapter').hidden=!current;if(current){renderChapter();const old=records[active.id], y=old?.chapter===current.id?old.scroll||0:0;const storyId=active.id,chapterId=current.id;requestAnimationFrame(()=>{if(token!==generation)return;window.scrollTo({top:y,behavior:'instant'});restoring=false;records[storyId]={...(records[storyId]||{completed:[]}),chapter:chapterId,scroll:y,updated:Date.now()};updateProgress()})}else{renderCover();window.scrollTo({top:0,behavior:'instant'});restoring=false}}
+
+/* Archive photographs: native modal, separate detailed asset, no navigation. */
+const photoViewer=$('photo-viewer'), photoImage=$('photo-full-image');
+let photoOrigin=null, photoRequest=0, photoScroll=0;
+function closePhoto(){
+  if(photoViewer.open)photoViewer.close();
+}
+function openPhoto(trigger){
+  if(photoViewer.open)return;
+  const thumb=trigger.querySelector('img');
+  if(!thumb)return;
+  photoOrigin=trigger;
+  photoScroll=window.scrollY;
+  const request=++photoRequest;
+  const full=trigger.dataset.photoFull||thumb.getAttribute('src');
+  photoImage.alt=thumb.alt;
+  photoImage.src=thumb.currentSrc||thumb.src;
+  $('photo-full-caption').textContent=trigger.closest('figure')?.querySelector('figcaption')?.textContent||thumb.alt;
+  photoViewer.showModal();
+  root.classList.add('photo-viewing');
+  $('photo-expanded').focus({preventScroll:true});
+  if(full&&new URL(full,document.baseURI).href!==photoImage.src){
+    const detail=new Image();
+    detail.onload=()=>{if(photoViewer.open&&photoRequest===request)photoImage.src=detail.src;};
+    detail.src=full;
+  }
+}
+$('prose').addEventListener('click',event=>{
+  const trigger=event.target.closest('.story-photo-trigger');
+  if(trigger)openPhoto(trigger);
+});
+$('photo-expanded').addEventListener('click',closePhoto);
+$('photo-close').addEventListener('click',closePhoto);
+photoViewer.addEventListener('click',event=>{if(event.target===photoViewer)closePhoto();});
+photoViewer.addEventListener('close',()=>{
+  ++photoRequest;
+  root.classList.remove('photo-viewing');
+  if(photoOrigin?.isConnected){
+    photoOrigin.focus({preventScroll:true});
+    window.scrollTo({top:photoScroll,behavior:'instant'});
+  }
+  photoOrigin=null;
+  photoImage.removeAttribute('src');
+});
+
+$('settings-toggle').addEventListener('click',()=>{const open=$('settings').hidden;$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open))});for(const id of ['mode','typeface','spacing','motion'])$(id).addEventListener('change',()=>{prefs[id]=$(id).value;applyPrefs()});for(const [id,d] of [['smaller',-1],['larger',1]])$(id).addEventListener('click',()=>{prefs.size=Math.min(32,Math.max(16,prefs.size+d));applyPrefs()});$('contents-toggle').addEventListener('click',()=>drawer($('contents-toggle').getAttribute('aria-expanded')!=='true'));$('backdrop').addEventListener('click',()=>drawer(false));$('search').addEventListener('input',library);window.addEventListener('hashchange',route);window.addEventListener('scroll',()=>{if(restoring||!current)return;clearTimeout(timer);timer=setTimeout(updateProgress,100)},{passive:true});window.addEventListener('pagehide',updateProgress);window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(photoViewer.open)return;closeSettings();if(matchMedia('(max-width:850px)').matches)drawer(false)}});matchMedia('(max-width:850px)').addEventListener('change',()=>drawer(!matchMedia('(max-width:850px)').matches));applyPrefs();route();

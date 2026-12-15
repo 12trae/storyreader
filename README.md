@@ -29,6 +29,10 @@ Store an optimized image under `site/images/<story-id>/` (WebP, JPEG or PNG), th
 
 The reader wraps prose around the photograph on wide screens and stacks it between paragraphs on phones. Captions are also alternative text, and image references are checked at build time. Keep illustrations occasional and relevant rather than decorating every page. For The Art of Going Nowhere, use consistent character likenesses and period-appropriate black-and-white or muted sepia archival photography, never revealing a plot event before the reader encounters it. The photograph is a fictional illustration, not an actual historic photograph.
 
+### Enlarged photographs
+
+Click any inline photograph to open its detail viewer; click it again, click outside it, use the close button, or press Escape to return to the same reading position. The original thumbnail remains unchanged. To supply a clearer enlarged image, save a separate file beside the thumbnail with the same extension and a `-detail` suffix, e.g. `v-and-caldwell-detail.webp`. The builder automatically uses this asset when present, otherwise the original image is used. Detail assets should preserve the same subject and composition, with higher resolution, less simulated print damage, and a lighter photographic treatment.
+
 ## Add a story
 
 Copy a demo folder, give it a unique lower-case hyphenated ID, edit `story.json` (title, genre, status, description, symbol and palette), remove the sample chapters, and add your own `001.md`. To hide an entire story from the generated site, set `"draft": true` in its JSON. For a chapter draft, prefix its filename with `_`. **Public repository history still exposes draft source files; keep private manuscripts outside a public repository.** Stable folder and chapter IDs preserve existing links and reading progress. The old demo folders are retained as hidden examples.

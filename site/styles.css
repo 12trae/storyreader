@@ -11,3 +11,21 @@
 .prose .story-photo figcaption{font:italic 14px/1.35 var(--bodyfont);text-align:center;margin:8px 3px 0;overflow-wrap:normal}
 .prose hr,.prose h2,.prose h3{clear:both}
 @media(max-width:600px){.prose .story-photo{float:none;width:100%;max-width:480px;margin:1.25em auto}}
+
+/* Archival photo lightbox: original in-page print, cleaner detail in modal. */
+html{scrollbar-gutter:stable}
+html.photo-viewing{overflow:hidden}
+.story-photo-trigger{display:block;width:100%;padding:0;border:0;cursor:zoom-in;line-height:0;background:transparent}
+.story-photo-trigger:hover img{filter:brightness(1.06)}
+.story-photo-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.photo-viewer{position:fixed;inset:0;margin:auto;padding:0;width:min(94vw,1280px);max-width:94vw;max-height:96vh;max-height:96dvh;border:0;background:transparent;color:#eee;overflow:auto;overscroll-behavior:contain}
+.photo-viewer::backdrop{background:rgba(0,0,0,.92)}
+.photo-viewer-figure{margin:0;display:grid;justify-items:center;gap:12px;padding:8px 0 0;text-align:center}
+.photo-expanded{display:block;width:100%;padding:0;cursor:zoom-out;line-height:0;background:transparent;border:0}
+.photo-expanded img{display:block;width:100%;height:auto;max-height:calc(86vh - 56px);max-height:calc(86dvh - 56px);object-fit:contain;object-position:center}
+.photo-viewer-figure figcaption{max-width:90%;font:italic 17px/1.35 var(--bodyfont);color:#e6e1d9}
+.photo-viewer-hint{font:11px/1.4 var(--ui);color:#aaa;letter-spacing:.035em}
+.photo-close{position:absolute;z-index:2;right:4px;top:4px;display:grid;place-items:center;width:44px;height:44px;background:rgba(0,0,0,.65);border:1px solid #ffffff50;border-radius:50%;font:28px/1 var(--ui);color:#fff}
+.photo-close:hover{color:#fff;background:#222}
+.photo-expanded:focus-visible,.photo-close:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media(max-width:600px){.photo-viewer-figure{gap:9px}.photo-viewer-figure figcaption{font-size:15px}.photo-viewer-hint{font-size:10px}.photo-close{top:0;right:0}}

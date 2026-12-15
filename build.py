@@ -25,7 +25,10 @@ def markdown(text):
             if not (SITE / src).is_file():
                 raise ValueError(f'Missing chapter illustration: {src}')
             safe_caption = html.escape(caption, quote=True)
-            result.append(f'<figure class="story-photo"><img src="{src}" alt="{safe_caption}" loading="lazy" decoding="async"><figcaption>{safe_caption}</figcaption></figure>')
+            thumb = Path(src)
+            detail = thumb.with_name(thumb.stem + '-detail' + thumb.suffix).as_posix()
+            full = detail if (SITE / detail).is_file() else src
+            result.append(f'<figure class="story-photo"><button type="button" class="story-photo-trigger" data-photo-full="{full}" aria-label="Enlarge photograph: {safe_caption}"><img src="{src}" alt="{safe_caption}" loading="lazy" decoding="async"></button><figcaption>{safe_caption}</figcaption></figure>')
         elif block.startswith('!['):
             raise ValueError(f'Invalid chapter illustration: {block}')
         elif re.fullmatch(r'(?:\*\s*){3,}|-{3,}',block): result.append('<hr>')
