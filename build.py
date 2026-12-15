@@ -12,12 +12,23 @@ def inline(text):
     text = re.sub(r'(?<!\*)\*([^*]+)\*', r'<em>\1</em>', text)
     return text
 
+PHOTO = re.compile(r'!\[([^\]\n]+)\]\((images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp))\)')
+
 def markdown(text):
     result=[]
     for block in re.split(r'\n\s*\n', text.strip()):
         block=block.strip()
         if not block: continue
-        if re.fullmatch(r'(?:\*\s*){3,}|-{3,}',block): result.append('<hr>')
+        photo = PHOTO.fullmatch(block)
+        if photo:
+            caption, src = photo.groups()
+            if not (SITE / src).is_file():
+                raise ValueError(f'Missing chapter illustration: {src}')
+            safe_caption = html.escape(caption, quote=True)
+            result.append(f'<figure class="story-photo"><img src="{src}" alt="{safe_caption}" loading="lazy" decoding="async"><figcaption>{safe_caption}</figcaption></figure>')
+        elif block.startswith('!['):
+            raise ValueError(f'Invalid chapter illustration: {block}')
+        elif re.fullmatch(r'(?:\*\s*){3,}|-{3,}',block): result.append('<hr>')
         elif block.startswith('> '): result.append('<blockquote><p>'+inline(' '.join(x.removeprefix('> ') for x in block.splitlines()))+'</p></blockquote>')
         elif block.startswith('### '): result.append('<h3>'+inline(block[4:])+'</h3>')
         elif block.startswith('## '): result.append('<h2>'+inline(block[3:])+'</h2>')
@@ -35,7 +46,8 @@ def chapter(path):
         if not sep: raise ValueError(f'{path}: invalid metadata line {line!r}')
         meta[key.strip()]=value.strip()
     if not meta.get('title'): raise ValueError(f'{path}: title required')
-    return {'id':path.stem,'title':meta['title'],'group':meta.get('group',''),'words':len(re.findall(r"\b[\w’'-]+\b",body)), 'html':markdown(body)}
+    prose_text = '\n'.join(line for line in body.splitlines() if not PHOTO.fullmatch(line.strip()))
+    return {'id':path.stem,'title':meta['title'],'group':meta.get('group',''),'words':len(re.findall(r"\b[\w’'-]+\b",prose_text)), 'html':markdown(body)}
 
 def build():
     stories=[]

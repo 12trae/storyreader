@@ -3,3 +3,11 @@
 
 /* Literary markup preserved from imported manuscript editions. */
 .prose .chapter-context{font:500 11px/1.6 var(--ui);color:var(--accent);letter-spacing:.08em;text-align:center;margin:0 0 1.25em}.prose .dlg{margin:1.2em 0;padding-left:1em;border-left:1px solid var(--edge)}.prose .dl{margin:.65em 0}.prose .dlg p{margin:.65em 0}.prose .sp,.prose .spk{display:inline-block;font:600 .68em var(--ui);color:var(--accent);margin-right:.65em;letter-spacing:.04em}.prose :is(.think,.cliff,.cliffhanger,.warm,.beat,.inner,.mono,.summit,.pull,.pull-water,.pq,.char,.finale-epigraph){margin:1.5em 0;padding:.85em 1em;border-left:2px solid var(--accent);background:var(--glass)}.prose :is(.think-tag,.cliff-tag,.warm-tag,.beat-tag,.inner-tag,.mono-tag,.summit-tag,.stamp,.stamp-gold,.stamp-blood,.stamp-silver,.char-name,.cast-title){display:block;font:600 .64em/1.6 var(--ui);color:var(--accent);letter-spacing:.1em;margin:0 0 .65em;text-transform:uppercase}.prose :is(.sb,.scene,.finale-rule){text-align:center;margin:1.8em 0;color:var(--accent);letter-spacing:.2em}.prose .scene:empty:after,.prose .finale-rule:empty:after{content:'✧  ✧  ✧'}.prose .cast-entry{padding:1em 0;border-bottom:1px solid var(--edge)}.prose .cast-name{display:block;color:var(--accent);font-family:var(--display);margin-bottom:.4em}.prose .cast-fate{display:block}.prose .final-words{text-align:center;margin-top:3em}.prose .final-orn{color:var(--accent)}
+
+/* Optional archival photographs, positioned at the corresponding passage. */
+.prose{display:flow-root}
+.prose .story-photo{float:right;width:44%;max-width:340px;margin:.35em 0 1.1em 1.25em;padding:8px 8px 10px;background:#d6cbb9;color:#3d352c;border:1px solid #b7aa96;box-shadow:0 6px 20px #0003;break-inside:avoid}
+.prose .story-photo img{display:block;width:100%;height:auto;max-width:100%}
+.prose .story-photo figcaption{font:italic 14px/1.35 var(--bodyfont);text-align:center;margin:8px 3px 0;overflow-wrap:normal}
+.prose hr,.prose h2,.prose h3{clear:both}
+@media(max-width:600px){.prose .story-photo{float:none;width:100%;max-width:480px;margin:1.25em auto}}

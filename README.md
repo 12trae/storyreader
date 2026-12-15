@@ -19,6 +19,16 @@ Open http://localhost:8000. Alternatively open `docs/index.html` directly (Googl
 2. Edit the `title`, optional `group`, and body. Blank lines separate paragraphs. `*italic*`, `**bold**`, `> quote`, `* * *` scene breaks, and `##`/`###` subheadings are supported. Raw HTML is escaped. This is intentionally a small literary Markdown subset, not a full Markdown engine.
 3. Run `python build.py` to preview. Commit and push the source files to `main`. With Pages Actions enabled, the workflow rebuilds and publishes automatically. No HTML/CSS/JS edit is needed for routine chapters.
 
+## Add an in-story photograph
+
+Store an optimized image under `site/images/<story-id>/` (WebP, JPEG or PNG), then add a standalone line between blank lines in the relevant chapter:
+
+```md
+![V and Frederick Caldwell aboard La Touraine — from Eleanor Hayes’s photographs.](images/the-art-of-going-nowhere/v-and-caldwell.webp)
+```
+
+The reader wraps prose around the photograph on wide screens and stacks it between paragraphs on phones. Captions are also alternative text, and image references are checked at build time. Keep illustrations occasional and relevant rather than decorating every page. For The Art of Going Nowhere, use consistent character likenesses and period-appropriate black-and-white or muted sepia archival photography, never revealing a plot event before the reader encounters it. The photograph is a fictional illustration, not an actual historic photograph.
+
 ## Add a story
 
 Copy a demo folder, give it a unique lower-case hyphenated ID, edit `story.json` (title, genre, status, description, symbol and palette), remove the sample chapters, and add your own `001.md`. To hide an entire story from the generated site, set `"draft": true` in its JSON. For a chapter draft, prefix its filename with `_`. **Public repository history still exposes draft source files; keep private manuscripts outside a public repository.** Stable folder and chapter IDs preserve existing links and reading progress. The old demo folders are retained as hidden examples.
