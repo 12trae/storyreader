@@ -61,6 +61,10 @@ def build():
         if meta.get('draft',False): continue
         for key in ('title','genre','status','description'):
             if not isinstance(meta.get(key),str) or not meta[key].strip(): raise ValueError(f'{path}: missing {key}')
+        if 'poster' in meta:
+            poster=meta['poster']
+            if not isinstance(poster,str) or not re.fullmatch(r'images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp)',poster) or not (SITE / poster).is_file():
+                raise ValueError(f'{path}: invalid or missing poster: {poster}')
         chapters=load_legacy(ROOT,meta.get('legacy',[]))
         chapters += [chapter(p) for p in sorted(path.glob('*.md')) if not p.name.startswith('_')]
         if len({c['id'] for c in chapters}) != len(chapters): raise ValueError(f'{path}: duplicate chapter IDs')

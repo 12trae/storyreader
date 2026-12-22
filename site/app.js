@@ -14,10 +14,24 @@ function drawer(open){const mobile=matchMedia('(max-width:850px)').matches;$('co
 function updateProgress(){if(!active||!current||restoring)return;const doc=document.documentElement, max=Math.max(1,doc.scrollHeight-innerHeight);const percent=Math.min(1,Math.max(0,scrollY/max));const old=records[active.id]||{completed:[]};const done=new Set(old.completed||[]);if(percent>.96&&scrollY>0)done.add(current.id);records[active.id]={chapter:current.id,scroll:scrollY,percent,completed:[...done],updated:Date.now()};save('progress',records);$('progress-line').style.width=(percent*100)+'%';storyProgress()}
 function storyProgress(){const done=records[active?.id]?.completed?.length||0,total=active?.chapters.length||1;$('story-progress').style.width=(done/total*100)+'%';$('story-progress-text').textContent=`${done} of ${total} chapters read`}
 function markComplete(){if(!active||!current)return;const old=records[active.id]||{completed:[]};records[active.id]={...old,chapter:current.id,completed:[...new Set([...(old.completed||[]),current.id])],updated:Date.now()};save('progress',records)}
-function makeCard(s){const card=link('book','',url(s));const t=s.theme||{};for(const [k,v] of Object.entries({accent:t.accent||'#d6aa73',glow:t.glow||'#29444b',glow2:t.glow2||'#543b30',bg:t.bg||'#101317'}))card.style.setProperty('--book'+k,v);const art=el('div','book-art');art.append(el('span','',s.symbol||'✧'));art.setAttribute('aria-hidden','true');const body=el('div','book-body');body.append(el('div','eyebrow',s.genre+' · '+s.status),el('h3','',s.title),el('p','',s.description));const foot=el('div','book-foot');foot.append(el('span','',`${s.chapters.length} chapters`),el('strong','',records[s.id]?'Continue →':'Enter story →'));body.append(foot);card.append(art,body);return card}
+function makeCard(s){const card=link('book','',url(s));const t=s.theme||{};for(const [k,v] of Object.entries({accent:t.accent||'#d6aa73',glow:t.glow||'#29444b',glow2:t.glow2||'#543b30',bg:t.bg||'#101317'}))card.style.setProperty('--book'+k,v);const art=el('div','book-art');if(s.poster){art.classList.add('has-poster');const img=el('img');img.src=s.poster;img.alt='';img.loading='lazy';img.decoding='async';art.append(img)}else art.append(el('span','',s.symbol||'✧'));art.setAttribute('aria-hidden','true');const body=el('div','book-body');body.append(el('div','eyebrow',s.genre+' · '+s.status),el('h3','',s.title),el('p','',s.description));const foot=el('div','book-foot');foot.append(el('span','',`${s.chapters.length} chapters`),el('strong','',records[s.id]?'Continue →':'Enter story →'));body.append(foot);card.append(art,body);return card}
 function library(){const q=$('search').value.toLowerCase().trim(), filtered=catalog.filter(s=>[s.title,s.genre,s.description].join(' ').toLowerCase().includes(q));$('books').replaceChildren(...filtered.map(makeCard));$('empty').hidden=!!filtered.length;const recent=catalog.filter(s=>s.chapters.some(c=>c.id===records[s.id]?.chapter)).sort((a,b)=>records[b.id].updated-records[a.id].updated)[0];$('resume').hidden=!recent;if(recent){const c=recent.chapters.find(c=>c.id===records[recent.id].chapter), info=el('div');info.append(el('div','eyebrow','PICK UP WHERE YOU LEFT OFF'),el('h3','',recent.title),el('p','muted',c.title));$('resume').replaceChildren(info,link('primary','Continue reading →',url(recent,c)))}}
 function renderToc(){const nodes=[];let group=null;active.chapters.forEach((c,i)=>{if(c.group!==group){group=c.group;if(group)nodes.push(el('div','toc-group',group))}const a=link('toc-link'+(c===current?' active':''),'',url(active,c));a.append(el('span','',String(i+1).padStart(2,'0')),el('div','',c.title));if(c===current)a.setAttribute('aria-current','page');nodes.push(a)});$('toc').replaceChildren(...nodes)}
-function renderCover(){const s=active,old=records[s.id],resume=s.chapters.find(c=>c.id===old?.chapter);$('cover').replaceChildren(el('div','symbol',s.symbol||'✧'),el('div','eyebrow',s.genre+' · '+s.status),el('h1','',s.title),el('p','',s.description),el('div','cover-meta',`${s.chapters.length} chapters · ${s.chapters.reduce((sum,c)=>sum+c.words,0).toLocaleString()} words`),link('primary',resume?'Continue reading →':'Begin reading →',url(s,resume||s.chapters[0])));if(resume&&resume!==s.chapters[0])$('cover').append(link('back-link','Start from chapter one',url(s,s.chapters[0])))}
+function renderCover(){
+  const s=active,old=records[s.id],resume=s.chapters.find(c=>c.id===old?.chapter), cover=$('cover');
+  cover.classList.toggle('has-poster',Boolean(s.poster));
+  const copy=s.poster?el('div','cover-copy'):cover;
+  cover.replaceChildren();
+  if(s.poster){
+    const button=el('button','cover-poster story-photo-trigger');
+    button.type='button';button.dataset.photoFull=s.poster;
+    button.setAttribute('aria-label','View full poster for '+s.title);
+    const img=el('img');img.src=s.poster;img.alt='Illustrated adventure poster for '+s.title;img.decoding='async';
+    button.append(img);cover.append(button,copy);
+  }else copy.append(el('div','symbol',s.symbol||'✧'));
+  copy.append(el('div','eyebrow',s.genre+' · '+s.status),el('h1','',s.title),el('p','',s.description),el('div','cover-meta',`${s.chapters.length} chapters · ${s.chapters.reduce((sum,c)=>sum+c.words,0).toLocaleString()} words`),link('primary',resume?'Continue reading →':'Begin reading →',url(s,resume||s.chapters[0])));
+  if(resume&&resume!==s.chapters[0])copy.append(link('back-link','Start from chapter one',url(s,s.chapters[0])));
+}
 function renderChapter(){const c=current,i=active.chapters.indexOf(c),prev=active.chapters[i-1],next=active.chapters[i+1];$('chapter-kicker').textContent=[c.group,`Chapter ${String(i+1).padStart(2,'0')}`].filter(Boolean).join(' / ');$('chapter-title').textContent=c.title;$('chapter-meta').textContent=`${Math.max(1,Math.ceil(c.words/220))} min read · ${c.words.toLocaleString()} words`;$('prose').innerHTML=c.html;const a=link('nav-card','',prev?url(active,prev):url(active));a.append(el('small','','← PREVIOUS'),el('span','',prev?.title||'Story cover'));const b=link('nav-card','',next?url(active,next):'#');b.append(el('small','',next?'NEXT CHAPTER →':'BACK TO LIBRARY →'),el('span','',next?.title||'End of available chapters'));b.addEventListener('click',markComplete);$('chapter-nav').replaceChildren(a,b)}
 function route(){if(photoViewer.open){photoOrigin=null;closePhoto();root.classList.remove('photo-viewing');}clearTimeout(timer);const token=++generation;restoring=true;const parts=location.hash.slice(1).split('/').filter(Boolean);let s,c;try{if(parts[0]==='story'){s=catalog.find(x=>x.id===decodeURIComponent(parts[1]||''));c=s?.chapters.find(x=>x.id===decodeURIComponent(parts[2]||''))}}catch{}active=s||null;current=c||null;theme(active);closeSettings();$('library').hidden=!!active;$('reader-view').hidden=!active;$('contents-toggle').hidden=!active;$('progress-line').style.width='0';document.title=active?`${current?current.title+' · ':''}${active.title} — The Story Archive`:'The Story Archive';$('top-context').textContent=active?active.title:'A collection of worlds';if(!active){library();drawer(false);if(location.hash==='#shelf')requestAnimationFrame(()=>$('shelf').scrollIntoView());else window.scrollTo({top:0,behavior:'instant'});restoring=false;return}$('story-title').textContent=active.title;$('story-genre').textContent=active.genre;storyProgress();renderToc();drawer(!matchMedia('(max-width:850px)').matches);$('cover').hidden=!!current;$('chapter').hidden=!current;if(current){renderChapter();const old=records[active.id], y=old?.chapter===current.id?old.scroll||0:0;const storyId=active.id,chapterId=current.id;requestAnimationFrame(()=>{if(token!==generation)return;window.scrollTo({top:y,behavior:'instant'});restoring=false;records[storyId]={...(records[storyId]||{completed:[]}),chapter:chapterId,scroll:y,updated:Date.now()};updateProgress()})}else{renderCover();window.scrollTo({top:0,behavior:'instant'});restoring=false}}
 
@@ -38,6 +52,11 @@ function openPhoto(trigger){
   photoImage.alt=thumb.alt;
   photoImage.src=thumb.currentSrc||thumb.src;
   $('photo-full-caption').textContent=trigger.closest('figure')?.querySelector('figcaption')?.textContent||thumb.alt;
+  const poster=trigger.classList.contains('cover-poster');
+  photoViewer.setAttribute('aria-label',poster?'Story poster':'Enlarged photograph');
+  $('photo-close').setAttribute('aria-label',poster?'Close poster':'Close photograph');
+  $('photo-expanded').setAttribute('aria-label',poster?'Close enlarged poster':'Close enlarged photograph');
+  photoViewer.querySelector('.photo-viewer-hint').textContent=poster?'Click the poster again to close · Esc':'Click the photograph again to return to reading · Esc';
   photoViewer.showModal();
   root.classList.add('photo-viewing');
   $('photo-expanded').focus({preventScroll:true});
@@ -47,10 +66,12 @@ function openPhoto(trigger){
     detail.src=full;
   }
 }
-$('prose').addEventListener('click',event=>{
+function handlePhotoClick(event){
   const trigger=event.target.closest('.story-photo-trigger');
   if(trigger)openPhoto(trigger);
-});
+}
+$('prose').addEventListener('click',handlePhotoClick);
+$('cover').addEventListener('click',handlePhotoClick);
 $('photo-expanded').addEventListener('click',closePhoto);
 $('photo-close').addEventListener('click',closePhoto);
 photoViewer.addEventListener('click',event=>{if(event.target===photoViewer)closePhoto();});

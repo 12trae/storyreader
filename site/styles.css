@@ -29,3 +29,16 @@ html.photo-viewing{overflow:hidden}
 .photo-close:hover{color:#fff;background:#222}
 .photo-expanded:focus-visible,.photo-close:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 @media(max-width:600px){.photo-viewer-figure{gap:9px}.photo-viewer-figure figcaption{font-size:15px}.photo-viewer-hint{font-size:10px}.photo-close{top:0;right:0}}
+
+/* Optional illustrated story posters: preserve the entire artwork at all sizes. */
+.book-art.has-poster{background:radial-gradient(ellipse at center,var(--bookglow),var(--bookbg));}
+.book-art.has-poster::before,.book-art.has-poster::after{display:none}
+.book-art.has-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 6px 12px #0006)}
+.cover.has-poster{max-width:980px;flex-direction:row;flex-wrap:wrap;gap:clamp(24px,4vw,48px);padding:clamp(20px,4vw,48px);border-radius:16px;min-height:0}
+.cover-poster{display:block;flex:0 1 300px;max-width:100%;min-width:0;padding:0;border-radius:4px;box-shadow:0 14px 40px #0006;overflow:hidden}
+.cover-poster img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;background:var(--panel)}
+.cover-copy{flex:1 1 290px;min-width:0;max-width:480px}
+.cover-copy h1{font-size:clamp(34px,4.4vw,58px)}
+.cover-copy p{font-size:21px}
+.cover-copy .back-link{margin:18px 0 0}
+@media(max-width:600px){.cover.has-poster{padding:18px;gap:22px}.cover-poster{flex:0 1 280px}.cover-copy{flex:1 1 100%}}
