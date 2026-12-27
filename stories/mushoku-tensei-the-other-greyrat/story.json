@@ -1,7 +1,7 @@
 {
   "title": "Mushoku Tensei — The Other Greyrat",
   "genre": "Fantasy · Adventure · Action · Drama · Comedy",
-  "status": "Ongoing · Arc III — Beneath the Bones of Giants",
+  "status": "Ongoing",
   "description": "Rudeus Greyrat isn't the only soul from Earth to awaken in the Greyrat household. His fraternal twin, Vincent, remembers a story that was never supposed to include him. With extraordinary potential, knowledge of the future and ambitions of his own, V begins a second life alongside his brother in the Six-Faced World. A Mushoku Tensei alternate-universe fan story.",
   "symbol": "✦",
   "theme": {
@@ -14,5 +14,16 @@
     "glow2": "#67473d",
     "glass": "#1c2028dc"
   },
-  "poster": "images/mushoku-tensei-the-other-greyrat/poster.webp"
+  "poster": "images/mushoku-tensei-the-other-greyrat/poster.webp",
+  "seasons": [
+    {
+      "title": "Season 1",
+      "start": 1,
+      "end": 31
+    },
+    {
+      "title": "Season 2",
+      "start": 32
+    }
+  ]
 }
