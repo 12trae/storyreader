@@ -1,0 +1,996 @@
+{
+  "atlas": {
+    "src": "images/mushoku-tensei-the-other-greyrat/cast-atlas.jpg",
+    "columns": 4,
+    "rows": 8
+  },
+  "characters": [
+    {
+      "id": "vincent",
+      "name": "Vincent Greyrat",
+      "aliases": [
+        "Vincent",
+        "V"
+      ],
+      "events": [
+        {
+          "chapter": "001",
+          "at": "They named me Vincent.",
+          "category": "Greyrat family",
+          "role": "Protagonist",
+          "summary": "Reincarnated into the Greyrat household as Rudeus’s fraternal twin, retaining memories of his former life.",
+          "status": "Alive",
+          "location": "Buena Village",
+          "relationship": "Viewpoint character"
+        },
+        {
+          "chapter": "009",
+          "at": "I could now maintain Fighting Spirit through an entire morning",
+          "abilities": "Fighting Spirit (Touki), developing North God swordsmanship and controlled lightning; studies magic independently."
+        },
+        {
+          "chapter": "010",
+          "at": "I knew that the Fittoa displacement was a mass teleportation incident.",
+          "location": "Displaced from Fittoa",
+          "affiliation": "Independent"
+        },
+        {
+          "chapter": "017",
+          "at": "You're at Advanced level in the Sword God Style now.",
+          "abilities": "Advanced Sword God Style; North God and Water God training, Fighting Spirit and lightning magic."
+        },
+        {
+          "chapter": "025",
+          "at": "promoted me to A-rank",
+          "role": "A-rank adventurer",
+          "location": "Begaritt"
+        },
+        {
+          "chapter": "025",
+          "at": "we could finally register Negative Space with me as its leader.",
+          "affiliation": "Negative Space — party leader"
+        },
+        {
+          "chapter": "028",
+          "at": "Six days later, I came home from the market to find my mother",
+          "relationship": "Son of Zenith and Paul; rescued Zenith with his companions."
+        },
+        {
+          "chapter": "030",
+          "at": "Lilia appeared in the doorway, wearing a dark dress",
+          "location": "Fittoa resettlement"
+        },
+        {
+          "chapter": "032",
+          "at": "1. Vincent Greyrat — Practical magic and combined combat.",
+          "role": "A-rank adventurer; special student",
+          "location": "Ranoa University of Magic"
+        },
+        {
+          "chapter": "037",
+          "at": "The Longsword of Light.",
+          "abilities": "Demonstrated the Longsword of Light; uses lightning, Fighting Spirit and combined melee/spellcraft."
+        },
+        {
+          "chapter": "043",
+          "at": "We turned eighteen the following day.",
+          "summary": "Vincent is now eighteen, an A-rank adventurer and accomplished swordsman with an independent path."
+        },
+        {
+          "chapter": "043",
+          "at": "I was eighteen years old.",
+          "role": "Independent adventurer",
+          "location": "Travelling north; departed Ranoa University"
+        },
+        {
+          "chapter": "044",
+          "at": "The Longsword of Light had done precisely what I'd wanted it to.",
+          "abilities": "Longsword of Light, Fighting Spirit, North/Water God training, precisely targeted lightning and elemental magic."
+        },
+        {
+          "chapter": "045",
+          "at": "She kissed me again.",
+          "relationship": "Rudeus’s twin; leader of Negative Space; his friendship with Elinalise is becoming romantic."
+        },
+        {
+          "chapter": "045",
+          "at": "Greywash lay below us.",
+          "location": "Greywash, northern Central Continent"
+        }
+      ],
+      "portrait": 0
+    },
+    {
+      "id": "rudeus",
+      "name": "Rudeus Greyrat",
+      "aliases": [
+        "Rudeus",
+        "Rudy"
+      ],
+      "events": [
+        {
+          "chapter": "001",
+          "at": "Rudeus has finally settled down, mistress.",
+          "category": "Greyrat family",
+          "role": "Vincent’s twin brother",
+          "summary": "The other newborn Greyrat son; Vincent recognizes Rudeus from his former life.",
+          "status": "Alive",
+          "relationship": "Fraternal twin",
+          "location": "Buena Village"
+        },
+        {
+          "chapter": "018",
+          "at": "The bells of Millishion were ringing when Rudeus Greyrat discovered",
+          "role": "Travelling magician",
+          "location": "Millishion",
+          "affiliation": "Travels with Eris and Ruijerd"
+        },
+        {
+          "chapter": "030",
+          "at": "Roxy arrived while I was trying to persuade Rudeus to share a stool",
+          "location": "Fittoa resettlement",
+          "status": "Alive",
+          "summary": "Reunited with his brother and family after years away."
+        },
+        {
+          "chapter": "032",
+          "at": "2. Rudeus Greyrat — Elemental magic and practical spellcraft.",
+          "role": "Special student; gifted magician",
+          "location": "Ranoa University of Magic",
+          "abilities": "Elemental magic and practical spellcraft"
+        },
+        {
+          "chapter": "040",
+          "at": "I am happy you found Sylphie.",
+          "relationship": "Vincent’s twin; reunited with Sylphiette"
+        },
+        {
+          "chapter": "043",
+          "at": "We turned eighteen the following day.",
+          "summary": "Eighteen-year-old magician continuing his studies at Ranoa while Vincent takes a different path."
+        }
+      ],
+      "portrait": 1
+    },
+    {
+      "id": "paul",
+      "name": "Paul Greyrat",
+      "aliases": [
+        "Paul"
+      ],
+      "events": [
+        {
+          "chapter": "001",
+          "at": "The man holding me was Paul Greyrat.",
+          "category": "Greyrat family",
+          "role": "Father",
+          "summary": "Vincent and Rudeus’s father, an experienced swordsman.",
+          "status": "Alive",
+          "location": "Buena Village"
+        },
+        {
+          "chapter": "018",
+          "at": "Paul Greyrat, formerly of Buena Village.",
+          "role": "Search party organizer",
+          "location": "Millishion",
+          "summary": "Searching for survivors of the Fittoa displacement."
+        },
+        {
+          "chapter": "030",
+          "at": "The boy told us that Paul had reached the region",
+          "location": "Fittoa resettlement",
+          "status": "Alive",
+          "summary": "Has returned to the region and is working with the search office."
+        }
+      ],
+      "portrait": 2
+    },
+    {
+      "id": "zenith",
+      "name": "Zenith Greyrat",
+      "aliases": [
+        "Zenith"
+      ],
+      "events": [
+        {
+          "chapter": "001",
+          "at": "The woman lying in the bed was Zenith Greyrat.",
+          "category": "Greyrat family",
+          "role": "Mother",
+          "summary": "Vincent and Rudeus’s mother.",
+          "status": "Alive",
+          "location": "Buena Village"
+        },
+        {
+          "chapter": "014",
+          "at": "the teleportation labyrinth, near Rapan.",
+          "status": "Missing",
+          "summary": "Separated from her family in the displacement; Vincent is investigating a lead toward Begaritt."
+        },
+        {
+          "chapter": "028",
+          "at": "Six days later, I came home from the market to find my mother",
+          "status": "Alive",
+          "role": "Rescued healer",
+          "location": "Begaritt",
+          "summary": "Recovered from the labyrinth and living with Vincent and his companions; able to speak, read and recover normally."
+        },
+        {
+          "chapter": "030",
+          "at": "Vincent Greyrat. And this is my mother. Zenith.",
+          "location": "Fittoa resettlement",
+          "summary": "Returns to the family after the expedition."
+        }
+      ],
+      "portrait": 3
+    },
+    {
+      "id": "lilia",
+      "name": "Lilia Greyrat",
+      "aliases": [
+        "Lilia"
+      ],
+      "events": [
+        {
+          "chapter": "001",
+          "at": "The maid standing beside them was Lilia.",
+          "category": "Greyrat family",
+          "role": "Household attendant",
+          "summary": "A capable member of the Greyrat household.",
+          "status": "Alive",
+          "location": "Buena Village"
+        },
+        {
+          "chapter": "006",
+          "at": "Aisha was born not long afterwards.",
+          "role": "Household attendant; Aisha’s mother",
+          "relationship": "Mother of Aisha"
+        },
+        {
+          "chapter": "027",
+          "at": "Lilia asked Paul about Zenith before they'd finished their first meal",
+          "status": "Alive",
+          "location": "Reunited with Paul after Shirone"
+        },
+        {
+          "chapter": "030",
+          "at": "Lilia appeared in the doorway, wearing a dark dress",
+          "location": "Fittoa resettlement"
+        }
+      ],
+      "portrait": 4
+    },
+    {
+      "id": "norn",
+      "name": "Norn Greyrat",
+      "aliases": [
+        "Norn"
+      ],
+      "events": [
+        {
+          "chapter": "006",
+          "at": "Norn was born first.",
+          "category": "Greyrat family",
+          "role": "Younger sister",
+          "summary": "The daughter of Paul and Zenith, and younger sister of the twins.",
+          "status": "Alive",
+          "location": "Buena Village"
+        },
+        {
+          "chapter": "018",
+          "at": "\"Norn!\"",
+          "location": "Millishion",
+          "summary": "With Paul during the search for the displaced family.",
+          "status": "Alive"
+        },
+        {
+          "chapter": "030",
+          "at": "Outside, the lamps in the settlement were coming on.",
+          "location": "Fittoa resettlement"
+        }
+      ],
+      "portrait": 5
+    },
+    {
+      "id": "aisha",
+      "name": "Aisha Greyrat",
+      "aliases": [
+        "Aisha"
+      ],
+      "events": [
+        {
+          "chapter": "006",
+          "at": "Aisha was born not long afterwards.",
+          "category": "Greyrat family",
+          "role": "Younger half-sister",
+          "summary": "The daughter of Lilia and Paul, and younger half-sister of the twins.",
+          "status": "Alive",
+          "location": "Buena Village"
+        },
+        {
+          "chapter": "030",
+          "at": "Roxy glanced at Lilia and Aisha.",
+          "location": "Fittoa resettlement",
+          "status": "Alive",
+          "summary": "Reunited with the household along with Lilia."
+        }
+      ],
+      "portrait": 6
+    },
+    {
+      "id": "roxy",
+      "name": "Roxy Migurdia",
+      "aliases": [
+        "Roxy"
+      ],
+      "events": [
+        {
+          "chapter": "002",
+          "at": "Roxy Migurdia arrived on a Wednesday.",
+          "category": "Companions",
+          "role": "Magic tutor",
+          "summary": "A travelling Migurd magician who comes to teach the Greyrat twins.",
+          "status": "Alive",
+          "location": "Buena Village",
+          "abilities": "Saint-ranked water magician"
+        },
+        {
+          "chapter": "030",
+          "at": "Roxy arrived while I was trying to persuade Rudeus to share a stool",
+          "location": "Fittoa resettlement",
+          "summary": "A former tutor and ally who has helped the family’s search and reunion."
+        }
+      ],
+      "portrait": 7
+    },
+    {
+      "id": "sylphiette",
+      "name": "Sylphiette",
+      "aliases": [
+        "Sylphie"
+      ],
+      "events": [
+        {
+          "chapter": "005",
+          "at": "The first thing Sylphiette ever did to me",
+          "category": "Companions",
+          "role": "Childhood friend",
+          "summary": "A shy young friend of Rudeus and Vincent in Buena Village.",
+          "status": "Alive",
+          "location": "Buena Village"
+        },
+        {
+          "chapter": "032",
+          "at": "My first thought, with a certain ridiculousness, was that it was Sylphie.",
+          "category": "Academy",
+          "role": "Special student",
+          "summary": "Vincent recognizes his childhood friend beneath the pale-haired student’s disguise.",
+          "location": "Ranoa University of Magic"
+        },
+        {
+          "chapter": "032",
+          "at": "This is Fitz",
+          "aliases": [
+            "Fitz"
+          ],
+          "affiliation": "Royal entourage; Ranoa special students",
+          "abilities": "Exceptional magician"
+        },
+        {
+          "chapter": "040",
+          "at": "I am happy you found Sylphie.",
+          "relationship": "Childhood friend; reunited with Rudeus"
+        }
+      ],
+      "portrait": 8
+    },
+    {
+      "id": "eris",
+      "name": "Eris Boreas Greyrat",
+      "aliases": [
+        "Eris"
+      ],
+      "events": [
+        {
+          "chapter": "009",
+          "at": "Eris Boreas Greyrat appeared.",
+          "category": "Boreas household",
+          "role": "Boreas noblewoman",
+          "summary": "A spirited young member of the Boreas household and Rudeus’s pupil.",
+          "status": "Alive",
+          "location": "Roa"
+        },
+        {
+          "chapter": "018",
+          "at": "Ruijerd had arrived. His forehead was concealed",
+          "category": "Adventurers",
+          "role": "Travelling swordswoman",
+          "location": "Millishion",
+          "affiliation": "Travels with Rudeus and Ruijerd"
+        },
+        {
+          "chapter": "031",
+          "at": "I want to study with the Sword God. Gal Farion.",
+          "summary": "Determined to become stronger and seek instruction from the Sword God.",
+          "role": "Aspiring Sword God pupil"
+        },
+        {
+          "chapter": "031",
+          "at": "A little later, we watched the two of them ride out",
+          "location": "Departed with Ghislaine toward Sword Sanctum"
+        }
+      ],
+      "portrait": 9
+    },
+    {
+      "id": "ghislaine",
+      "name": "Ghislaine Dedoldia",
+      "aliases": [
+        "Ghislaine"
+      ],
+      "events": [
+        {
+          "chapter": "006",
+          "at": "The following week, Ghislaine Dedoldia arrived",
+          "category": "Adventurers",
+          "role": "Beastfolk swordswoman",
+          "summary": "A powerful swordswoman associated with the Boreas household.",
+          "status": "Alive",
+          "location": "Buena Village"
+        },
+        {
+          "chapter": "017",
+          "at": "You're at Advanced level in the Sword God Style now.",
+          "category": "Companions",
+          "role": "Sword mentor and travelling companion",
+          "relationship": "Vincent’s mentor and expedition ally",
+          "abilities": "Sword God Style; experienced swordswoman"
+        },
+        {
+          "chapter": "025",
+          "at": "we could finally register Negative Space with me as its leader.",
+          "affiliation": "Negative Space"
+        },
+        {
+          "chapter": "031",
+          "at": "A little later, we watched the two of them ride out",
+          "location": "Departed with Eris toward Sword Sanctum"
+        }
+      ],
+      "portrait": 10
+    },
+    {
+      "id": "elinalise",
+      "name": "Elinalise Dragonroad",
+      "aliases": [
+        "Elinalise"
+      ],
+      "events": [
+        {
+          "chapter": "021",
+          "at": "That's the one. Elinalise Dragonroad.",
+          "category": "Adventurers",
+          "role": "Elf adventurer",
+          "summary": "An experienced elf adventurer, a former companion of Paul, Zenith and Ghislaine.",
+          "status": "Alive",
+          "location": "East Port"
+        },
+        {
+          "chapter": "021",
+          "at": "a condition she'd lived with for a very long time",
+          "summary": "An experienced elf warrior who manages her longstanding condition and travel arrangements herself."
+        },
+        {
+          "chapter": "025",
+          "at": "we could finally register Negative Space with me as its leader.",
+          "category": "Companions",
+          "affiliation": "Negative Space",
+          "role": "Party companion",
+          "abilities": "Sword and buckler; veteran adventurer"
+        },
+        {
+          "chapter": "042",
+          "at": "Elinalise had apparently been taking her commission seriously.",
+          "location": "Ranoa",
+          "relationship": "Vincent’s travelling companion"
+        },
+        {
+          "chapter": "045",
+          "at": "She kissed me again.",
+          "relationship": "Vincent’s travelling companion; reciprocal romantic interest"
+        },
+        {
+          "chapter": "045",
+          "at": "Greywash lay below us.",
+          "location": "Greywash"
+        }
+      ],
+      "portrait": 11
+    },
+    {
+      "id": "aleria",
+      "name": "Aleria",
+      "aliases": [
+        "Aleria"
+      ],
+      "events": [
+        {
+          "chapter": "023",
+          "at": "Aleria sat opposite me and began explaining,",
+          "category": "Companions",
+          "role": "Guide and mapmaker",
+          "summary": "A young, knowledgeable mapmaker in Begaritt who cares about reliable routes and practical information.",
+          "status": "Alive",
+          "location": "Begaritt"
+        },
+        {
+          "chapter": "024",
+          "at": "Well, I think we've got ourselves a guide.",
+          "relationship": "Guide and healing companion of Vincent’s expedition",
+          "role": "Guide and healer"
+        },
+        {
+          "chapter": "025",
+          "at": "we could finally register Negative Space with me as its leader.",
+          "affiliation": "Travelling with Negative Space under a guide agreement"
+        },
+        {
+          "chapter": "029",
+          "at": "Take care of yourself, Aleria.",
+          "status": "Alive",
+          "location": "Central Continent; independent travels",
+          "affiliation": "Independent",
+          "summary": "Parts from the expedition on the Central Continent to pursue her own path."
+        }
+      ],
+      "portrait": 12
+    },
+    {
+      "id": "cliff",
+      "name": "Cliff Grimoire",
+      "aliases": [
+        "Cliff"
+      ],
+      "events": [
+        {
+          "chapter": "032",
+          "at": "4. Cliff Grimoire.",
+          "category": "Academy",
+          "role": "Special student",
+          "summary": "One of the university’s special students; an accomplished scholar.",
+          "status": "Alive",
+          "location": "Ranoa University of Magic"
+        },
+        {
+          "chapter": "043",
+          "at": "We turned eighteen the following day.",
+          "relationship": "Friend of Vincent and Rudeus"
+        }
+      ],
+      "portrait": 13
+    },
+    {
+      "id": "nanahoshi",
+      "name": "Nanahoshi Shizuka",
+      "aliases": [
+        "Nanahoshi"
+      ],
+      "events": [
+        {
+          "chapter": "020",
+          "at": "That's my name. Nanahoshi Shizuka.",
+          "category": "Companions",
+          "role": "Masked traveller",
+          "summary": "A mysterious masked traveller Vincent meets on the road with Orsted.",
+          "status": "Alive",
+          "location": "Near Veycross"
+        },
+        {
+          "chapter": "038",
+          "at": "Nanahoshi's workroom was not at all like",
+          "aliases": [
+            "Silent Sevenstar"
+          ],
+          "category": "Academy",
+          "role": "Independent summoning researcher",
+          "location": "Ranoa University of Magic",
+          "summary": "Nanahoshi pursues research into summoning and transportation magic.",
+          "relationship": "Research collaborator"
+        }
+      ],
+      "portrait": 14
+    },
+    {
+      "id": "ruijerd",
+      "name": "Ruijerd Superdia",
+      "aliases": [
+        "Ruijerd"
+      ],
+      "events": [
+        {
+          "chapter": "018",
+          "at": "Ruijerd had arrived. His forehead was concealed",
+          "category": "Adventurers",
+          "role": "Spear-wielding adventurer",
+          "summary": "A formidable Superd warrior travelling with Rudeus and Eris.",
+          "status": "Alive",
+          "location": "Millishion",
+          "affiliation": "Rudeus and Eris’s travelling company",
+          "abilities": "Spear combat"
+        }
+      ],
+      "portrait": 15
+    },
+    {
+      "id": "talhand",
+      "name": "Talhand",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "021",
+          "at": "Talhand had not yet found reason to move",
+          "category": "Adventurers",
+          "role": "Dwarf adventurer",
+          "summary": "A veteran dwarf magician and old companion of the Greyrat expedition.",
+          "status": "Alive",
+          "location": "East Port"
+        },
+        {
+          "chapter": "025",
+          "at": "we could finally register Negative Space with me as its leader.",
+          "category": "Companions",
+          "affiliation": "Negative Space"
+        },
+        {
+          "chapter": "029",
+          "at": "had his name removed from Negative Space's formal party record.",
+          "category": "Adventurers",
+          "affiliation": "Independent; former member",
+          "summary": "His part of the rescue fulfilled, he leaves the party’s formal record."
+        }
+      ],
+      "portrait": 16
+    },
+    {
+      "id": "orsted",
+      "name": "Orsted",
+      "aliases": [
+        "Dragon God"
+      ],
+      "events": [
+        {
+          "chapter": "019",
+          "at": "meeting the Dragon God would be something",
+          "category": "Otherworldly",
+          "role": "Dragon God",
+          "summary": "An immensely dangerous figure whose arrival on the road profoundly affects Vincent and Ghislaine.",
+          "status": "Alive",
+          "location": "Near Veycross"
+        },
+        {
+          "chapter": "020",
+          "at": "That is the greater part of a design used in old transportation magic",
+          "abilities": "Exceptional combat capability and knowledge of ancient transportation magic"
+        }
+      ],
+      "portrait": 17
+    },
+    {
+      "id": "man-god",
+      "name": "Man-God",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "013",
+          "at": "I suppose you could call me the Man-God.",
+          "category": "Otherworldly",
+          "role": "Mysterious visitor",
+          "summary": "A strange entity that addresses Vincent in a vision, offering words and advice.",
+          "status": "Unconfirmed"
+        }
+      ],
+      "portrait": 18
+    },
+    {
+      "id": "philip",
+      "name": "Philip Boreas Greyrat",
+      "aliases": [
+        "Philip"
+      ],
+      "events": [
+        {
+          "chapter": "013",
+          "at": "Philip and Hilda Boreas Greyrat,",
+          "category": "Boreas household",
+          "role": "Boreas nobleman",
+          "summary": "Eris’s father, separated from his household in the displacement.",
+          "status": "Missing"
+        },
+        {
+          "chapter": "013",
+          "at": "Hilda was asleep beneath her blanket and Philip was snoring quietly",
+          "status": "Alive",
+          "location": "Rescued from captivity"
+        }
+      ],
+      "portrait": 19
+    },
+    {
+      "id": "hilda",
+      "name": "Hilda Boreas Greyrat",
+      "aliases": [
+        "Hilda"
+      ],
+      "events": [
+        {
+          "chapter": "013",
+          "at": "Philip and Hilda Boreas Greyrat,",
+          "category": "Boreas household",
+          "role": "Boreas noblewoman",
+          "summary": "Eris’s mother, separated from her household in the displacement.",
+          "status": "Missing"
+        },
+        {
+          "chapter": "013",
+          "at": "Hilda was asleep beneath her blanket and Philip was snoring quietly",
+          "status": "Alive",
+          "location": "Rescued from captivity"
+        }
+      ],
+      "portrait": 20
+    },
+    {
+      "id": "joren",
+      "name": "Joren",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "010",
+          "at": "But Joren knew how to recognise the signs",
+          "category": "Local contacts",
+          "role": "Displaced survivor",
+          "summary": "A man Vincent helps in the aftermath of the displacement, who recognizes signs of settlement.",
+          "status": "Alive"
+        }
+      ],
+      "portrait": 21
+    },
+    {
+      "id": "edran",
+      "name": "Edran Vale",
+      "aliases": [
+        "Edran"
+      ],
+      "events": [
+        {
+          "chapter": "019",
+          "at": "His name was Edran Vale.",
+          "category": "Local contacts",
+          "role": "Surveyor and antiquarian",
+          "summary": "An experienced collector and surveyor interested in inscriptions and old stonework.",
+          "status": "Alive",
+          "location": "Veycross"
+        }
+      ],
+      "portrait": 22
+    },
+    {
+      "id": "mirabel",
+      "name": "Mirabel",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "023",
+          "at": "It was rather difficult to dislike Mirabel.",
+          "category": "Local contacts",
+          "role": "Caravan healer",
+          "summary": "A practical healer associated with the caravan routes of Begaritt.",
+          "status": "Alive",
+          "location": "Begaritt"
+        }
+      ],
+      "portrait": 23
+    },
+    {
+      "id": "rellan",
+      "name": "Rellan",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "024",
+          "at": "Rellan looked at Ghislaine.",
+          "category": "Local contacts",
+          "role": "Surveyor and guide",
+          "summary": "Aleria’s father, an experienced route surveyor and mapmaker.",
+          "status": "Alive",
+          "location": "Three Wells"
+        }
+      ],
+      "portrait": 24
+    },
+    {
+      "id": "zanoba",
+      "name": "Zanoba Shirone",
+      "aliases": [
+        "Zanoba"
+      ],
+      "events": [
+        {
+          "chapter": "032",
+          "at": "6. Zanoba Shirone.",
+          "category": "Academy",
+          "role": "Special student",
+          "summary": "A prince studying as one of Ranoa’s special students.",
+          "status": "Alive",
+          "location": "Ranoa University of Magic"
+        },
+        {
+          "chapter": "035",
+          "at": "Julie, then.",
+          "relationship": "Works with Rudeus and Julie"
+        }
+      ],
+      "portrait": 25
+    },
+    {
+      "id": "julie",
+      "name": "Julie",
+      "aliases": [
+        "Juliette"
+      ],
+      "events": [
+        {
+          "chapter": "035",
+          "at": "Julie, then.",
+          "category": "Academy",
+          "role": "Young apprentice",
+          "summary": "A young girl given a choice of name, who begins learning alongside Zanoba and Rudeus.",
+          "status": "Alive",
+          "location": "Ranoa",
+          "relationship": "Apprentice"
+        }
+      ],
+      "portrait": 26
+    },
+    {
+      "id": "ariel",
+      "name": "Ariel Anemoi Asura",
+      "aliases": [
+        "Ariel"
+      ],
+      "events": [
+        {
+          "chapter": "032",
+          "at": "7. Ariel Anemoi Asura.",
+          "category": "Academy",
+          "role": "Asuran royal; special student",
+          "summary": "A member of the Asuran royal family at Ranoa, with her own entourage and responsibilities.",
+          "status": "Alive",
+          "location": "Ranoa"
+        }
+      ],
+      "portrait": 27
+    },
+    {
+      "id": "luke",
+      "name": "Luke Notos Greyrat",
+      "aliases": [
+        "Luke"
+      ],
+      "events": [
+        {
+          "chapter": "032",
+          "at": "8. Luke Notos Greyrat.",
+          "category": "Academy",
+          "role": "Special student",
+          "summary": "A member of Ariel’s entourage at the university.",
+          "status": "Alive",
+          "location": "Ranoa"
+        },
+        {
+          "chapter": "034",
+          "at": "Allow me to introduce myself. Luke Notos Greyrat.",
+          "relationship": "Relative in the wider Greyrat family"
+        }
+      ],
+      "portrait": 28
+    },
+    {
+      "id": "linia",
+      "name": "Linia Dedoldia",
+      "aliases": [
+        "Linia"
+      ],
+      "events": [
+        {
+          "chapter": "032",
+          "at": "9. Linia Dedoldia.",
+          "category": "Academy",
+          "role": "Beastfolk special student",
+          "summary": "An outspoken beastfolk student at Ranoa.",
+          "status": "Alive",
+          "location": "Ranoa University of Magic"
+        }
+      ],
+      "portrait": 29
+    },
+    {
+      "id": "pursena",
+      "name": "Pursena Adoldia",
+      "aliases": [
+        "Pursena"
+      ],
+      "events": [
+        {
+          "chapter": "032",
+          "at": "10. Pursena Adoldia.",
+          "category": "Academy",
+          "role": "Beastfolk special student",
+          "summary": "A beastfolk student at Ranoa, frequently in the company of Linia.",
+          "status": "Alive",
+          "location": "Ranoa University of Magic"
+        }
+      ],
+      "portrait": 30
+    },
+    {
+      "id": "badigadi",
+      "name": "Badigadi",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "037",
+          "at": "\"Badigadi,\" said a voice behind us.",
+          "category": "Otherworldly",
+          "role": "Visiting demon king",
+          "summary": "A formidable visitor seeking to meet Rudeus at the university.",
+          "status": "Alive",
+          "location": "Ranoa"
+        }
+      ],
+      "portrait": 31
+    },
+    {
+      "id": "marella",
+      "name": "Marella Voss",
+      "aliases": [
+        "Marella",
+        "Mistress Voss"
+      ],
+      "events": [
+        {
+          "chapter": "044",
+          "at": "Marella Voss,",
+          "category": "Local contacts",
+          "role": "Westmere broker",
+          "summary": "Elinalise’s acquaintance, whose seal appeared on the Bellcross survey commission.",
+          "status": "Alive",
+          "location": "Westmere"
+        },
+        {
+          "chapter": "045",
+          "at": "Paid in full,",
+          "summary": "Antiquities broker who repays an old debt to Elinalise and supplies Vincent with copies of historical survey material."
+        }
+      ]
+    },
+    {
+      "id": "renalt",
+      "name": "Renalt",
+      "aliases": [
+        "Mr Renalt"
+      ],
+      "events": [
+        {
+          "chapter": "045",
+          "at": "Renalt. He's a dealer in metalwork and old magical implements.",
+          "category": "Local contacts",
+          "role": "Antiquities dealer",
+          "summary": "A wealthy dealer with an interest in the survey and the Greywash site.",
+          "status": "Alive",
+          "location": "Westmere"
+        }
+      ]
+    }
+  ]
+}

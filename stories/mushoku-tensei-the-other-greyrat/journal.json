@@ -1,0 +1,317 @@
+{
+  "entries": [
+    {
+      "chapter": "001",
+      "at": "They named me Vincent.",
+      "kind": "status",
+      "fields": {
+        "name": "Vincent Greyrat",
+        "age": "Newborn",
+        "location": "Buena Village, Fittoa",
+        "affiliation": "Greyrat household",
+        "note": "A second life in the world he remembers."
+      }
+    },
+    {
+      "chapter": "009",
+      "at": "I could now maintain Fighting Spirit through an entire morning",
+      "kind": "status",
+      "fields": {
+        "name": "Vincent Greyrat",
+        "age": "Childhood",
+        "location": "Fittoa",
+        "skill": [
+          "Fighting Spirit (Touki)",
+          "Developing North God techniques",
+          "Controlled lightning"
+        ],
+        "note": "A record of abilities actually demonstrated to this point."
+      }
+    },
+    {
+      "chapter": "010",
+      "at": "I knew that the Fittoa displacement was a mass teleportation incident.",
+      "kind": "scene",
+      "fields": {
+        "title": "After the displacement",
+        "location": "Unfamiliar countryside",
+        "atmosphere": "storm"
+      }
+    },
+    {
+      "chapter": "017",
+      "at": "You're at Advanced level in the Sword God Style now.",
+      "kind": "skill",
+      "fields": {
+        "title": "Advanced Sword God Style",
+        "message": "Ghislaine acknowledges Vincent’s progress."
+      }
+    },
+    {
+      "chapter": "017",
+      "at": "You're at Advanced level in the Sword God Style now.",
+      "kind": "status",
+      "fields": {
+        "name": "Vincent Greyrat",
+        "affiliation": "Travelling with Ghislaine",
+        "skill": [
+          "Advanced Sword God Style",
+          "North God footwork",
+          "Water God training",
+          "Fighting Spirit",
+          "Lightning magic"
+        ]
+      }
+    },
+    {
+      "chapter": "019",
+      "at": "His name was Edran Vale.",
+      "kind": "scene",
+      "fields": {
+        "title": "Veycross",
+        "location": "Eastern Central Continent",
+        "atmosphere": "neutral"
+      }
+    },
+    {
+      "chapter": "020",
+      "at": "That is the greater part of a design used in old transportation magic",
+      "kind": "document",
+      "fields": {
+        "title": "Ancient transportation design",
+        "text": [
+          "Orsted identifies the damaged design copied by Edran and Vincent.",
+          "Its destination and missing sections remain unknown."
+        ]
+      }
+    },
+    {
+      "chapter": "021",
+      "at": "That's the one. Elinalise Dragonroad.",
+      "kind": "scene",
+      "fields": {
+        "title": "East Port",
+        "location": "King Dragon Kingdom",
+        "atmosphere": "warm"
+      }
+    },
+    {
+      "chapter": "024",
+      "at": "Well, I think we've got ourselves a guide.",
+      "kind": "story",
+      "fields": {
+        "title": "The Begaritt expedition",
+        "message": "Aleria joins the search as the group’s guide."
+      }
+    },
+    {
+      "chapter": "025",
+      "at": "promoted me to A-rank",
+      "kind": "status",
+      "fields": {
+        "name": "Vincent Greyrat",
+        "rank": "A",
+        "location": "Begaritt",
+        "affiliation": "Expedition party",
+        "skill": [
+          "Advanced Sword God Style",
+          "Fighting Spirit",
+          "Lightning magic",
+          "North and Water God training"
+        ]
+      }
+    },
+    {
+      "chapter": "025",
+      "at": "we could finally register Negative Space with me as its leader.",
+      "kind": "story",
+      "fields": {
+        "title": "Negative Space",
+        "message": "Vincent becomes the registered leader. Ghislaine and Talhand are recorded as members; Aleria continues under her guide and healer agreement."
+      }
+    },
+    {
+      "chapter": "025",
+      "at": "we could finally register Negative Space with me as its leader.",
+      "kind": "status",
+      "fields": {
+        "name": "Vincent Greyrat",
+        "rank": "A",
+        "location": "Begaritt",
+        "affiliation": "Negative Space — party leader",
+        "skill": [
+          "Advanced Sword God Style",
+          "North and Water God training",
+          "Fighting Spirit",
+          "Lightning magic"
+        ]
+      }
+    },
+    {
+      "chapter": "028",
+      "at": "Six days later, I came home from the market to find my mother",
+      "kind": "clear",
+      "fields": {
+        "title": "Zenith is safe",
+        "message": "Vincent finds his mother recovering and reading Paul’s letters."
+      }
+    },
+    {
+      "chapter": "030",
+      "at": "Vincent Greyrat. And this is my mother. Zenith.",
+      "kind": "scene",
+      "fields": {
+        "title": "Return to Fittoa",
+        "location": "Fittoa resettlement",
+        "atmosphere": "warm"
+      }
+    },
+    {
+      "chapter": "032",
+      "at": "1. Vincent Greyrat — Practical magic and combined combat.",
+      "kind": "status",
+      "fields": {
+        "name": "Vincent Greyrat",
+        "age": "16",
+        "rank": "A",
+        "location": "Ranoa University of Magic",
+        "affiliation": "Negative Space; special student",
+        "skill": [
+          "Practical magic and combined combat",
+          "Swordsmanship",
+          "Lightning magic"
+        ],
+        "note": "University entrance evaluation: practical magic and combined combat."
+      }
+    },
+    {
+      "chapter": "037",
+      "at": "The Longsword of Light.",
+      "kind": "status",
+      "fields": {
+        "name": "Vincent Greyrat",
+        "rank": "A",
+        "location": "Ranoa University of Magic",
+        "affiliation": "Negative Space; special student",
+        "skill": [
+          "Longsword of Light",
+          "Fighting Spirit",
+          "North and Water God training",
+          "Lightning and elemental magic"
+        ],
+        "note": "A demonstrated technique, not an automatic new formal sword rank."
+      }
+    },
+    {
+      "chapter": "037",
+      "at": "The Longsword of Light.",
+      "kind": "skill",
+      "fields": {
+        "title": "The Longsword of Light",
+        "message": "Vincent demonstrates the Sword God technique."
+      }
+    },
+    {
+      "chapter": "043",
+      "at": "I was eighteen years old.",
+      "kind": "status",
+      "fields": {
+        "name": "Vincent Greyrat",
+        "age": "18",
+        "rank": "A",
+        "location": "North road from Sharia",
+        "affiliation": "Negative Space",
+        "skill": [
+          "Longsword of Light",
+          "Fighting Spirit",
+          "North and Water God training",
+          "Lightning and elemental magic"
+        ],
+        "item": [
+          "Ivory travelling coat",
+          "Brass explorer goggles",
+          "Sword and expedition notebooks"
+        ],
+        "note": "Leaves the academy voluntarily to travel with Elinalise."
+      }
+    },
+    {
+      "chapter": "044",
+      "at": "Bellcross is where we join the west road",
+      "kind": "scene",
+      "fields": {
+        "title": "Bellcross",
+        "location": "Northern road",
+        "atmosphere": "storm"
+      }
+    },
+    {
+      "chapter": "044",
+      "at": "The Longsword of Light had done precisely what I'd wanted it to.",
+      "kind": "skill",
+      "fields": {
+        "title": "Lightning and steel",
+        "message": "Vincent severs the construct’s joint and disrupts a damaged conductor with controlled lightning."
+      }
+    },
+    {
+      "chapter": "044",
+      "at": "Marella Voss,",
+      "kind": "document",
+      "fields": {
+        "title": "Bellcross survey",
+        "text": [
+          "Compare with specimen D. Probable survival from the old Dragonfolk roads.",
+          "Marella Voss is the link to the original instructions."
+        ]
+      }
+    },
+    {
+      "chapter": "045",
+      "at": "Register of those received?",
+      "kind": "document",
+      "fields": {
+        "title": "Specimen D · Greywash",
+        "text": [
+          "D. The lower house at Greywash. Both hollows intact. Metal absent. Later script above eastern opening.",
+          "Register of those received?",
+          "The surveyor’s reading is tentative; the purpose of the structure remains unverified."
+        ]
+      }
+    },
+    {
+      "chapter": "045",
+      "at": "Greywash lay below us.",
+      "kind": "scene",
+      "fields": {
+        "title": "Greywash",
+        "location": "Northern slate-working valley",
+        "atmosphere": "neutral"
+      }
+    },
+    {
+      "chapter": "045",
+      "at": "Greywash lay below us.",
+      "kind": "status",
+      "fields": {
+        "name": "Vincent Greyrat",
+        "age": "18",
+        "rank": "A",
+        "location": "Greywash",
+        "affiliation": "Negative Space — travelling with Elinalise",
+        "skill": [
+          "Longsword of Light",
+          "Fighting Spirit",
+          "North and Water God training",
+          "Lightning and elemental magic"
+        ],
+        "item": [
+          "Four old survey copies",
+          "Map and letter of introduction",
+          "Sword and travelling kit"
+        ],
+        "note": "Investigating a possible ancient receiving house. No confirmed working transportation formation."
+      }
+    }
+  ]
+}

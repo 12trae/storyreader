@@ -187,3 +187,11 @@ The ORV story includes a public reference file and original illustrative portrai
 - Keep aliases accurate and specific. Matching is case-sensitive and word-aware in the prose, while encyclopedia search is case-insensitive over currently revealed information.
 - When writing new chapters, append public reveal events for newly introduced characters and changed status/locations/relationships only when depicted. Run `python -m unittest test_narrative.py test_cast.py`, `python build.py`, `node test_recent.js` and `node test_cast.js` before publishing. The latter uses the generated catalog.
 
+
+### Optional adventure journal (The Other Greyrat)
+
+The Greyrat story uses `story.json`'s `presentation.profile = "greyrat-journal"`. This reuses the reader's narrative engine with a warm fantasy journal instead of the Star Stream aesthetic. Its three reading modes are Literary (original prose; editorial inserts removed), Enhanced (cards), and Immersive (restrained scene effects, honoring reduced motion).
+
+- Maintain `stories/mushoku-tensei-the-other-greyrat/characters.json` with public, passage-linked cast updates; aliases revealed later belong on the relevant event, not the initial profile. Portrait indices refer to the 4-column × 8-row atlas; characters without assigned artwork use monograms.
+- `journal.json` is a sidecar, not manuscript content. Entries contain `chapter`, `at` (unique passage text), `kind`, and `fields`; use `occurrence` only for intentional repeated anchors. In reading order, each card is inserted after its anchor, and the cast reveal coordinates are adjusted automatically. Never include unpublished lore, private continuity or future identities.
+- Before publishing a chapter, update these files where new information warrants it, run `python build.py`, `python -m unittest test_cast test_narrative test_greyrat`, and `node test_cast.js && node test_greyrat.js && node test_recent.js`. Skip filler cards; the manuscript and word count remain unchanged.

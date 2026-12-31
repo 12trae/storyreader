@@ -11,6 +11,19 @@
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   const validModes = ['literary','enhanced','immersive'];
   const messages = new Set(['constellation','coins','system','warning','clear']);
+  const journalMessages = new Set(['scene','skill','item','story','document','clear','memory']);
+  const isJournal = () => state?.story.presentation?.profile === 'greyrat-journal';
+  function panelLabels(journal) {
+    toggle.querySelector('span').textContent=journal?'Journal':'Story panel';
+    toggle.setAttribute('aria-label',journal?'Adventure journal':'Story panel');
+    document.getElementById('narrative-panel-title').textContent=journal?'Adventure journal':'Story panel';
+    panel.querySelector('.narrative-panel-kicker').textContent=journal?'The Other Greyrat':'Story presentation';
+    panel.querySelector('[data-narrative-tab="profile"]').textContent=journal?'Record':'Profile';
+    panel.querySelector('[data-narrative-tab="broadcast"]').textContent=journal?'Notes':'Broadcast';
+    profile.setAttribute('aria-label',journal?'Current adventurer record':'Current profile');
+    feed.setAttribute('aria-label',journal?'Reached chapter notes':'Reached broadcast messages');
+    panel.querySelector('footer').textContent=journal?'Record and notes reflect only the story passages reached. These are editorial references, not an in-world system.':'Profile includes earlier chapters and information reached here. Broadcast shows only messages reached in this chapter.';
+  }
   let state = null, prefs = {presentation:'enhanced',motion:'on'}, frame = 0, animationFrame = 0;
   let tab = 'profile', focusOrigin = null, points = [], lastMode = '', activeGlitch = null, glitchTimer = 0;
   const reduced = () => prefs.motion === 'off' || mq.matches;
@@ -38,7 +51,9 @@
     if (!nodes.length && !past.active && !past.status && !past.scene) return;
     state = {story, chapter, nodes, past, ready:false, seen:new Set(), status:null, feed:[], reached:0, scene:null, active:false, lastPanel:''};
     toggle.hidden = true;
-    root.dataset.narrativeProfile = 'on';
+    root.dataset.narrativeProfile = isJournal() ? 'greyrat-journal' : 'on';
+    panelLabels(isJournal());
+    tab='profile';
   }
   function ready() {
     if (!state) return;
@@ -87,7 +102,7 @@
   }
   function setScene(scene, active) {
     const styled = prefs.presentation !== 'literary';
-    root.dataset.narrativeTheme = styled && active ? 'star-stream' : '';
+    root.dataset.narrativeTheme = styled && active && !isJournal() ? 'star-stream' : '';
     root.dataset.narrativeAtmosphere = styled ? (scene?.dataset.atmosphere || '') : '';
     const image = immersive() ? scene?.dataset.sceneImage : '';
     // The builder only permits validated local paths; don't interpolate arbitrary URLs.
@@ -111,7 +126,7 @@
       if (kind === 'scene') scene = node;
       if (node.dataset.effect === 'activate') active = true;
       if (node.dataset.effect === 'reset') {active = false; scene = null;}
-      if (messages.has(kind)) visibleMessages.push(node);
+      if ((isJournal()?journalMessages:messages).has(kind)) visibleMessages.push(node);
       if (!state.seen.has(node)) {
         state.seen.add(node);
         if (!initial && kind === 'effect') effect(node);
@@ -123,7 +138,7 @@
     state.status = status; state.feed = visibleMessages;
     state.active = active; state.scene = scene; state.reached = reached.length;
     setScene(scene,active);
-    toggle.hidden = prefs.presentation === 'literary' || !(active || status || visibleMessages.length);
+    toggle.hidden = prefs.presentation === 'literary' || !(active || status || visibleMessages.length || (isJournal() && scene));
     if (toggle.hidden) closePanel();
     if (panel.open) renderPanel();
   }
@@ -134,11 +149,11 @@
     state.lastPanel = key;
     profile.replaceChildren();
     if (state.status) profile.append(state.status.cloneNode(true));
-    else profile.append(text('p','narrative-empty','No profile has been revealed at this point in the chapter.'));
+    else profile.append(text('p','narrative-empty',isJournal()?'No adventurer record has been reached yet.':'No profile has been revealed at this point in the chapter.'));
     feed.replaceChildren();
     if (state.feed.length) {
       for (const item of state.feed) feed.append(item.cloneNode(true));
-    } else feed.append(text('p','narrative-empty','No broadcast messages have been reached yet.'));
+    } else feed.append(text('p','narrative-empty',isJournal()?'No journal notes have been reached in this chapter yet.':'No broadcast messages have been reached yet.'));
   }
   function selectTab(value) {
     tab = value;
@@ -185,7 +200,7 @@
     ctx.clearRect(0,0,canvas.width,canvas.height);
     for (const p of points) {
       p.y -= p.speed; if(p.y<0)p.y=canvas.height;
-      ctx.fillStyle = 'rgba(147,179,233,'+p.opacity+')';
+      ctx.fillStyle = (isJournal()?'rgba(214,157,94,':'rgba(147,179,233,')+p.opacity+')';
       ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
     }
     animationFrame = requestAnimationFrame(drawParticles);
@@ -208,7 +223,7 @@
     delete root.dataset.narrativeAtmosphere;
     delete root.dataset.narrativeSceneImage;
     background.style.backgroundImage='';
-    toggle.hidden=true; profile.replaceChildren(); feed.replaceChildren(); state=null;
+    toggle.hidden=true; profile.replaceChildren(); feed.replaceChildren(); state=null;panelLabels(false);
   }
   function preferences(next) {
     const mode = validModes.includes(next.presentation) ? next.presentation : 'enhanced';

@@ -127,3 +127,36 @@
 }
 [data-motion="off"] .narrative-scene-background,[data-motion="off"][data-narrative-profile="on"] body {transition:none!important}
 @media(prefers-reduced-motion:reduce){.narrative-scene-background,[data-narrative-profile="on"] body{transition:none!important}}
+
+/* The Other Greyrat: a grounded field journal, not a Star Stream system. */
+[data-narrative-profile="greyrat-journal"] body {transition:background-color .65s ease,color .35s ease}
+[data-narrative-profile="greyrat-journal"]:not([data-presentation="literary"]) .narrative-block {
+  --nr-panel:#24252c;--nr-fg:#f1e8db;--nr-muted:#c6b8a7;--nr-edge:#806550;--nr-accent:#e4ab77;
+  --aug-border-all:0;--aug-border-bg:transparent;
+  border:1px solid var(--nr-edge);border-radius:11px;clip-path:none;box-shadow:0 10px 24px #0001;
+}
+[data-narrative-profile="greyrat-journal"] .narrative-block::before,
+[data-narrative-profile="greyrat-journal"] .narrative-block::after {display:none!important}
+[data-narrative-profile="greyrat-journal"] .narrative-title {font-family:var(--display);font-weight:500;letter-spacing:0;font-size:clamp(20px,3vw,26px)}
+[data-narrative-profile="greyrat-journal"]:not([data-presentation="literary"]) .narrative-scene {
+  --nr-panel:transparent;--nr-fg:var(--ink);--nr-muted:var(--dim);--nr-accent:var(--accent);--nr-edge:var(--edge);
+  border-width:1px 0;border-radius:0;box-shadow:none;
+}
+[data-narrative-profile="greyrat-journal"]:not([data-presentation="literary"]) .narrative-document {
+  --nr-panel:#2d2722;--nr-fg:#f3e5d3;--nr-muted:#cebba4;--nr-edge:#967653;--nr-accent:#e0bb83;
+  font:500 15px/1.65 var(--ui);
+}
+[data-narrative-profile="greyrat-journal"]:not([data-presentation="literary"]) .narrative-clear {
+  --nr-panel:#242c27;--nr-edge:#75806b;--nr-fg:#e9efdf;--nr-accent:#adc598;--nr-muted:#c8d0bb;
+}
+[data-mode="light"][data-narrative-profile="greyrat-journal"]:not([data-presentation="literary"]) .narrative-block {
+  --nr-panel:#f3e7d7;--nr-fg:#392a20;--nr-muted:#6b574b;--nr-edge:#b49a7b;--nr-accent:#8a5129;
+}
+[data-mode="light"][data-narrative-profile="greyrat-journal"]:not([data-presentation="literary"]) .narrative-scene {
+  --nr-panel:transparent;--nr-fg:var(--ink);--nr-muted:var(--dim);--nr-edge:var(--edge);--nr-accent:var(--accent);
+}
+[data-presentation="literary"] [data-editorial="true"] {display:none!important}
+[data-narrative-profile="greyrat-journal"][data-narrative-atmosphere="storm"] .narrative-scene-background {background-color:#4b505b}
+[data-narrative-profile="greyrat-journal"][data-narrative-atmosphere="warm"] .narrative-scene-background {background-color:#745236}
+[data-motion="off"][data-narrative-profile="greyrat-journal"] body {transition:none!important}
+@media(prefers-reduced-motion:reduce){[data-narrative-profile="greyrat-journal"] body{transition:none!important}}

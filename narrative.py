@@ -21,7 +21,7 @@ SCHEMAS = {
     'scenario': {'title', 'difficulty', 'time', 'reward', 'failure', 'condition', 'message'},
     'clear': {'title', 'message', 'reward'}, 'story': {'title', 'message'},
     'skill': {'title', 'message'}, 'item': {'title', 'message'},
-    'status': {'name', 'sponsor', 'strength', 'physique', 'agility', 'magic', 'coins', 'attribute', 'skill', 'story', 'item', 'note'},
+    'status': {'name', 'sponsor', 'strength', 'physique', 'agility', 'magic', 'coins', 'attribute', 'skill', 'story', 'item', 'note', 'age', 'rank', 'affiliation', 'location'},
     'scene': {'title', 'location', 'time', 'atmosphere', 'image'},
     'pov': {'name', 'title'}, 'document': {'title', 'from', 'to', 'text'},
     'memory': {'title', 'text'}, 'portrait': {'name', 'image', 'caption'},
@@ -83,7 +83,7 @@ def blocks(text):
     for paragraph in flush():
         yield None, paragraph
 
-def render(kind, fields, site, inline):
+def render(kind, fields, site, inline, profile=None):
     esc = lambda value: html.escape(str(value), quote=True)
     val = lambda key: fields.get(key, [''])[0]
     paragraph = lambda key: ''.join(f'<p>{inline(v)}</p>' for v in fields.get(key, []))
@@ -103,7 +103,8 @@ def render(kind, fields, site, inline):
     if kind == 'coins' and not re.fullmatch(r'[1-9][0-9]{0,11}', val('amount')):
         raise ValueError('Coin amount must be a positive whole number (max 12 digits)')
     attrs.append('data-augmented-ui="tl-clip br-clip border"')
-    header = f'<div class="narrative-label"><span aria-hidden="true" class="narrative-symbol"></span>{esc(LABELS[kind])}</div>'
+    label = ({'status':'Adventurer record','scene':'Location','skill':'Technique demonstrated','story':'Milestone','clear':'Expedition record','document':'Recovered record','memory':'Recollection','item':'Equipment','pov':'Viewpoint','effect':'Transition'}.get(kind, LABELS[kind]) if profile=='greyrat-journal' else LABELS[kind])
+    header = f'<div class="narrative-label"><span aria-hidden="true" class="narrative-symbol"></span>{esc(label)}</div>'
     title = val('title')
     body = ''
     if kind == 'constellation':
@@ -119,9 +120,9 @@ def render(kind, fields, site, inline):
     elif kind == 'status':
         title = val('name')
         if val('sponsor'): body += f'<div class="narrative-sponsor">Sponsor: {esc(val("sponsor"))}</div>'
-        rows = [('strength','Strength'), ('physique','Physique'), ('agility','Agility'), ('magic','Magic Power'), ('coins','Coins')]
+        rows = [('age','Age'), ('rank','Adventurer rank'), ('affiliation','Affiliation'), ('location','Location'), ('strength','Strength'), ('physique','Physique'), ('agility','Agility'), ('magic','Magic Power'), ('coins','Coins')]
         body += '<dl class="narrative-grid">'+''.join(f'<div><dt>{label}</dt><dd>{esc(val(key))}</dd></div>' for key,label in rows if val(key))+'</dl>'
-        for key,label in [('attribute','Attributes'), ('skill','Skills'), ('story','Stories'), ('item','Inventory')]:
+        for key,label in [('attribute','Attributes'), ('skill','Skills'), ('story','Milestones' if profile=='greyrat-journal' else 'Stories'), ('item','Equipment' if profile=='greyrat-journal' else 'Inventory')]:
             if key in fields:
                 body += f'<div class="narrative-list"><strong>{label}</strong><ul>'+''.join(f'<li>{inline(v)}</li>' for v in fields[key])+'</ul></div>'
         body += paragraph('note')
@@ -148,7 +149,7 @@ def render(kind, fields, site, inline):
     else:
         body = paragraph('message') + (f'<p class="narrative-muted">Reward: {esc(val("reward"))}</p>' if val('reward') else '')
     heading = f'<div class="narrative-title">{inline(title)}</div>' if title else ''
-    return f'<section class="narrative-block narrative-{kind}" {" ".join(attrs)} aria-label="{esc(LABELS[kind])}">{header}{heading}{body}</section>'
+    return f'<section class="narrative-block narrative-{kind}" {" ".join(attrs)} aria-label="{esc(label)}">{header}{heading}{body}</section>'
 
 def has_blocks(text):
     return any(kind is not None for kind, _ in blocks(text))

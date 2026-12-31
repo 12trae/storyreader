@@ -10,7 +10,7 @@ import re
 
 FIELDS = {'role', 'summary', 'category', 'status', 'relationship', 'sponsor',
           'abilities', 'location', 'affiliation'}
-CATEGORIES = {'People', 'Incarnations', 'Constellations', 'Dokkaebis', 'Other'}
+CATEGORIES = {'People', 'Incarnations', 'Constellations', 'Dokkaebis', 'Other', 'Greyrat family', 'Companions', 'Boreas household', 'Adventurers', 'Academy', 'Otherworldly', 'Local contacts'}
 IMAGE = re.compile(r'images/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)$')
 IDENT = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*$')
 VOID = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
@@ -75,7 +75,7 @@ def compile_cast(raw, chapters, site):
         require(isinstance(name, str) and 1 <= len(name.strip()) <= 100, f'{ident}: invalid name')
         ids.add(ident)
         aliases = person.get('aliases', [])
-        require(isinstance(aliases, list) and all(isinstance(a, str) and 2 <= len(a.strip()) <= 100 for a in aliases),
+        require(isinstance(aliases, list) and all(isinstance(a, str) and (2 <= len(a.strip()) <= 100 or re.fullmatch(r'[A-Z]', a)) for a in aliases),
                 f'{ident}: invalid aliases')
         aliases = list(dict.fromkeys([name, *aliases]))
         for alias in aliases:
@@ -93,7 +93,7 @@ def compile_cast(raw, chapters, site):
         compiled = []
         position = (-1, -1)
         for event in events:
-            require(isinstance(event, dict) and set(event) <= FIELDS | {'chapter','at','occurrence'},
+            require(isinstance(event, dict) and set(event) <= FIELDS | {'chapter','at','occurrence','aliases'},
                     f'{ident}: unknown event fields')
             cid, at = event.get('chapter'), event.get('at')
             require(cid in chapter_map and isinstance(at, str) and normalize(at),
@@ -111,13 +111,19 @@ def compile_cast(raw, chapters, site):
             require((index, block) >= position, f'{ident}: events must be in reading order')
             position = (index, block)
             fields = {k: v for k,v in event.items() if k in FIELDS}
-            require(fields and all(isinstance(v, str) and 0 < len(v.strip()) <= 500 for v in fields.values()),
+            new_aliases = event.get('aliases', [])
+            require(isinstance(new_aliases, list) and all(isinstance(a, str) and 2 <= len(a.strip()) <= 100 for a in new_aliases), f'{ident}: invalid revealed aliases')
+            for alias in new_aliases:
+                key = alias.casefold()
+                require(key not in alias_owner or alias_owner[key] == ident, f'Ambiguous character alias: {alias}')
+                alias_owner[key] = ident
+            require((fields or new_aliases) and all(isinstance(v, str) and 0 < len(v.strip()) <= 500 for v in fields.values()),
                     f'{ident}: invalid profile fields')
             if 'category' in fields:
                 require(fields['category'] in CATEGORIES, f'{ident}: unsupported category')
             if not compiled:
                 require({'category','role','summary'} <= set(fields), f'{ident}: first event needs category, role, summary')
-            compiled.append({'chapter': cid, 'index': index, 'block': block, **fields})
+            compiled.append({'chapter': cid, 'index': index, 'block': block, **fields, **({'aliases': new_aliases} if new_aliases else {})})
         entry = {'id': ident, 'name': name, 'aliases': aliases, 'events': compiled}
         if portrait is not None:
             entry['portrait'] = portrait

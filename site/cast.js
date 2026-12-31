@@ -2,17 +2,19 @@
    beyond a reached passage. Author-only continuity is never included. */
 (() => {
   'use strict';
-  const categories = ['People','Incarnations','Constellations','Dokkaebis','Other'];
+  const categories = ['People','Incarnations','Constellations','Dokkaebis','Greyrat family','Companions','Boreas household','Adventurers','Academy','Otherworldly','Local contacts','Other'];
   const profileFields = ['role','summary','category','status','relationship','sponsor','abilities','location','affiliation'];
   function profileAt(person, index, block) {
     const known = {};
+    const aliases = new Set(person.aliases || []);
     let any = false;
     for (const event of person.events || []) {
       if (event.index > index || (event.index === index && event.block > block)) break;
       any = true;
+      for (const alias of event.aliases || []) aliases.add(alias);
       for (const key of profileFields) if (Object.hasOwn(event,key)) known[key] = event[key];
     }
-    return any ? {...known, id:person.id, name:person.name, aliases:person.aliases,
+    return any ? {...known, id:person.id, name:person.name, aliases:[...aliases],
       portrait:person.portrait, firstIndex:person.events[0].index} : null;
   }
   function coverScope(story, record) {
@@ -30,11 +32,15 @@
     return query.trim().toLowerCase().split(/\s+/).every(word=>hay.includes(word));
   }
   function escapeRegex(value) {return value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
-  function aliasMatcher(cast, index) {
+  function aliasMatcher(cast, index, block = Infinity) {
     const owners = new Map();
     for (const person of cast?.characters || []) {
       if (person.events[0].index > index) continue;
       for (const alias of person.aliases) owners.set(alias,person.id);
+      for (const event of person.events || []) {
+        if (event.index > index || (event.index === index && event.block > block)) break;
+        for (const alias of event.aliases || []) owners.set(alias,person.id);
+      }
     }
     const names = [...owners.keys()].sort((a,b)=>b.length-a.length).map(escapeRegex);
     return names.length ? {owners,regex:new RegExp('(^|[^\\p{L}\\p{N}_])('+names.join('|')+')(?![\\p{L}\\p{N}_])','gu')} : null;
@@ -117,6 +123,10 @@
   function annotate(prose, cast, index) {
     const matcher=aliasMatcher(cast,index);
     if(!matcher) return;
+    // Revealed identities may only be linked starting at their exact prose block.
+    const children=[...prose.children], childIndex=new Map(children.map((n,i)=>[n,i]));
+    const gates=[...new Set((cast.characters||[]).flatMap(p=>p.events.filter(e=>e.index===index&&e.aliases?.length).map(e=>e.block)))].sort((a,b)=>a-b);
+    const matchers=new Map();
     const walker=document.createTreeWalker(prose,NodeFilter.SHOW_TEXT,{
       acceptNode(node) {
         if(!node.nodeValue.trim() || node.parentElement?.closest('a,button,script,style,svg,code,pre,figcaption,[aria-hidden="true"]'))
@@ -127,7 +137,11 @@
     const nodes=[];
     while(walker.nextNode()) nodes.push(walker.currentNode);
     for(const node of nodes) {
-      const parts=nameSegments(node.nodeValue,matcher);
+      let parent=node.parentElement;while(parent && parent.parentElement!==prose)parent=parent.parentElement;
+      const at=childIndex.get(parent) ?? -1;
+      const gate=gates.filter(b=>b<=at).at(-1) ?? -1;
+      if(!matchers.has(gate))matchers.set(gate,gates.length?aliasMatcher(cast,index,gate):matcher);
+      const parts=nameSegments(node.nodeValue,matchers.get(gate));
       if(!parts.some(p=>p.id)) continue;
       const frag=document.createDocumentFragment();
       for(const part of parts) {
