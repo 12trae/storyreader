@@ -72,3 +72,85 @@ Initial CSS motifs rather than custom illustrated covers or WebGL effects. No fu
 The `imports/` directory contains the verified latest supplied source editions (chapter data only for JavaScript-based readers). The sources are never executed or copied into the deployed website. `legacy_import.py` extracts and sanitizes literary markup; expected chapter counts are checked at every build. The individual story configurations under `stories/` specify the ordered imports and theme. Subsequent chapters use the ordinary Markdown format: Dawn Chorus starts at `041.md`, Olympus at `131.md`, Vertical Limits at `021.md`, the cold-water trilogy at `061.md`. The Borrowed Sun has 50 chapters plus the original epilogue (`051`). Do not reuse an imported chapter ID. Unwritten source placeholders are omitted. 
 
 All published content and source material in this public repository is publicly readable. Keep private drafts elsewhere.
+
+## Narrative presentation
+
+The reader supports optional authored, spoiler-safe narrative components. These are plain Markdown directives, compiled at build time into escaped static HTML. Normal chapters and old manuscripts do not need migration. The existing photo viewer still works, including for portraits. There is no backend, hosted API, analytics, AI, account setup, package installation or paid service required.
+
+Open `#/preview` (or **Presentation preview** in the library footer) for a dedicated test of the feature. This sample is **not part of any story**, not in the catalogue, and does not change library reading progress.
+
+Appearance → Presentation controls the global reading preference:
+- **Literary:** clear text-first treatment, no Star Stream theme, drawer or cinematic effects.
+- **Enhanced:** styled information windows and optional story panel.
+- **Immersive:** also enables authored atmosphere transitions, gentle scroll-entry animation, scene backgrounds, particles and rare Jackpot effects. It respects both the existing Motion setting and system reduced-motion preference.
+
+Story metadata may optionally declare `"presentation": {"profile": "star-stream"}` in story.json. A story may still use all blocks without that metadata. Keep pre-apocalypse chapters plain; at the desired passage in Chapter 3 (or another chapter for another story), place:
+
+```md
+:::effect
+type: activate
+title: Connection established
+message: The scenario broadcast has begun.
+:::
+
+:::scenario
+title: Example scenario
+difficulty: F
+time: 30 minutes
+condition: Example objective.
+reward: 300 C
+failure: Example consequence
+:::
+
+:::constellation
+name: An observer
+message: What an unusual event.
+:::
+
+:::coins
+name: An observer
+amount: 300
+:::
+
+:::status
+name: Example incarnation
+sponsor: None
+strength: Not disclosed
+attribute: First known attribute
+attribute: Another known attribute
+skill: An actually earned skill
+story: An actually earned story
+item: An actually acquired item
+:::
+
+:::effect
+type: jackpot
+title: JACKPOT
+:::
+```
+
+Blocks must begin on their own line and close with `:::`. Each field is `key: value`; unrecognized blocks, fields, missing required values, unsafe image paths or unclosed directives fail the build so errors cannot silently go live. Values support basic literary inline formatting. The following types are available:
+
+| Block | Required fields | Optional fields |
+|---|---|---|
+| system | message | title |
+| constellation | name, message | — |
+| coins | amount (positive integer) | name |
+| warning | message | title |
+| scenario | title | difficulty, time, reward, failure, condition, message |
+| clear | title | message, reward |
+| story, skill, item | title | message |
+| status | name | sponsor, strength, physique, agility, magic, coins, attribute, skill, story, item, note |
+| scene | title | location, time, atmosphere, image |
+| pov | name | title |
+| document | title, text | from, to |
+| memory | text | title |
+| portrait | name, image | caption |
+| effect | type | title, message |
+
+`status` allows repeated attribute/skill/story/item fields. `document` and `memory` allow repeated text fields. A profile is a **complete snapshot at its actual point in the narrative**, not a delta. Do not write future stats in an earlier chapter. The Story panel presents only the latest reached profile (including a previous-chapter snapshot when applicable), and the broadcast tab shows reached messages from the current chapter. Scroll back to restore the earlier visible state.
+
+Scene atmosphere values: neutral, city, night, demon, cosmic, warm, storm. Images must be verified local WebP/JPG/PNG paths under site/images. The optional scene image appears as a subtle background in Immersive mode; the existing photograph syntax and portrait directive support reader-visible illustrations. Effect types: activate (engage Star Stream theme), jackpot (reader-side golden/glitch effect), fade (subtle scene cue), reset (restore atmosphere). Effect blocks are presentation, not necessarily native system messages. The Chapter 3 transition is driven by an authored activation block; the first two chapters can remain ordinary text. No event forces scrolling or hides subsequent text until animation completes.
+
+Run `python -m unittest test_narrative` to validate the block parser and the preview. Run the existing `python build.py` to produce the static site in docs. Vendor licensing is recorded under site/vendor. Do not edit the generated docs files manually.
+

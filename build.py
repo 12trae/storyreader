@@ -2,6 +2,7 @@
 from pathlib import Path
 import html, json, re, shutil
 from legacy_import import load as load_legacy
+from narrative import blocks as narrative_blocks, render as narrative_render, has_blocks
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / 'site'
 OUT = ROOT / 'docs'
@@ -16,7 +17,10 @@ PHOTO = re.compile(r'!\[([^\]\n]+)\]\((images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+
 
 def markdown(text):
     result=[]
-    for block in re.split(r'\n\s*\n', text.strip()):
+    for kind, block in narrative_blocks(text):
+        if kind:
+            result.append(narrative_render(kind, block, SITE, inline))
+            continue
         block=block.strip()
         if not block: continue
         photo = PHOTO.fullmatch(block)
@@ -50,7 +54,9 @@ def chapter(path):
         meta[key.strip()]=value.strip()
     if not meta.get('title'): raise ValueError(f'{path}: title required')
     prose_text = '\n'.join(line for line in body.splitlines() if not PHOTO.fullmatch(line.strip()))
-    return {'id':path.stem,'title':meta['title'],'group':meta.get('group',''),'words':len(re.findall(r"\b[\w’'-]+\b",prose_text)), 'html':markdown(body)}
+    data = {'id':path.stem,'title':meta['title'],'group':meta.get('group',''),'words':len(re.findall(r"\b[\w’'-]+\b",prose_text)), 'html':markdown(body)}
+    if has_blocks(body): data['narrative'] = True
+    return data
 
 def build():
     stories=[]
@@ -74,7 +80,9 @@ def build():
         stories.append({**meta,'id':path.name,'chapters':chapters})
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(SITE,OUT)
-    (OUT/'catalog.js').write_text('window.STORIES = '+json.dumps(stories,ensure_ascii=True)+';\n',encoding='utf-8')
+    preview = {'id':'__presentation-preview','title':'Narrative presentation preview','genre':'Interface demonstration','status':'Demo','description':'Sample content only; not a published chapter or established plot.','symbol':'✧','presentation':{'profile':'star-stream'},'chapters':[chapter(ROOT/'narrative_preview.md')]}
+    (OUT/'catalog.js').write_text('window.STORIES = '+json.dumps(stories,ensure_ascii=True)+';\nwindow.NARRATIVE_PREVIEW = '+json.dumps(preview,ensure_ascii=True)+';\n',encoding='utf-8')
     (OUT/'.nojekyll').touch()
     print(f'Built {len(stories)} stories, {sum(len(s["chapters"]) for s in stories)} chapters -> {OUT}')
 if __name__=='__main__': build()
+
