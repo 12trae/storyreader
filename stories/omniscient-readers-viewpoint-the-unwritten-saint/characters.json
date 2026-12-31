@@ -1,0 +1,771 @@
+{
+  "atlas": {
+    "src": "images/omniscient-readers-viewpoint-the-unwritten-saint/cast-atlas.jpg",
+    "columns": 4,
+    "rows": 4
+  },
+  "characters": [
+    {
+      "id": "saint",
+      "name": "Vincent Saint",
+      "aliases": [
+        "Saint",
+        "Vincent"
+      ],
+      "portrait": 0,
+      "events": [
+        {
+          "chapter": "001",
+          "at": "Vincent Saint.",
+          "occurrence": 1,
+          "category": "People",
+          "role": "The Unwritten Saint",
+          "summary": "A man who wakes in Seoul in unfamiliar circumstances, carrying identification in this name.",
+          "relationship": "Protagonist",
+          "status": "Alive"
+        },
+        {
+          "chapter": "001",
+          "at": "Twenty-three years old. The photograph showed",
+          "summary": "A 23-year-old who wakes in Seoul with reddish-pink hair, an unfamiliar body and his earthly memories."
+        },
+        {
+          "chapter": "001",
+          "at": "Then I thought of the flowerpot.",
+          "abilities": "Unusually fortunate coincidences; exact cause unknown."
+        },
+        {
+          "chapter": "003",
+          "at": "No acquired skills, stigmas or Stories are registered.",
+          "category": "Incarnations",
+          "role": "Independent incarnation",
+          "summary": "A prepared survivor with seemingly inexplicable luck and knowledge of the story. He helps others on the subway.",
+          "sponsor": "None",
+          "abilities": "The Unwritten, Devil's Advocate, Usurper, Witness; their effects are not established.",
+          "location": "Carriage 3807",
+          "affiliation": "Independent; carriage 3807 survivors"
+        },
+        {
+          "chapter": "004",
+          "at": "Vincent Saint has declined the available sponsorship offers.",
+          "sponsor": "Declined all three offers; independent."
+        },
+        {
+          "chapter": "004",
+          "at": "Strength has increased from Lv. 5 to Lv. 6.",
+          "abilities": "Strength Lv. 6; four named attributes; inexplicable lucky timing."
+        },
+        {
+          "chapter": "005",
+          "at": "You have reached Oksu Station.",
+          "location": "Oksu Station",
+          "status": "Alive"
+        },
+        {
+          "chapter": "005",
+          "at": "Then we went downstairs with the others.",
+          "location": "Leaving Oksu toward Geumho",
+          "affiliation": "Temporary survivor group heading toward Geumho"
+        }
+      ]
+    },
+    {
+      "id": "dokja",
+      "name": "Kim Dokja",
+      "aliases": [
+        "Dokja",
+        "Dokja-ssi",
+        "Dokja hyung"
+      ],
+      "portrait": 1,
+      "events": [
+        {
+          "chapter": "001",
+          "at": "I knew Kim Dokja.",
+          "category": "People",
+          "role": "The reader from the story",
+          "summary": "One of the people Saint recognizes from the novel he read in his old world.",
+          "status": "Known from the story"
+        },
+        {
+          "chapter": "003",
+          "at": "I looked at Kim Dokja.",
+          "occurrence": 1,
+          "category": "Incarnations",
+          "role": "The reader",
+          "summary": "Quiet office worker on the subway who recognizes the scenario's rules; Saint already knows his name.",
+          "status": "Alive",
+          "location": "Carriage 3807",
+          "relationship": "Fellow passenger",
+          "affiliation": "Carriage 3807 survivors"
+        },
+        {
+          "chapter": "003",
+          "at": "He had already had Gilyoung and Sangah satisfy",
+          "abilities": "Quickly understands the insect loophole."
+        },
+        {
+          "chapter": "003",
+          "at": "\"Kim Dokja.\"",
+          "occurrence": 1,
+          "relationship": "Wary acquaintance and temporary ally"
+        },
+        {
+          "chapter": "004",
+          "at": "I watched him dismiss it.",
+          "sponsor": "Declined his offers; independent."
+        },
+        {
+          "chapter": "005",
+          "at": "Then there was nothing.",
+          "status": "Unconfirmed",
+          "location": "Last seen at the Han River",
+          "summary": "The reader takes a dangerous route into the river of his own choosing after the bridge becomes impassable.",
+          "affiliation": "Separated from the carriage survivors"
+        },
+        {
+          "chapter": "005",
+          "at": "Sangah wrote Dokja's name",
+          "relationship": "Separated; the group hopes to reunite."
+        }
+      ]
+    },
+    {
+      "id": "joonghyuk",
+      "name": "Yoo Joonghyuk",
+      "aliases": [
+        "Joonghyuk"
+      ],
+      "portrait": 2,
+      "events": [
+        {
+          "chapter": "001",
+          "at": "Yoo Joonghyuk.",
+          "occurrence": 1,
+          "category": "People",
+          "role": "Protagonist of TWSA",
+          "summary": "A name Saint recognizes from Three Ways to Survive in a Ruined World.",
+          "status": "Known from the story"
+        },
+        {
+          "chapter": "004",
+          "at": "Yoo Joonghyuk surveyed the bridge.",
+          "category": "Incarnations",
+          "role": "The regressor",
+          "summary": "The formidable dark-coated fighter Saint recognizes; he arrives at the broken bridge and questions the carriage's survivors.",
+          "status": "Alive",
+          "location": "Dongho Bridge",
+          "abilities": "Exceptional physical ability.",
+          "relationship": "Unknown; first encounter",
+          "affiliation": "Independent"
+        },
+        {
+          "chapter": "005",
+          "at": "The Unwritten.",
+          "occurrence": 1,
+          "abilities": "A golden-eye information-reading ability and impressive combat ability."
+        },
+        {
+          "chapter": "005",
+          "at": "Then he went down the passage, with Namwoon following close behind.",
+          "relationship": "Briefly cooperated with Saint; independent",
+          "location": "Departed Oksu with Namwoon",
+          "affiliation": "Independent; traveling with Namwoon"
+        }
+      ]
+    },
+    {
+      "id": "sangah",
+      "name": "Yoo Sangah",
+      "aliases": [
+        "Sangah",
+        "Sangah-ssi"
+      ],
+      "portrait": 3,
+      "events": [
+        {
+          "chapter": "003",
+          "at": "He had already had Gilyoung and Sangah satisfy",
+          "category": "Incarnations",
+          "role": "Dokja's coworker",
+          "summary": "A composed office worker who helps organize passengers and keep track of who has cleared the first scenario.",
+          "status": "Alive",
+          "relationship": "Fellow survivor",
+          "location": "Carriage 3807",
+          "affiliation": "Carriage 3807 survivors"
+        },
+        {
+          "chapter": "004",
+          "at": "Sangah started across with Ms. Park.",
+          "summary": "Organizes the injured passengers and helps Park Hyejin across the light bridge."
+        },
+        {
+          "chapter": "005",
+          "at": "She found a marker in her bag and wrote a short message",
+          "summary": "Supports the injured and leaves a message at Oksu in case Dokja arrives.",
+          "location": "Oksu Station",
+          "relationship": "Temporary traveling companion"
+        },
+        {
+          "chapter": "005",
+          "at": "Then we went downstairs with the others.",
+          "location": "Heading toward Geumho",
+          "affiliation": "Temporary survivor group heading toward Geumho"
+        }
+      ]
+    },
+    {
+      "id": "hyunsung",
+      "name": "Lee Hyunsung",
+      "aliases": [
+        "Hyunsung",
+        "Hyunsung-ssi"
+      ],
+      "portrait": 4,
+      "events": [
+        {
+          "chapter": "003",
+          "at": "Lee Hyunsung had crossed the aisle.",
+          "category": "Incarnations",
+          "role": "The soldier",
+          "summary": "A broad-shouldered soldier who intervenes to calm conflict and help fellow passengers.",
+          "status": "Alive",
+          "relationship": "Fellow survivor",
+          "location": "Carriage 3807",
+          "affiliation": "Carriage 3807 survivors"
+        },
+        {
+          "chapter": "004",
+          "at": "A constellation named Master of Steel.",
+          "sponsor": "Master of Steel"
+        },
+        {
+          "chapter": "004",
+          "at": "The two sections of the door moved apart",
+          "abilities": "Sponsor-enhanced strength; opened the damaged train door."
+        },
+        {
+          "chapter": "005",
+          "at": "I'm afraid I need to stay with these people for now.",
+          "summary": "Elects to stay with the vulnerable survivors rather than follow Joonghyuk.",
+          "relationship": "Temporary traveling companion",
+          "location": "Oksu Station"
+        },
+        {
+          "chapter": "005",
+          "at": "Then we went downstairs with the others.",
+          "location": "Heading toward Geumho",
+          "affiliation": "Temporary survivor group heading toward Geumho"
+        }
+      ]
+    },
+    {
+      "id": "gilyoung",
+      "name": "Lee Gilyoung",
+      "aliases": [
+        "Gilyoung"
+      ],
+      "portrait": 5,
+      "events": [
+        {
+          "chapter": "003",
+          "at": "He had already had Gilyoung and Sangah satisfy",
+          "category": "Incarnations",
+          "role": "The boy with the insects",
+          "summary": "A child whose insect case provides another way to clear the first scenario. Dokja looks out for him.",
+          "status": "Alive",
+          "relationship": "Fellow survivor",
+          "location": "Carriage 3807",
+          "affiliation": "Carriage 3807 survivors"
+        },
+        {
+          "chapter": "004",
+          "at": "Hyunsung had picked up Gilyoung.",
+          "summary": "Travels with Dokja's fellow survivors; Hyunsung helps carry him."
+        },
+        {
+          "chapter": "005",
+          "at": "Dokja hyung?",
+          "summary": "Worried about Dokja; the others continue to protect him.",
+          "location": "Oksu Station"
+        },
+        {
+          "chapter": "005",
+          "at": "Then we went downstairs with the others.",
+          "location": "Heading toward Geumho",
+          "affiliation": "Temporary survivor group heading toward Geumho"
+        }
+      ]
+    },
+    {
+      "id": "namwoon",
+      "name": "Kim Namwoon",
+      "aliases": [
+        "Namwoon"
+      ],
+      "portrait": 6,
+      "events": [
+        {
+          "chapter": "003",
+          "at": "Kim Namwoon belonged to both categories.",
+          "category": "Incarnations",
+          "role": "The white-haired teenager",
+          "summary": "A volatile and dangerous teenager recognized by Saint from the story.",
+          "status": "Alive",
+          "relationship": "Fellow passenger",
+          "location": "Carriage 3807",
+          "affiliation": "Carriage 3807 survivors"
+        },
+        {
+          "chapter": "003",
+          "at": "I hadn't redeemed anybody.",
+          "summary": "Saint gave him an insect to clear the scenario, rather than let him die. His future choices remain his own.",
+          "relationship": "Uneasy debt; not an ally"
+        },
+        {
+          "chapter": "004",
+          "at": "\"A dragon.\"",
+          "sponsor": "A dragon constellation"
+        },
+        {
+          "chapter": "004",
+          "at": "The surviving incarnation Kim Namwoon has been granted a chance",
+          "sponsor": "Abyssal Black Flame Dragon"
+        },
+        {
+          "chapter": "004",
+          "at": "The skin around his fingers darkened.",
+          "abilities": "A darkening effect from his patron; exact skill not named."
+        },
+        {
+          "chapter": "005",
+          "at": "Then he went down the passage, with Namwoon following close behind.",
+          "summary": "Chooses to follow Joonghyuk to learn how to fight.",
+          "relationship": "Separate path; no formal allegiance to Saint",
+          "location": "Departed Oksu with Joonghyuk",
+          "affiliation": "Traveling with Joonghyuk"
+        }
+      ]
+    },
+    {
+      "id": "myungoh",
+      "name": "Han Myungoh",
+      "aliases": [
+        "Myungoh",
+        "Director Han"
+      ],
+      "portrait": 7,
+      "events": [
+        {
+          "chapter": "004",
+          "at": "Han Myungoh, I presumed.",
+          "category": "Incarnations",
+          "role": "The businessman",
+          "summary": "A suited director who questions the sponsorship terms and initially argues against leaving the train.",
+          "status": "Alive",
+          "relationship": "Fellow survivor",
+          "location": "Carriage 3807",
+          "affiliation": "Carriage 3807 survivors"
+        },
+        {
+          "chapter": "004",
+          "at": "Myungoh, who had decided that exiting was now an excellent idea",
+          "summary": "Initially wants to stay, then hurries to leave with the group."
+        },
+        {
+          "chapter": "005",
+          "at": "Han Myungoh asking whether the establishment",
+          "location": "Heading toward Geumho",
+          "relationship": "Temporary traveling companion",
+          "affiliation": "Temporary survivor group heading toward Geumho"
+        }
+      ]
+    },
+    {
+      "id": "eunchae",
+      "name": "Seo Eunchae",
+      "aliases": [
+        "Eunchae"
+      ],
+      "portrait": 8,
+      "events": [
+        {
+          "chapter": "002",
+          "at": "\"Seo Eunchae,\" she said.",
+          "category": "People",
+          "role": "Woman Saint meets at a rooftop bar",
+          "summary": "A playful young woman Saint meets at an Itaewon rooftop bar.",
+          "status": "Alive",
+          "relationship": "Acquaintance"
+        },
+        {
+          "chapter": "002",
+          "at": "Twenty-six. I do graphic design.",
+          "summary": "A 26-year-old graphic designer with her own work, plans and sense of humor.",
+          "role": "Graphic designer"
+        },
+        {
+          "chapter": "002",
+          "at": "She kissed me back, adjusted my glasses",
+          "relationship": "Casual romantic partner; no exclusive commitment"
+        },
+        {
+          "chapter": "003",
+          "at": "I wondered how many of the people I'd met in the last two months were still alive.",
+          "status": "Unconfirmed",
+          "location": "Last known in Seoul before activation",
+          "summary": "Saint has not heard from her since the start of the scenarios."
+        }
+      ]
+    },
+    {
+      "id": "jiyeon",
+      "name": "Jiyeon",
+      "aliases": [
+        "J-Jiyeon"
+      ],
+      "portrait": 9,
+      "events": [
+        {
+          "chapter": "003",
+          "at": "J-Jiyeon.",
+          "category": "Incarnations",
+          "role": "Subway survivor",
+          "summary": "A frightened passenger helped by Saint with an insect during the first scenario.",
+          "status": "Alive",
+          "relationship": "Fellow survivor",
+          "location": "Carriage 3807",
+          "affiliation": "Carriage 3807 survivors"
+        },
+        {
+          "chapter": "004",
+          "at": "Jiyeon took Mrs. Oh by the waist.",
+          "summary": "Helps Mrs. Oh across the damaged bridge.",
+          "relationship": "Temporary companion"
+        },
+        {
+          "chapter": "005",
+          "at": "Then we went downstairs with the others.",
+          "location": "Heading toward Geumho",
+          "affiliation": "Temporary survivor group heading toward Geumho"
+        }
+      ]
+    },
+    {
+      "id": "mrs-oh",
+      "name": "Mrs. Oh",
+      "aliases": [
+        "Mrs Oh"
+      ],
+      "portrait": 10,
+      "events": [
+        {
+          "chapter": "004",
+          "at": "Mrs. Oh can walk if someone stays beside her.",
+          "category": "Incarnations",
+          "role": "Elderly passenger",
+          "summary": "An elderly survivor who requires some help moving after the first scenario.",
+          "status": "Alive",
+          "relationship": "Fellow survivor",
+          "location": "Carriage 3807",
+          "affiliation": "Carriage 3807 survivors"
+        },
+        {
+          "chapter": "004",
+          "at": "Jiyeon took Mrs. Oh by the waist.",
+          "location": "Across Dongho Bridge"
+        },
+        {
+          "chapter": "005",
+          "at": "Then we went downstairs with the others.",
+          "location": "Heading toward Geumho",
+          "affiliation": "Temporary survivor group heading toward Geumho"
+        }
+      ]
+    },
+    {
+      "id": "hyejin",
+      "name": "Park Hyejin",
+      "aliases": [
+        "Hyejin",
+        "Ms. Park"
+      ],
+      "portrait": 11,
+      "events": [
+        {
+          "chapter": "004",
+          "at": "I'm Park Hyejin.",
+          "category": "Incarnations",
+          "role": "Injured passenger",
+          "summary": "A woman with a badly injured ankle; Saint offers to help her leave the train.",
+          "status": "Alive",
+          "relationship": "Fellow survivor",
+          "location": "Carriage 3807",
+          "affiliation": "Carriage 3807 survivors"
+        },
+        {
+          "chapter": "004",
+          "at": "Sangah started across with Ms. Park.",
+          "summary": "Carried by Saint until the collapse, then helped over the light bridge by Sangah.",
+          "location": "Across Dongho Bridge"
+        },
+        {
+          "chapter": "005",
+          "at": "Somebody had found a strip of clean material to support the swollen ankle.",
+          "location": "Oksu Station"
+        },
+        {
+          "chapter": "005",
+          "at": "Then we went downstairs with the others.",
+          "location": "Heading toward Geumho",
+          "affiliation": "Temporary survivor group heading toward Geumho"
+        }
+      ]
+    },
+    {
+      "id": "mira",
+      "name": "Kang Mira",
+      "aliases": [
+        "Mira"
+      ],
+      "portrait": 12,
+      "events": [
+        {
+          "chapter": "001",
+          "at": "Kang Mira,",
+          "category": "People",
+          "role": "Guesthouse proprietor",
+          "summary": "Runs the guesthouse where Saint wakes to find his room already booked.",
+          "status": "Alive",
+          "relationship": "Guesthouse host",
+          "location": "Seoul"
+        },
+        {
+          "chapter": "002",
+          "at": "Eventually she agreed to let me stock an unused cupboard",
+          "summary": "Lets Saint extend his stay and prepare supplies at the guesthouse."
+        },
+        {
+          "chapter": "003",
+          "at": "I wondered how many of the people I'd met in the last two months were still alive.",
+          "status": "Unconfirmed",
+          "location": "Last known at the guesthouse"
+        }
+      ]
+    },
+    {
+      "id": "daeho",
+      "name": "Jang Daeho",
+      "aliases": [
+        "Daeho"
+      ],
+      "portrait": 13,
+      "events": [
+        {
+          "chapter": "002",
+          "at": "His name was Jang Daeho.",
+          "category": "People",
+          "role": "Boxing and gym coach",
+          "summary": "A frank 41-year-old trainer who teaches Saint the basics.",
+          "status": "Alive",
+          "relationship": "Trainer",
+          "location": "Seoul"
+        },
+        {
+          "chapter": "003",
+          "at": "I wondered how many of the people I'd met in the last two months were still alive.",
+          "status": "Unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "richard",
+      "name": "Richard",
+      "aliases": [],
+      "portrait": 14,
+      "events": [
+        {
+          "chapter": "001",
+          "at": "\"Richard.\"",
+          "occurrence": 1,
+          "category": "People",
+          "role": "Casino acquaintance",
+          "summary": "A Hong Kong businessman who befriends Saint when his extraordinary run of luck attracts attention.",
+          "status": "Alive",
+          "relationship": "Acquaintance",
+          "location": "Seoul"
+        },
+        {
+          "chapter": "003",
+          "at": "I wondered how many of the people I'd met in the last two months were still alive.",
+          "status": "Unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "bihyung",
+      "name": "Bihyung",
+      "aliases": [],
+      "portrait": 15,
+      "events": [
+        {
+          "chapter": "003",
+          "at": "Bihyung floated a little higher.",
+          "category": "Dokkaebis",
+          "role": "The broadcaster",
+          "summary": "The small white, horned creature who introduces the scenarios and observes the carriage's performance.",
+          "status": "Active",
+          "relationship": "Channel broadcaster"
+        },
+        {
+          "chapter": "004",
+          "at": "First sponsorship selection",
+          "summary": "Offers the surviving incarnations sponsorship selection; takes an interest in Saint's audience appeal."
+        },
+        {
+          "chapter": "005",
+          "at": "An incarnation leaving one route doesn't guarantee",
+          "summary": "Refuses to tell Saint whether Dokja is alive after he takes a different route."
+        }
+      ]
+    },
+    {
+      "id": "seungmin",
+      "name": "Seungmin",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "002",
+          "at": "a younger instructor called Seungmin",
+          "category": "People",
+          "role": "Sparring instructor",
+          "summary": "Younger gym instructor with whom Saint practices boxing.",
+          "status": "Alive",
+          "relationship": "Trainer",
+          "location": "Seoul"
+        },
+        {
+          "chapter": "003",
+          "at": "I wondered how many of the people I'd met in the last two months were still alive.",
+          "status": "Unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "dragon",
+      "name": "Abyssal Black Flame Dragon",
+      "aliases": [
+        "Black Flame Dragon"
+      ],
+      "events": [
+        {
+          "chapter": "003",
+          "at": "What did that incarnation just do?",
+          "category": "Constellations",
+          "role": "Interested spectator",
+          "summary": "An audience member amused by Saint's unusual survival and performance.",
+          "status": "Watching",
+          "relationship": "Spectator"
+        },
+        {
+          "chapter": "004",
+          "at": "Vincent Saint has declined the available sponsorship offers.",
+          "relationship": "Rejected sponsorship offer"
+        },
+        {
+          "chapter": "004",
+          "at": "The surviving incarnation Kim Namwoon has been granted a chance",
+          "summary": "An interested spectator who also backs Kim Namwoon.",
+          "sponsor": "Patron of Namwoon"
+        }
+      ]
+    },
+    {
+      "id": "judge",
+      "name": "Demon-like Judge of Fire",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "003",
+          "at": "This carriage is becoming more interesting than expected.",
+          "category": "Constellations",
+          "role": "Interested spectator",
+          "summary": "A spectator who takes notice of cooperation and survival inside the carriage.",
+          "status": "Watching",
+          "relationship": "Spectator"
+        },
+        {
+          "chapter": "004",
+          "at": "Vincent Saint has declined the available sponsorship offers.",
+          "relationship": "Rejected sponsorship offer"
+        },
+        {
+          "chapter": "004",
+          "at": "The constellation accepts the decision, though she finds it regrettable.",
+          "summary": "Offered help to Saint and accepts his decision to remain independent."
+        }
+      ]
+    },
+    {
+      "id": "plotter",
+      "name": "Secretive Plotter",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "003",
+          "at": "An unexpected coincidence.",
+          "category": "Constellations",
+          "role": "Mysterious observer",
+          "summary": "An unusually attentive constellation who comments on unlikely coincidences around Saint.",
+          "status": "Watching",
+          "relationship": "Spectator"
+        },
+        {
+          "chapter": "004",
+          "at": "Vincent Saint has declined the available sponsorship offers.",
+          "relationship": "Rejected sponsorship offer"
+        },
+        {
+          "chapter": "005",
+          "at": "The two results are quite different.",
+          "summary": "Takes notice of the differences between Saint and Dokja."
+        }
+      ]
+    },
+    {
+      "id": "steel",
+      "name": "Master of Steel",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "004",
+          "at": "A constellation named Master of Steel.",
+          "category": "Constellations",
+          "role": "Hyunsung's patron",
+          "summary": "The constellation Lee Hyunsung chooses during initial sponsorship selection.",
+          "status": "Active",
+          "relationship": "Patron of a fellow survivor",
+          "sponsor": "Patron of Hyunsung"
+        }
+      ]
+    },
+    {
+      "id": "unpredictable",
+      "name": "A constellation who dislikes predictable endings",
+      "aliases": [
+        "constellation who dislikes predictable endings"
+      ],
+      "events": [
+        {
+          "chapter": "003",
+          "at": "This is not how the carriage was expected to behave.",
+          "category": "Constellations",
+          "role": "Unnamed spectator",
+          "summary": "A spectator interested in unexpected developments and deviations from anticipated results.",
+          "status": "Watching",
+          "relationship": "Spectator"
+        }
+      ]
+    }
+  ]
+}

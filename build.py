@@ -2,6 +2,7 @@
 from pathlib import Path
 import html, json, re, shutil
 from legacy_import import load as load_legacy
+from cast import load_cast
 from narrative import blocks as narrative_blocks, render as narrative_render, has_blocks
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / 'site'
@@ -77,6 +78,8 @@ def build():
         chapters.sort(key=lambda c:c['id'])
         meta.pop('legacy',None)
         if not chapters: raise ValueError(f'{path}: no published chapters')
+        cast = load_cast(path, chapters, SITE)
+        if cast: meta['cast'] = cast
         stories.append({**meta,'id':path.name,'chapters':chapters})
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(SITE,OUT)

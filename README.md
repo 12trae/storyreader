@@ -154,3 +154,36 @@ Scene atmosphere values: neutral, city, night, demon, cosmic, warm, storm. Image
 
 Run `python -m unittest test_narrative` to validate the block parser and the preview. Run the existing `python build.py` to produce the static site in docs. Vendor licensing is recorded under site/vendor. Do not edit the generated docs files manually.
 
+## Optional character encyclopedia
+
+Any story may opt in by adding `stories/<story-id>/characters.json`. Stories without that file retain their existing reader and layout. The encyclopedia and inline name references are entirely static; no API, account or backend is needed. The manuscript text is unchanged. Names become subtle clickable references, and the Cast button opens a searchable list of discovered characters. The reader limits information to previous chapters and reached blocks of the current chapter. From the cover, it conservatively includes only the previous chapters and the current chapter if marked completed.
+
+The ORV story includes a public reference file and original illustrative portrait atlas. Other stories can supply their own files. Example:
+
+```json
+{
+  "atlas": {"src": "images/example/cast-atlas.png", "columns": 4, "rows": 4},
+  "characters": [
+    {
+      "id": "ada",
+      "name": "Ada Vale",
+      "aliases": ["Ada"],
+      "portrait": 0,
+      "events": [
+        {"chapter": "001", "at": "Ada Vale entered the room.",
+         "category": "People", "role": "Traveler", "summary": "A newcomer.",
+         "status": "Alive"},
+        {"chapter": "002", "at": "Ada accepted the charter.",
+         "relationship": "Ally"}
+      ]
+    }
+  ]
+}
+```
+
+- `atlas` and `portrait` are optional; the zero-based portrait index selects a square cell in a regular row-major grid. Missing portraits use a monogram or constellation symbol.
+- Events are cumulative updates, ordered by manuscript position, not a complete history repeated in every chapter. The first event requires category, role and summary. Optional public fields are status, affiliation, relationship, sponsor, abilities and location. Categories: People, Incarnations, Constellations, Dokkaebis, Other.
+- `chapter` must be a published chapter ID. `at` is an exact, normalized-whitespace substring of a single rendered top-level prose or narrative block, chosen where the information actually becomes known. It must match one block; if genuinely ambiguous, set integer `occurrence` (1-based). The builder verifies these anchors and computes indices; it rejects unavailable chapters, missing/ambiguous anchors, out-of-order events, ambiguous aliases and invalid atlas paths. Keep author-only lore, unrevealed identities, and future outcomes OUT of the public JSON entirely. The spoiler controls are a reading experience, not access control against inspecting the static files.
+- Keep aliases accurate and specific. Matching is case-sensitive and word-aware in the prose, while encyclopedia search is case-insensitive over currently revealed information.
+- When writing new chapters, append public reveal events for newly introduced characters and changed status/locations/relationships only when depicted. Run `python -m unittest test_narrative.py test_cast.py`, `python build.py`, `node test_recent.js` and `node test_cast.js` before publishing. The latter uses the generated catalog.
+
