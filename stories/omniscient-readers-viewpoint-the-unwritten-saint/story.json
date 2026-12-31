@@ -1,0 +1,20 @@
+{
+  "title": "Omniscient Reader's Viewpoint — The Unwritten Saint",
+  "genre": "Fantasy · Apocalypse · Adventure · Action · Drama",
+  "status": "Ongoing · Arc I — Two Months Until the End",
+  "description": "Vincent Saint wakes in Seoul with an unfamiliar face, impossible luck, and no explanation. When an obscure web novel confirms his worst suspicion, he discovers that the end of the world is approaching — and this time, he has no intention of being a spectator. An Omniscient Reader's Viewpoint alternate-universe fan story.",
+  "symbol": "✧",
+  "theme": {
+    "bg": "#15151b",
+    "panel": "#22232b",
+    "ink": "#eee8df",
+    "dim": "#bbb5b2",
+    "accent": "#c89772",
+    "glow": "#414557",
+    "glow2": "#5a383b",
+    "glass": "#22232bdd"
+  },
+  "presentation": {
+    "profile": "star-stream"
+  }
+}
