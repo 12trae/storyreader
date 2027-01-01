@@ -157,6 +157,51 @@
           "chapter": "010",
           "at": "This entrance has previously been discovered by another incarnation.",
           "location": "Chungmuro Exit 1; Theatre Dungeon entrance found, not entered"
+        },
+        {
+          "chapter": "011",
+          "at": "Vincent Saint is the first incarnation credited with the killing blow",
+          "summary": "Deals the final blow to the dungeon master; earns the personal 9,000-coin first-kill award."
+        },
+        {
+          "chapter": "011",
+          "at": "Gold membership acquired. 5,000 coins deducted.",
+          "summary": "Purchases Gold membership and unlocks the expanded Dokkaebi Bag."
+        },
+        {
+          "chapter": "011",
+          "at": "Magic Power Lv. 6 → 10: 1,200 C.",
+          "abilities": "Strength, Physique, Agility and Magic Power Lv. 10; Dismantle and Cleave Lv. 1; four original attributes."
+        },
+        {
+          "chapter": "011",
+          "at": "She leaned over and kissed me.",
+          "relationship": "Protagonist; Heewon is his equal partner and mutual romantic interest."
+        },
+        {
+          "chapter": "011",
+          "at": "Vincent Saint — Euljiro 3-ga.",
+          "role": "Euljiro 3-ga representative",
+          "location": "Euljiro 3-ga",
+          "affiliation": "Independent faction"
+        },
+        {
+          "chapter": "011",
+          "at": "The Free Company,",
+          "affiliation": "The Free Company"
+        },
+        {
+          "chapter": "011",
+          "at": "Vincent Saint has acquired a new king attribute.",
+          "role": "King of Open Gates",
+          "abilities": "King of Open Gates attribute; all four stats Lv. 10; Dismantle and Cleave Lv. 1; four original attributes.",
+          "sponsor": "None; independent."
+        },
+        {
+          "chapter": "011",
+          "at": "Nineteen thousand two hundred coins, four level-ten statistics",
+          "summary": "Holds ten stations, a brown flag and 19,200 coins. Qualifies for the next contest between kings.",
+          "location": "Yeokchon"
         }
       ]
     },
@@ -263,6 +308,30 @@
           "chapter": "010",
           "at": "This entrance has previously been discovered by another incarnation.",
           "location": "Chungmuro Exit 1; investigating Theatre Dungeon entrance"
+        },
+        {
+          "chapter": "011",
+          "at": "Dokja took an External Reinforced Suit and a small case of enhancement ampoules",
+          "summary": "Acquires protective equipment and distributes enhancement consumables among the group."
+        },
+        {
+          "chapter": "011",
+          "at": "Bookmark's borrowed Blackening had expired, leaving his arms unpleasantly weak.",
+          "abilities": "Bookmark (temporary borrowed skill, demonstrated with Blackening), Fourth Wall; acquired External Reinforced Suit.",
+          "summary": "Helps destroy the dungeon's projection mechanisms and secures his own equipment and clear reward."
+        },
+        {
+          "chapter": "011",
+          "at": "Dokja was nominated as Chungmuro's representative",
+          "role": "Chungmuro representative",
+          "affiliation": "Chungmuro group",
+          "location": "Chungmuro",
+          "relationship": "Negotiates a non-obstruction agreement with Saint; independent ally."
+        },
+        {
+          "chapter": "011",
+          "at": "Dokja's territory was expanding on a different course.",
+          "summary": "Expands his own faction separately from Saint; retains his own flag."
         }
       ]
     },
@@ -312,6 +381,18 @@
           "chapter": "010",
           "at": "He came here with a guy who looks like he got into a fight with a bottle of hair bleach.",
           "location": "Reported at Chungmuro with Namwoon; current whereabouts unknown"
+        },
+        {
+          "chapter": "011",
+          "at": "Joonghyuk was standing beside a broken projector",
+          "location": "Theatre Dungeon rooftop",
+          "summary": "Explores the dungeon independently with Namwoon before joining the fight against the master."
+        },
+        {
+          "chapter": "011",
+          "at": "Then Joonghyuk and Namwoon left through the northern approach",
+          "location": "Leaves Chungmuro through the northern approach",
+          "affiliation": "Independent party with Namwoon and Jihye"
         }
       ]
     },
@@ -408,6 +489,18 @@
           "chapter": "010",
           "at": "Hyunsung stayed with the rest of the travellers",
           "location": "Chungmuro; lower green-zone shelter"
+        },
+        {
+          "chapter": "011",
+          "at": "Yoo Sangah demonstrates Interpreter Lv. 3.",
+          "abilities": "Interpreter Lv. 3; capable of translating some unfamiliar markings and languages.",
+          "summary": "Demonstrates her translation ability while helping organize the Chungmuro shelter."
+        },
+        {
+          "chapter": "011",
+          "at": "Hyunsung and Sangah chose to remain with Dokja in Chungmuro.",
+          "location": "Chungmuro",
+          "affiliation": "Dokja's group"
         }
       ]
     },
@@ -514,6 +607,23 @@
           "chapter": "010",
           "at": "Hyunsung stayed with the rest of the travellers",
           "location": "Chungmuro; lower green-zone shelter"
+        },
+        {
+          "chapter": "011",
+          "at": "Lee Hyunsung's sponsor has opened a new stigma.",
+          "abilities": "Great Mountain Push and Great Mountain Smash Lv. 1.",
+          "summary": "Awakens a new stigma while saving survivors during the sixth Green Zone wave."
+        },
+        {
+          "chapter": "011",
+          "at": "About twenty minutes later he came back with a better shield.",
+          "summary": "Accepts a better shield from Pildu after helping rescue his people."
+        },
+        {
+          "chapter": "011",
+          "at": "Hyunsung and Sangah chose to remain with Dokja in Chungmuro.",
+          "location": "Chungmuro",
+          "affiliation": "Dokja's group"
         }
       ]
     },
@@ -588,6 +698,24 @@
           "chapter": "010",
           "at": "Hyunsung stayed with the rest of the travellers",
           "location": "Chungmuro; lower green-zone shelter"
+        },
+        {
+          "chapter": "011",
+          "at": "Lee Gilyoung — attribute: Insect Collector.",
+          "abilities": "Insect Collector attribute; Diverse Communication lets him scout using insects.",
+          "summary": "Demonstrates a valuable scouting technique and joins the dungeon expedition with Dokja."
+        },
+        {
+          "chapter": "011",
+          "at": "Gilyoung discovered a replica of Thor's hammer",
+          "abilities": "Insect Collector; Diverse Communication; carries a replica of Mjolnir acquired in the Theatre Dungeon."
+        },
+        {
+          "chapter": "011",
+          "at": "Gilyoung had of course made his choice long before anybody asked him.",
+          "location": "Chungmuro",
+          "affiliation": "Dokja's group",
+          "relationship": "Chooses to remain with Dokja; independent young scout."
         }
       ]
     },
@@ -643,6 +771,19 @@
           "chapter": "010",
           "at": "\"Namwoon,\" said Dokja.",
           "location": "Reported at Chungmuro with Joonghyuk; current whereabouts unknown"
+        },
+        {
+          "chapter": "011",
+          "at": "See? Blackening. You want to learn something cool?",
+          "abilities": "Blackening; Abyssal Black Flame Dragon sponsorship.",
+          "location": "Theatre Dungeon rooftop",
+          "summary": "Enters the dungeon with Joonghyuk and helps fight the master."
+        },
+        {
+          "chapter": "011",
+          "at": "Then Joonghyuk and Namwoon left through the northern approach",
+          "location": "Leaves Chungmuro through the northern approach",
+          "affiliation": "Joonghyuk's group"
         }
       ]
     },
@@ -794,6 +935,12 @@
           "chapter": "010",
           "at": "Hyunsung stayed with the rest of the travellers",
           "location": "Chungmuro; lower green-zone shelter"
+        },
+        {
+          "chapter": "011",
+          "at": "Jiyeon and Mrs. Oh remained near the people they'd been travelling with",
+          "location": "Chungmuro",
+          "affiliation": "Chungmuro survivors"
         }
       ]
     },
@@ -852,6 +999,12 @@
           "chapter": "010",
           "at": "Hyunsung stayed with the rest of the travellers",
           "location": "Chungmuro; lower green-zone shelter"
+        },
+        {
+          "chapter": "011",
+          "at": "Jiyeon and Mrs. Oh remained near the people they'd been travelling with",
+          "location": "Chungmuro",
+          "affiliation": "Chungmuro survivors"
         }
       ]
     },
@@ -922,6 +1075,13 @@
           "chapter": "010",
           "at": "Hyunsung stayed with the rest of the travellers",
           "location": "Chungmuro; lower green-zone shelter"
+        },
+        {
+          "chapter": "011",
+          "at": "Hyejin stayed to give her ankle time, along with the remaining injured",
+          "location": "Chungmuro",
+          "affiliation": "Chungmuro survivors",
+          "summary": "Remains in Chungmuro to allow her injured ankle to recover; no complete cure established."
         }
       ]
     },
@@ -1045,6 +1205,11 @@
           "chapter": "010",
           "at": "Our familiar marketplace opened.",
           "summary": "Reopens basic shop access for Saint at Chungmuro."
+        },
+        {
+          "chapter": "011",
+          "at": "Gold membership acquired. 5,000 coins deducted.",
+          "summary": "Upgrades Saint to Gold membership and facilitates the auction of his dungeon reward."
         }
       ]
     },
@@ -1102,6 +1267,11 @@
           "chapter": "008",
           "at": "That was an awful punch.",
           "summary": "Mocks Cheolsoo’s failed attack; still patron of Namwoon."
+        },
+        {
+          "chapter": "011",
+          "at": "The constellation insists that his incarnation's ability is cooler than the hammer.",
+          "summary": "Continues to watch and support Namwoon; reacts to his rivalry with Gilyoung."
         }
       ],
       "portrait": 17
@@ -1144,6 +1314,11 @@
           "chapter": "010",
           "at": "The constellation is relieved that the additional survivor reached shelter.",
           "summary": "Approves of practical weapon choices and rescue of the stranded attendant."
+        },
+        {
+          "chapter": "011",
+          "at": "Demon-like Judge of Fire has sponsored 600 coins to Jung Heewon.",
+          "summary": "Approves Heewon's punishment of an oppressor and donates 600 coins directly to her; no sponsorship contract established."
         }
       ],
       "portrait": 18
@@ -1186,6 +1361,11 @@
           "chapter": "010",
           "at": "The constellation observes the agreement between two independent territories.",
           "summary": "Observes the negotiated arrangement between two defended territories."
+        },
+        {
+          "chapter": "011",
+          "at": "The smallest member of the expedition has presented a convincing reason for his participation.",
+          "summary": "Acknowledges Gilyoung's useful scouting ability."
         }
       ],
       "portrait": 19
@@ -1214,6 +1394,11 @@
           "chapter": "009",
           "at": "The constellation commends his incarnation for standing his ground.",
           "summary": "Commends Hyunsung for his courage and contribution against the Dark Keeper."
+        },
+        {
+          "chapter": "011",
+          "at": "Lee Hyunsung's sponsor has opened a new stigma.",
+          "summary": "Observes Hyunsung's rescue effort and opens Great Mountain Smash."
         }
       ],
       "portrait": 20
@@ -1243,6 +1428,11 @@
           "chapter": "010",
           "at": "The landlords and the tenants have started a restaurant.",
           "summary": "Amused by food cooperation between the defenders and landlord; donates coins to Saint."
+        },
+        {
+          "chapter": "011",
+          "at": "The leading performers have ruined the director's equipment.",
+          "summary": "Enjoys the group's unexpected dungeon victory and donates coins to Saint."
         }
       ],
       "portrait": 21
@@ -1329,6 +1519,45 @@
           "chapter": "010",
           "at": "This entrance has previously been discovered by another incarnation.",
           "location": "Chungmuro Exit 1; investigating Theatre Dungeon entrance"
+        },
+        {
+          "chapter": "011",
+          "at": "Exclusive attribute evolved to Hero grade. Judgment Time has opened.",
+          "abilities": "Judge of Destruction (Hero); Judgment Time requires approval from Absolute Good constellations; kendo.",
+          "role": "Judge of Destruction",
+          "summary": "Her Crouching Figure attribute evolves as she protects a vulnerable person in the dungeon."
+        },
+        {
+          "chapter": "011",
+          "at": "The constellation has approved the punishment of the oppressor.",
+          "sponsor": "None; Demon-like Judge of Fire is an approving spectator."
+        },
+        {
+          "chapter": "011",
+          "at": "Demon-like Judge of Fire has sponsored 600 coins to Jung Heewon.",
+          "summary": "Receives a personal donation from the Demon-like Judge of Fire."
+        },
+        {
+          "chapter": "011",
+          "at": "Theatre Dungeon prop. Awarded to Jung Heewon.",
+          "abilities": "Judge of Destruction, Judgment Time, kendo; Mikazuki Munechika replica sword; retains prior reinforced short sword as spare."
+        },
+        {
+          "chapter": "011",
+          "at": "She leaned over and kissed me.",
+          "relationship": "Saint's equal partner; mutual romantic interest becomes explicit.",
+          "summary": "Survives the dungeon and remaining Green Zone nights, then shares a first kiss with Saint."
+        },
+        {
+          "chapter": "011",
+          "at": "The Free Company,",
+          "affiliation": "The Free Company",
+          "location": "Expanding territory northward from Euljiro 3-ga"
+        },
+        {
+          "chapter": "011",
+          "at": "We folded the flag.",
+          "location": "Yeokchon; preparing for the War of Kings"
         }
       ],
       "portrait": 22
@@ -1482,6 +1711,16 @@
           "chapter": "010",
           "at": "Hah! The shovel has been promoted to a pocket!",
           "summary": "Enjoys Saint using Dismantle and Cleave in combat."
+        },
+        {
+          "chapter": "011",
+          "at": "A fine show! The little captain deserves a bigger ship.",
+          "summary": "Praises Jihye's new naval ability."
+        },
+        {
+          "chapter": "011",
+          "at": "The blockade has been broken.",
+          "summary": "Applauds Saint's dungeon and flag-campaign performances with further coin donations."
         }
       ]
     },
@@ -1520,6 +1759,16 @@
           "chapter": "010",
           "at": "At least he's learning to use what he was given.",
           "summary": "Critiques and eventually acknowledges Saint’s improving use of the two donated cutting stigmas."
+        },
+        {
+          "chapter": "011",
+          "at": "I wonder if the one who learned to cut monsters can separate fools from their weapons.",
+          "summary": "Offers a funded challenge testing Saint's precision cutting at Nokbeon."
+        },
+        {
+          "chapter": "011",
+          "at": "The blockade has been broken.",
+          "summary": "His 3,000-coin optional bounty is completed without harm to unarmed bystanders; no sponsor contract."
         }
       ]
     },
@@ -1556,6 +1805,23 @@
           "chapter": "010",
           "at": "Jihye led the way.",
           "location": "Chungmuro Exit 1; guiding the reconnaissance"
+        },
+        {
+          "chapter": "011",
+          "at": "My colleague's staying here. He can manage with Sangah.",
+          "relationship": "Voluntarily joins Saint and Heewon to help run and navigate stations.",
+          "affiliation": "Saint's independent company"
+        },
+        {
+          "chapter": "011",
+          "at": "The Free Company,",
+          "affiliation": "The Free Company",
+          "location": "Expanding territory northward from Euljiro 3-ga"
+        },
+        {
+          "chapter": "011",
+          "at": "We folded the flag.",
+          "location": "Yeokchon; preparing for the War of Kings"
         }
       ]
     },
@@ -1593,6 +1859,17 @@
           "chapter": "010",
           "at": "The agreement was not a friendship.",
           "summary": "Maintains his own defenses and agrees to practical food cooperation with the lower-zone residents."
+        },
+        {
+          "chapter": "011",
+          "at": "About twenty minutes later he came back with a better shield.",
+          "summary": "Gives Hyunsung a better shield after he aids Pildu's residents."
+        },
+        {
+          "chapter": "011",
+          "at": "Eventually he agreed not to contest the nomination.",
+          "relationship": "Negotiates preservation of his local group and security arrangements with Dokja.",
+          "affiliation": "Landlord Alliance within Chungmuro"
         }
       ]
     },
@@ -1619,6 +1896,11 @@
           "chapter": "010",
           "at": "A position properly defended is worth more than a hundred reckless charges.",
           "summary": "Approves of effective positional defense as Pildu’s turrets engage a monster wave."
+        },
+        {
+          "chapter": "011",
+          "at": "A defended position is more valuable when those defending it know their neighbours.",
+          "summary": "Approves the cooperation between groups defending Chungmuro."
         }
       ]
     },
@@ -1655,6 +1937,30 @@
           "chapter": "010",
           "at": "This entrance has previously been discovered by another incarnation.",
           "location": "Chungmuro Exit 1; Theatre Dungeon entrance"
+        },
+        {
+          "chapter": "011",
+          "at": "She told me between retches that her sponsor was the Maritime War God.",
+          "sponsor": "Maritime War God",
+          "abilities": "Swordsmanship, Ghost Walk, Sea Battle and Large Army Command."
+        },
+        {
+          "chapter": "011",
+          "at": "Lee Jihye has unlocked a new stigma granted by the Maritime War God.",
+          "abilities": "Swordsmanship, Ghost Walk, Sea Battle, Large Army Command and Ghost Fleet Lv. 1.",
+          "summary": "Unlocks Ghost Fleet during the dungeon and escorts a refugee vessel to safety."
+        },
+        {
+          "chapter": "011",
+          "at": "Even if I can't see it, I can sometimes feel where it's coming from.",
+          "abilities": "Swordsmanship, Ghost Walk, Absolute Sense, Sea Battle, Large Army Command and Ghost Fleet Lv. 1."
+        },
+        {
+          "chapter": "011",
+          "at": "with Jihye following them after a brief goodbye to Heewon.",
+          "location": "Leaves Chungmuro through the northern approach",
+          "affiliation": "Joonghyuk's group",
+          "relationship": "Remains Joonghyuk's pupil."
         }
       ]
     }
