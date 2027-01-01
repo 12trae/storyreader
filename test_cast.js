@@ -17,7 +17,7 @@ assert.equal(at('namwoon',1,Infinity),null);
 let sponsor=by('hyunsung').events.find(e=>e.sponsor);
 assert.equal(at('hyunsung',sponsor.index,sponsor.block-1).sponsor,undefined);
 assert.equal(at('hyunsung',sponsor.index,sponsor.block).sponsor,'Master of Steel');
-let leave=by('namwoon').events.at(-1);
+let leave=by('namwoon').events.find(e=>e.location==='Departed Oksu with Joonghyuk');
 assert.notEqual(at('namwoon',leave.index,leave.block-1).location,'Departed Oksu with Joonghyuk');
 assert.equal(at('namwoon',leave.index,leave.block).location,'Departed Oksu with Joonghyuk');
 assert.equal(at('eunchae',4,Infinity).status,'Unconfirmed');
@@ -35,6 +35,15 @@ assert.equal(nameSegments('Hyunsung and Saint',aliasMatcher(cast,0)).filter(n=>n
 for(const p of cast.characters){
   assert.equal(profileAt(p,p.events[0].index,p.events[0].block-1),null,p.name);
   assert.equal(profileAt(p,p.events[0].index,p.events[0].block).name,p.name);
+}
+let report=by('namwoon').events.find(e=>e.location==='Reported at Chungmuro with Joonghyuk; current whereabouts unknown');
+if(report){
+  assert.equal(at('namwoon',report.index,report.block-1).location,'Departed Oksu with Joonghyuk');
+  assert.equal(at('namwoon',report.index,report.block).location,report.location);
+}
+for(const p of cast.characters){
+  assert(Number.isInteger(p.portrait),p.name+' has no portrait');
+  assert(p.portrait>=0 && p.portrait<cast.atlas.columns*cast.atlas.rows,p.name+' portrait out of bounds');
 }
 console.log('Character encyclopedia tests passed: spoiler gating, aliases, search, cover progress and actual story data.');
 

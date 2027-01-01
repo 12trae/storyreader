@@ -2,7 +2,7 @@
   "atlas": {
     "src": "images/omniscient-readers-viewpoint-the-unwritten-saint/cast-atlas.jpg",
     "columns": 4,
-    "rows": 7
+    "rows": 8
   },
   "characters": [
     {
@@ -126,6 +126,37 @@
           "chapter": "009",
           "at": "The top corner of the board fell onto the floor.",
           "summary": "Demonstrates a small controlled Dismantle cut at Chungmuro; the use draws on his limited Magic Power."
+        },
+        {
+          "chapter": "010",
+          "at": "He looked at it for a while, then shook it",
+          "summary": "Negotiates free use of a lower green zone in return for helping defend its approach.",
+          "affiliation": "Independent partnership with Heewon; cooperates with Dokja and Pildu"
+        },
+        {
+          "chapter": "010",
+          "at": "1,500 coins invested. Magic Power increased from Lv. 1 to Lv. 6.",
+          "abilities": "Four named attributes (effects unestablished), remarkable lucky timing, Dismantle Lv. 1 and Cleave Lv. 1 (permanent stigmas); Magic Power Lv. 6."
+        },
+        {
+          "chapter": "010",
+          "at": "The creature dropped.",
+          "summary": "Uses his acquired Dismantle stigma successfully against a monster during the first nightly attack."
+        },
+        {
+          "chapter": "010",
+          "at": "Then the resistance vanished.",
+          "abilities": "Four named attributes (effects unestablished), remarkable lucky timing, Magic Power Lv. 6; demonstrates ranged Dismantle and contact Cleave, both Lv. 1."
+        },
+        {
+          "chapter": "010",
+          "at": "Both my hands were in my pockets.",
+          "summary": "Improves controlled Dismantle cuts during three nights of actual Green Zone defense. Cleave is demonstrated at contact; Magic Power and mastery still constrain use."
+        },
+        {
+          "chapter": "010",
+          "at": "This entrance has previously been discovered by another incarnation.",
+          "location": "Chungmuro Exit 1; Theatre Dungeon entrance found, not entered"
         }
       ]
     },
@@ -217,6 +248,21 @@
           "chapter": "009",
           "at": "We stepped past the barricade.",
           "location": "Chungmuro Station"
+        },
+        {
+          "chapter": "010",
+          "at": "You gain a second occupied position on the approach.",
+          "summary": "Helps Saint negotiate an independent shelter arrangement with Pildu."
+        },
+        {
+          "chapter": "010",
+          "at": "Dokja appeared on its other side and struck at a vulnerable joint.",
+          "summary": "Coordinates defense and works with Heewon and Saint to defeat monsters and protect the stranded attendant."
+        },
+        {
+          "chapter": "010",
+          "at": "This entrance has previously been discovered by another incarnation.",
+          "location": "Chungmuro Exit 1; investigating Theatre Dungeon entrance"
         }
       ]
     },
@@ -261,6 +307,11 @@
           "relationship": "Briefly cooperated with Saint; independent",
           "location": "Departed Oksu with Namwoon",
           "affiliation": "Independent; traveling with Namwoon"
+        },
+        {
+          "chapter": "010",
+          "at": "He came here with a guy who looks like he got into a fight with a bottle of hair bleach.",
+          "location": "Reported at Chungmuro with Namwoon; current whereabouts unknown"
         }
       ]
     },
@@ -347,6 +398,16 @@
           "chapter": "009",
           "at": "We stepped past the barricade.",
           "location": "Chungmuro Station"
+        },
+        {
+          "chapter": "010",
+          "at": "Sangah drew up an arrangement for sharing the preparation work",
+          "summary": "Co-organizes shelter logistics, survivor occupancy and shared meal preparation."
+        },
+        {
+          "chapter": "010",
+          "at": "Hyunsung stayed with the rest of the travellers",
+          "location": "Chungmuro; lower green-zone shelter"
         }
       ]
     },
@@ -443,6 +504,16 @@
           "chapter": "009",
           "at": "We stepped past the barricade.",
           "location": "Chungmuro Station"
+        },
+        {
+          "chapter": "010",
+          "at": "Hyunsung rushed forward to haul the man up the stairs.",
+          "summary": "Defends the lower shelter and helps rescue a stranded station attendant; elbow still bandaged."
+        },
+        {
+          "chapter": "010",
+          "at": "Hyunsung stayed with the rest of the travellers",
+          "location": "Chungmuro; lower green-zone shelter"
         }
       ]
     },
@@ -512,6 +583,11 @@
           "chapter": "009",
           "at": "We stepped past the barricade.",
           "location": "Chungmuro Station"
+        },
+        {
+          "chapter": "010",
+          "at": "Hyunsung stayed with the rest of the travellers",
+          "location": "Chungmuro; lower green-zone shelter"
         }
       ]
     },
@@ -562,6 +638,11 @@
           "relationship": "Separate path; no formal allegiance to Saint",
           "location": "Departed Oksu with Joonghyuk",
           "affiliation": "Traveling with Joonghyuk"
+        },
+        {
+          "chapter": "010",
+          "at": "\"Namwoon,\" said Dokja.",
+          "location": "Reported at Chungmuro with Joonghyuk; current whereabouts unknown"
         }
       ]
     },
@@ -708,6 +789,11 @@
           "chapter": "009",
           "at": "We stepped past the barricade.",
           "location": "Chungmuro Station"
+        },
+        {
+          "chapter": "010",
+          "at": "Hyunsung stayed with the rest of the travellers",
+          "location": "Chungmuro; lower green-zone shelter"
         }
       ]
     },
@@ -761,6 +847,11 @@
           "chapter": "009",
           "at": "We stepped past the barricade.",
           "location": "Chungmuro Station"
+        },
+        {
+          "chapter": "010",
+          "at": "Hyunsung stayed with the rest of the travellers",
+          "location": "Chungmuro; lower green-zone shelter"
         }
       ]
     },
@@ -826,6 +917,11 @@
           "chapter": "009",
           "at": "We stepped past the barricade.",
           "location": "Chungmuro Station"
+        },
+        {
+          "chapter": "010",
+          "at": "Hyunsung stayed with the rest of the travellers",
+          "location": "Chungmuro; lower green-zone shelter"
         }
       ]
     },
@@ -939,6 +1035,16 @@
           "at": "The coin marketplace is now available.",
           "abilities": "Can open the Dokkaebi Bag coin marketplace for an incarnation.",
           "summary": "Opened the coin marketplace for Saint during the Geumho evacuation."
+        },
+        {
+          "chapter": "010",
+          "at": "For those of you who are new to this station, a little clarification is in order.",
+          "summary": "Announces the Green Zone scenario at Chungmuro."
+        },
+        {
+          "chapter": "010",
+          "at": "Our familiar marketplace opened.",
+          "summary": "Reopens basic shop access for Saint at Chungmuro."
         }
       ]
     },
@@ -1033,6 +1139,11 @@
           "chapter": "009",
           "at": "The constellation hopes the returning party will keep its promises to those who wait.",
           "summary": "Expresses concern for the scouts and the people waiting in Geumho."
+        },
+        {
+          "chapter": "010",
+          "at": "The constellation is relieved that the additional survivor reached shelter.",
+          "summary": "Approves of practical weapon choices and rescue of the stranded attendant."
         }
       ],
       "portrait": 18
@@ -1070,6 +1181,11 @@
           "chapter": "009",
           "at": "The constellation is more interested in the position of the demon than in the door.",
           "summary": "Watches the group’s tactical positioning during the demon encounter."
+        },
+        {
+          "chapter": "010",
+          "at": "The constellation observes the agreement between two independent territories.",
+          "summary": "Observes the negotiated arrangement between two defended territories."
         }
       ],
       "portrait": 19
@@ -1122,6 +1238,11 @@
           "chapter": "009",
           "at": "A very profitable expedition. Apparently your most reliable investment is a borrowed bottle.",
           "summary": "Enjoys Saint returning a borrowed bottle after the Dark Keeper expedition; offers another donation."
+        },
+        {
+          "chapter": "010",
+          "at": "The landlords and the tenants have started a restaurant.",
+          "summary": "Amused by food cooperation between the defenders and landlord; donates coins to Saint."
         }
       ],
       "portrait": 21
@@ -1192,6 +1313,22 @@
           "chapter": "009",
           "at": "We stepped past the barricade.",
           "location": "Chungmuro Station"
+        },
+        {
+          "chapter": "010",
+          "at": "E-grade ordinary weapon. Purchased by Jung Heewon for 500 coins",
+          "summary": "Buys her own reinforced short sword, with Saint contributing 300 coins by agreement.",
+          "abilities": "Kendo and practical close-range fighting; wields an E-grade reinforced short sword."
+        },
+        {
+          "chapter": "010",
+          "at": "Heewon drove her sword into the opening Dokja had made.",
+          "summary": "Demonstrates swordsmanship in the nightly defense and helps defeat a larger creature while a stranded survivor is rescued."
+        },
+        {
+          "chapter": "010",
+          "at": "This entrance has previously been discovered by another incarnation.",
+          "location": "Chungmuro Exit 1; investigating Theatre Dungeon entrance"
         }
       ],
       "portrait": 22
@@ -1340,6 +1477,11 @@
           "chapter": "009",
           "at": "A trolley! They beat a demon with a trolley! Hahahaha!",
           "summary": "Enjoys the team’s improvised suppression of the Dark Keeper."
+        },
+        {
+          "chapter": "010",
+          "at": "Hah! The shovel has been promoted to a pocket!",
+          "summary": "Enjoys Saint using Dismantle and Cleave in combat."
         }
       ]
     },
@@ -1373,6 +1515,146 @@
           "at": "Vincent Saint's decisive contribution to the suppression has been recognized.",
           "summary": "Grants Dismantle and Cleave at level 1 as permanent acquired stigmas after Saint completes the bounty.",
           "relationship": "Spectator and one-time bounty benefactor; no sponsorship or service bond."
+        },
+        {
+          "chapter": "010",
+          "at": "At least he's learning to use what he was given.",
+          "summary": "Critiques and eventually acknowledges Saint’s improving use of the two donated cutting stigmas."
+        }
+      ]
+    },
+    {
+      "id": "yuna",
+      "name": "Han Yuna",
+      "aliases": [
+        "Yuna"
+      ],
+      "portrait": 30,
+      "events": [
+        {
+          "chapter": "010",
+          "at": "\"Han Yuna. I worked here. Before.\"",
+          "category": "Incarnations",
+          "role": "Station attendant",
+          "summary": "A former Chungmuro staff member who maps shelter capacity and helps survivors find safe ground.",
+          "status": "Alive",
+          "location": "Chungmuro Station",
+          "relationship": "Helpful local contact"
+        },
+        {
+          "chapter": "010",
+          "at": "Twelve of us, and Yuna.",
+          "relationship": "Shares the lower green zone with Saint’s travelling group, contributing local knowledge and logistics.",
+          "affiliation": "Chungmuro local; temporarily cooperates with the travellers"
+        },
+        {
+          "chapter": "010",
+          "at": "Yuna was kneeling beside him, looking him over.",
+          "summary": "Helps organize the shelter, identifies a stranded colleague and tends him after his rescue."
+        },
+        {
+          "chapter": "010",
+          "at": "Jihye led the way.",
+          "location": "Chungmuro Exit 1; guiding the reconnaissance"
+        }
+      ]
+    },
+    {
+      "id": "pildu",
+      "name": "Gong Pildu",
+      "aliases": [
+        "Pildu"
+      ],
+      "portrait": 28,
+      "events": [
+        {
+          "chapter": "010",
+          "at": "His name was Gong Pildu.",
+          "category": "Incarnations",
+          "role": "Landlord",
+          "summary": "A gruff territorial man who controls a large fortified green zone at Chungmuro and charges for entry.",
+          "status": "Alive",
+          "location": "Chungmuro Station",
+          "affiliation": "Landlord Alliance"
+        },
+        {
+          "chapter": "010",
+          "at": "My Private Property skill lets me claim the ground",
+          "abilities": "Private Property skill; Armed Zone stigma, which deploys protective turrets.",
+          "sponsor": "Defense Master"
+        },
+        {
+          "chapter": "010",
+          "at": "You come and talk to me if there's a problem.",
+          "summary": "Negotiates a conditional agreement with Saint and Dokja: they occupy the lower shelter and cover its approach while Pildu protects his own territory.",
+          "relationship": "Negotiated cooperation with Saint and Dokja"
+        },
+        {
+          "chapter": "010",
+          "at": "The agreement was not a friendship.",
+          "summary": "Maintains his own defenses and agrees to practical food cooperation with the lower-zone residents."
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "name": "Defense Master",
+      "aliases": [],
+      "portrait": 31,
+      "events": [
+        {
+          "chapter": "010",
+          "at": "Idle ground and defended ground are not the same thing.",
+          "category": "Constellations",
+          "role": "Defensive patron",
+          "summary": "A constellation interested in territorial defense and effective use of ground.",
+          "status": "Watching"
+        },
+        {
+          "chapter": "010",
+          "at": "Even my sponsor understands that.",
+          "relationship": "Sponsor of Gong Pildu"
+        },
+        {
+          "chapter": "010",
+          "at": "A position properly defended is worth more than a hundred reckless charges.",
+          "summary": "Approves of effective positional defense as Pildu’s turrets engage a monster wave."
+        }
+      ]
+    },
+    {
+      "id": "jihye",
+      "name": "Lee Jihye",
+      "aliases": [
+        "Jihye"
+      ],
+      "portrait": 29,
+      "events": [
+        {
+          "chapter": "010",
+          "at": "She introduced herself as Lee Jihye.",
+          "category": "Incarnations",
+          "role": "Young swordswoman",
+          "summary": "A teenage survivor in a school uniform and hoodie, carrying a sword and looking for Joonghyuk.",
+          "status": "Alive",
+          "location": "Chungmuro Station",
+          "relationship": "Regards Joonghyuk as her master.",
+          "abilities": "Sword fighting"
+        },
+        {
+          "chapter": "010",
+          "at": "She was watching a different entrance",
+          "summary": "Defends an upper entrance during the nightly monster attack; fights efficiently with her sword."
+        },
+        {
+          "chapter": "010",
+          "at": "She'd found a strange area near Exit 1.",
+          "summary": "Finds an unusual entrance near the old theatre while looking for Joonghyuk, informs the travellers."
+        },
+        {
+          "chapter": "010",
+          "at": "This entrance has previously been discovered by another incarnation.",
+          "location": "Chungmuro Exit 1; Theatre Dungeon entrance"
         }
       ]
     }
