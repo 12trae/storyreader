@@ -104,6 +104,28 @@
           "chapter": "008",
           "at": "The four of us who went out ahead were Dokja, Hyunsung, Heewon and me.",
           "location": "Scouting the tunnel toward Yaksu"
+        },
+        {
+          "chapter": "009",
+          "at": "I accepted.",
+          "summary": "Voluntarily accepts a combat bounty with no sponsor bond; still needs to earn the proposed rewards."
+        },
+        {
+          "chapter": "009",
+          "at": "Vincent Saint's decisive contribution to the suppression has been recognized.",
+          "summary": "Helps trap a Grade 7 Dark Keeper and earns Cleave and Dismantle as permanent acquired stigmas without accepting a sponsor.",
+          "abilities": "Four named attributes (effects unestablished), remarkable lucky timing, Dismantle Lv. 1 (ranged cutting stigma), Cleave Lv. 1 (adaptive contact cutting stigma).",
+          "sponsor": "None"
+        },
+        {
+          "chapter": "009",
+          "at": "We stepped past the barricade.",
+          "location": "Chungmuro Station"
+        },
+        {
+          "chapter": "009",
+          "at": "The top corner of the board fell onto the floor.",
+          "summary": "Demonstrates a small controlled Dismantle cut at Chungmuro; the use draws on his limited Magic Power."
         }
       ]
     },
@@ -185,6 +207,16 @@
           "chapter": "008",
           "at": "The four of us who went out ahead were Dokja, Hyunsung, Heewon and me.",
           "location": "Scouting the tunnel toward Yaksu"
+        },
+        {
+          "chapter": "009",
+          "at": "He struck it again.",
+          "summary": "Distracts the Dark Keeper, coordinates with the others and helps create the opening to suppress it."
+        },
+        {
+          "chapter": "009",
+          "at": "We stepped past the barricade.",
+          "location": "Chungmuro Station"
         }
       ]
     },
@@ -305,6 +337,16 @@
           "at": "Gilyoung had protested, quite vociferously",
           "location": "Geumho Station; preparing to depart",
           "relationship": "Coordinates the waiting survivors while scouts look for a route."
+        },
+        {
+          "chapter": "009",
+          "at": "She looked at the group.",
+          "summary": "Organizes the waiting survivors and coordinates their safe departure after the scouts return."
+        },
+        {
+          "chapter": "009",
+          "at": "We stepped past the barricade.",
+          "location": "Chungmuro Station"
         }
       ]
     },
@@ -386,6 +428,21 @@
           "at": "The four of us who went out ahead were Dokja, Hyunsung, Heewon and me.",
           "location": "Scouting the tunnel toward Yaksu",
           "affiliation": "Independent survivor group; cooperative scouting party"
+        },
+        {
+          "chapter": "009",
+          "at": "There was blood on his elbow.",
+          "summary": "Injures his elbow as the Dark Keeper strikes the trolley; stands his ground and returns to help."
+        },
+        {
+          "chapter": "009",
+          "at": "Lee Hyunsung activates his sponsor's stigma.",
+          "summary": "Uses Great Mountain Push to move the trolley, helping topple the Grade 7 Dark Keeper into a maintenance pit."
+        },
+        {
+          "chapter": "009",
+          "at": "We stepped past the barricade.",
+          "location": "Chungmuro Station"
         }
       ]
     },
@@ -445,6 +502,16 @@
           "at": "the boy accepted the responsibility with the solemn importance",
           "summary": "Reunited with Dokja; helps Sangah organize the waiting travellers.",
           "location": "Geumho Station; waiting with group"
+        },
+        {
+          "chapter": "009",
+          "at": "Gilyoung was given the very important task of telling Mrs. Oh",
+          "summary": "Helps Mrs. Oh navigate the tracks during the group’s departure."
+        },
+        {
+          "chapter": "009",
+          "at": "We stepped past the barricade.",
+          "location": "Chungmuro Station"
         }
       ]
     },
@@ -545,6 +612,11 @@
           "chapter": "008",
           "at": "Myungoh looked at Dokja as if he had just announced",
           "summary": "Opposes the proposal to leave Geumho, preferring its familiar safety."
+        },
+        {
+          "chapter": "009",
+          "at": "Myungoh made no move to join us.",
+          "summary": "Remains at Geumho when the others depart."
         }
       ]
     },
@@ -631,6 +703,11 @@
           "at": "Jiyeon remained beside her.",
           "summary": "Continues to assist Mrs. Oh as the travellers prepare to depart.",
           "location": "Geumho Station; preparing to depart"
+        },
+        {
+          "chapter": "009",
+          "at": "We stepped past the barricade.",
+          "location": "Chungmuro Station"
         }
       ]
     },
@@ -679,6 +756,11 @@
           "at": "\"Then I should like to come with you.\"",
           "summary": "Leaves a note for her missing son and elects to travel toward Chungmuro.",
           "location": "Geumho Station; preparing to depart"
+        },
+        {
+          "chapter": "009",
+          "at": "We stepped past the barricade.",
+          "location": "Chungmuro Station"
         }
       ]
     },
@@ -739,6 +821,11 @@
           "at": "\"Then help me find something to walk with.\"",
           "summary": "Insists on traveling despite her injured ankle; the group prepares an improvised walking support.",
           "location": "Geumho Station; preparing to depart"
+        },
+        {
+          "chapter": "009",
+          "at": "We stepped past the barricade.",
+          "location": "Chungmuro Station"
         }
       ]
     },
@@ -941,6 +1028,11 @@
           "chapter": "008",
           "at": "The constellation is delighted by this partnership.",
           "summary": "Reacts approvingly to defending companions and the newly agreed partnership between Saint and Heewon."
+        },
+        {
+          "chapter": "009",
+          "at": "The constellation hopes the returning party will keep its promises to those who wait.",
+          "summary": "Expresses concern for the scouts and the people waiting in Geumho."
         }
       ],
       "portrait": 18
@@ -973,6 +1065,11 @@
           "chapter": "008",
           "at": "The constellation watches the two incarnations' agreement with interest.",
           "summary": "Observes the independent agreement between Saint and Dokja."
+        },
+        {
+          "chapter": "009",
+          "at": "The constellation is more interested in the position of the demon than in the door.",
+          "summary": "Watches the group’s tactical positioning during the demon encounter."
         }
       ],
       "portrait": 19
@@ -996,6 +1093,11 @@
           "chapter": "008",
           "at": "The constellation approves of his incarnation's restraint.",
           "summary": "Approves of Hyunsung restraining conflict without unnecessary escalation."
+        },
+        {
+          "chapter": "009",
+          "at": "The constellation commends his incarnation for standing his ground.",
+          "summary": "Commends Hyunsung for his courage and contribution against the Dark Keeper."
         }
       ],
       "portrait": 20
@@ -1015,6 +1117,11 @@
           "summary": "A spectator interested in unexpected developments and deviations from anticipated results.",
           "status": "Watching",
           "relationship": "Spectator"
+        },
+        {
+          "chapter": "009",
+          "at": "A very profitable expedition. Apparently your most reliable investment is a borrowed bottle.",
+          "summary": "Enjoys Saint returning a borrowed bottle after the Dark Keeper expedition; offers another donation."
         }
       ],
       "portrait": 21
@@ -1070,6 +1177,21 @@
           "chapter": "008",
           "at": "The four of us who went out ahead were Dokja, Hyunsung, Heewon and me.",
           "location": "Scouting the tunnel toward Yaksu"
+        },
+        {
+          "chapter": "009",
+          "at": "She held up her rod.",
+          "summary": "Protects the service corridor and helps lever the trolley against the Dark Keeper; her rod is damaged in the battle."
+        },
+        {
+          "chapter": "009",
+          "at": "Heewon discarded her damaged rod well away from the passage.",
+          "abilities": "Kendo and practical close-range fighting; her damaged rod is discarded. No named supernatural technique."
+        },
+        {
+          "chapter": "009",
+          "at": "We stepped past the barricade.",
+          "location": "Chungmuro Station"
         }
       ],
       "portrait": 22
@@ -1116,6 +1238,11 @@
           "chapter": "008",
           "at": "\"Good luck.\"",
           "relationship": "Accepts the scouts are leaving and lets Saint retain his cooking pot; underlying tensions remain."
+        },
+        {
+          "chapter": "009",
+          "at": "We have people who can't make that walk.",
+          "summary": "Receives the scouts’ route information; remains at Geumho with survivors who cannot travel."
         }
       ],
       "portrait": 23
@@ -1180,6 +1307,11 @@
           "chapter": "007",
           "at": "The familiar shop window unfolded.",
           "relationship": "Grants Saint basic Dokkaebi Bag access as an ordinary shop customer."
+        },
+        {
+          "chapter": "009",
+          "at": "You have a rather unusual proposal.",
+          "summary": "Administers the one-time optional bounty offered by the Sovereign before the Dark Keeper fight; verifies that no sponsorship is required."
         }
       ],
       "portrait": 25
@@ -1203,6 +1335,11 @@
           "chapter": "008",
           "at": "The first companion has already negotiated better terms",
           "summary": "Enjoys the partnership between Saint and Heewon."
+        },
+        {
+          "chapter": "009",
+          "at": "A trolley! They beat a demon with a trolley! Hahahaha!",
+          "summary": "Enjoys the team’s improvised suppression of the Dark Keeper."
         }
       ]
     },
@@ -1225,6 +1362,17 @@
           "chapter": "008",
           "at": "Perhaps now the smiling one will have something worth cutting.",
           "summary": "Takes interest in an unidentified threat on the route beyond Geumho."
+        },
+        {
+          "chapter": "009",
+          "at": "If I wanted a servant, I would ask for a servant.",
+          "summary": "Offers Saint a voluntary bounty that rewards decisive contribution to a difficult fight, without sponsorship."
+        },
+        {
+          "chapter": "009",
+          "at": "Vincent Saint's decisive contribution to the suppression has been recognized.",
+          "summary": "Grants Dismantle and Cleave at level 1 as permanent acquired stigmas after Saint completes the bounty.",
+          "relationship": "Spectator and one-time bounty benefactor; no sponsorship or service bond."
         }
       ]
     }
