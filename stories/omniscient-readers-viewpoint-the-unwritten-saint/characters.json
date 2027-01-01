@@ -66,6 +66,21 @@
           "at": "Then we went downstairs with the others.",
           "location": "Leaving Oksu toward Geumho",
           "affiliation": "Temporary survivor group heading toward Geumho"
+        },
+        {
+          "chapter": "006",
+          "at": "Each recognized direct participant receives 300 coins.",
+          "summary": "A prepared independent survivor who uses the Dokkaebi Bag and helps evacuate five trapped survivors, earning a shared local first achievement."
+        },
+        {
+          "chapter": "006",
+          "at": "We arrived at the registration desk to discover",
+          "location": "Geumho Station"
+        },
+        {
+          "chapter": "006",
+          "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
+          "affiliation": "Independent survivor group at Geumho"
         }
       ]
     },
@@ -211,6 +226,21 @@
           "at": "Then we went downstairs with the others.",
           "location": "Heading toward Geumho",
           "affiliation": "Temporary survivor group heading toward Geumho"
+        },
+        {
+          "chapter": "006",
+          "at": "Sangah had received the same reward.",
+          "summary": "Helps coordinate the rescue near Geumho and receives the local first-evacuation reward."
+        },
+        {
+          "chapter": "006",
+          "at": "We arrived at the registration desk to discover",
+          "location": "Geumho Station"
+        },
+        {
+          "chapter": "006",
+          "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
+          "affiliation": "Independent survivor group at Geumho"
         }
       ]
     },
@@ -256,6 +286,21 @@
           "at": "Then we went downstairs with the others.",
           "location": "Heading toward Geumho",
           "affiliation": "Temporary survivor group heading toward Geumho"
+        },
+        {
+          "chapter": "006",
+          "at": "\"Three hundred?\"",
+          "summary": "Helps haul five trapped survivors to safety and earns the shared local first achievement."
+        },
+        {
+          "chapter": "006",
+          "at": "We arrived at the registration desk to discover",
+          "location": "Geumho Station"
+        },
+        {
+          "chapter": "006",
+          "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
+          "affiliation": "Independent survivor group at Geumho"
         }
       ]
     },
@@ -294,6 +339,16 @@
           "at": "Then we went downstairs with the others.",
           "location": "Heading toward Geumho",
           "affiliation": "Temporary survivor group heading toward Geumho"
+        },
+        {
+          "chapter": "006",
+          "at": "We arrived at the registration desk to discover",
+          "location": "Geumho Station"
+        },
+        {
+          "chapter": "006",
+          "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
+          "affiliation": "Independent survivor group at Geumho"
         }
       ]
     },
@@ -378,6 +433,17 @@
           "location": "Heading toward Geumho",
           "relationship": "Temporary traveling companion",
           "affiliation": "Temporary survivor group heading toward Geumho"
+        },
+        {
+          "chapter": "006",
+          "at": "We arrived at the registration desk to discover",
+          "location": "Geumho Station"
+        },
+        {
+          "chapter": "006",
+          "at": "Myungoh had elected to stay with the people administering the station.",
+          "affiliation": "Geumho survivor administration",
+          "relationship": "Former traveling companion; now works with Inho"
         }
       ]
     },
@@ -448,6 +514,16 @@
           "at": "Then we went downstairs with the others.",
           "location": "Heading toward Geumho",
           "affiliation": "Temporary survivor group heading toward Geumho"
+        },
+        {
+          "chapter": "006",
+          "at": "We arrived at the registration desk to discover",
+          "location": "Geumho Station"
+        },
+        {
+          "chapter": "006",
+          "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
+          "affiliation": "Independent survivor group at Geumho"
         }
       ]
     },
@@ -480,6 +556,16 @@
           "at": "Then we went downstairs with the others.",
           "location": "Heading toward Geumho",
           "affiliation": "Temporary survivor group heading toward Geumho"
+        },
+        {
+          "chapter": "006",
+          "at": "We arrived at the registration desk to discover",
+          "location": "Geumho Station"
+        },
+        {
+          "chapter": "006",
+          "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
+          "affiliation": "Independent survivor group at Geumho"
         }
       ]
     },
@@ -519,6 +605,21 @@
           "at": "Then we went downstairs with the others.",
           "location": "Heading toward Geumho",
           "affiliation": "Temporary survivor group heading toward Geumho"
+        },
+        {
+          "chapter": "006",
+          "at": "We arrived at the registration desk to discover",
+          "location": "Geumho Station"
+        },
+        {
+          "chapter": "006",
+          "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
+          "affiliation": "Independent survivor group at Geumho"
+        },
+        {
+          "chapter": "006",
+          "at": "Hyejin had been seen as well.",
+          "summary": "An injured passenger whose ankle still limits travel; receives basic medical attention at Geumho."
         }
       ]
     },
@@ -626,6 +727,12 @@
           "chapter": "005",
           "at": "An incarnation leaving one route doesn't guarantee",
           "summary": "Refuses to tell Saint whether Dokja is alive after he takes a different route."
+        },
+        {
+          "chapter": "006",
+          "at": "The coin marketplace is now available.",
+          "abilities": "Can open the Dokkaebi Bag coin marketplace for an incarnation.",
+          "summary": "Opened the coin marketplace for Saint during the Geumho evacuation."
         }
       ]
     },
@@ -764,6 +871,87 @@
           "summary": "A spectator interested in unexpected developments and deviations from anticipated results.",
           "status": "Watching",
           "relationship": "Spectator"
+        }
+      ]
+    },
+    {
+      "id": "heewon",
+      "name": "Jung Heewon",
+      "aliases": [
+        "Heewon"
+      ],
+      "events": [
+        {
+          "chapter": "006",
+          "at": "\"Jung Heewon,\" she said, and offered me her hand.",
+          "category": "Incarnations",
+          "role": "Kendo-trained survivor",
+          "summary": "A blunt and determined woman who helped defend four other stranded survivors from ground rats during the evacuation near Geumho.",
+          "status": "Alive",
+          "location": "Geumho access point",
+          "relationship": "New acquaintance; evacuation partner",
+          "abilities": "Kendo experience; fights with a salvaged metal rod."
+        },
+        {
+          "chapter": "006",
+          "at": "Heewon sat down. After a moment she held up the cup.",
+          "location": "Geumho Station",
+          "affiliation": "Independent survivor group at Geumho",
+          "relationship": "Joins the independent group for the night"
+        }
+      ]
+    },
+    {
+      "id": "inho",
+      "name": "Cheon Inho",
+      "aliases": [
+        "Inho",
+        "Mr. Cheon"
+      ],
+      "events": [
+        {
+          "chapter": "006",
+          "at": "\"My name is Cheon Inho,\" he said",
+          "category": "Incarnations",
+          "role": "Geumho representative",
+          "summary": "A courteous organizer registering survivors and coordinating a pool of scarce supplies.",
+          "status": "Alive",
+          "location": "Geumho Station",
+          "affiliation": "Geumho survivor administration"
+        },
+        {
+          "chapter": "006",
+          "at": "\"We're pooling food and useful things at the moment.",
+          "summary": "Organizes the station's supplies and asks arrivals to contribute to the collection."
+        },
+        {
+          "chapter": "006",
+          "at": "\"Very well,\" he said.",
+          "relationship": "Agrees to Saint's temporary independent arrangement and sale of supplies."
+        }
+      ]
+    },
+    {
+      "id": "cheolsoo",
+      "name": "Bang Cheolsoo",
+      "aliases": [
+        "Cheolsoo"
+      ],
+      "events": [
+        {
+          "chapter": "006",
+          "at": "\"Bang Cheolsoo. I've seen him before.",
+          "category": "Incarnations",
+          "role": "Geumho collection enforcer",
+          "summary": "A forceful man who demands that survivors surrender supplies to the station collection.",
+          "status": "Alive",
+          "location": "Geumho Station",
+          "affiliation": "Geumho survivor administration"
+        },
+        {
+          "chapter": "006",
+          "at": "\"Three hundred.\"",
+          "relationship": "Tries to charge Saint more for supplies."
         }
       ]
     }
