@@ -63,7 +63,7 @@ In the repository, open Settings → Pages → Build and deployment → Source �
 - **Chapter**: the header hides while reading down and returns on the way up. Left and right arrow keys change chapter. Page colour, text size, typeface, line spacing, column width, motion and presentation are in the Aa menu.
 - Titles written as `Series — Title` are billed as a series line above the title.
 - Reading position is saved as a paragraph, so it survives a change of text size, window or device rotation. Progress, recency and settings live in the browser under the same keys as before, so existing readers keep their place. No accounts or cross-device sync.
-- Fonts (Literata, Sofia Sans, Sofia Sans Extra Condensed; all SIL OFL, with Greek) are in `site/fonts`. The site makes no requests to other hosts.
+- Fonts are Fraunces for titles, Newsreader for reading and Inter for controls, with Literata only for Greek letters where Georgia is missing (all SIL OFL). They are in `site/fonts`. The site makes no requests to other hosts.
 - `site/` is the reusable UI, `stories/` is authoring content, and `docs/` is generated. Do not edit generated files by hand.
 
 ### What the build writes
@@ -93,6 +93,7 @@ Open `#/preview` (or **Presentation preview** in the library footer) for a dedic
 Appearance → Presentation controls the global reading preference:
 - **Literary:** clear text-first treatment, no Star Stream theme, drawer or cinematic effects.
 - **Enhanced:** styled information windows and optional story panel.
+- The Star Stream theme shows its drifting, twinkling stars in both Enhanced and Immersive.
 - **Immersive:** also enables authored atmosphere transitions, gentle scroll-entry animation, scene backgrounds, particles and rare Jackpot effects. It respects both the existing Motion setting and system reduced-motion preference.
 
 Story metadata may optionally declare `"presentation": {"profile": "star-stream"}` in story.json. A story may still use all blocks without that metadata. Keep pre-apocalypse chapters plain; at the desired passage in Chapter 3 (or another chapter for another story), place:

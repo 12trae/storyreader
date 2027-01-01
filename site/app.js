@@ -285,7 +285,7 @@ function go(s,c){
     box.append(el('p','','This chapter didn’t load. Check your connection, then try again.'),again);$('prose').replaceChildren(box)});
 }
 // Wait briefly for the reading face, because text set in a fallback is a different height.
-function fontsReady(){return Promise.race([document.fonts?.load('400 20px Literata').catch(()=>{}),new Promise(r=>setTimeout(r,700))])}
+function fontsReady(){return Promise.race([document.fonts?.load('400 20px Newsreader').catch(()=>{}),new Promise(r=>setTimeout(r,700))])}
 function openChapter(token){
   const s=active,c=current;renderChapter();
   const old=records[s.id],y=old?.chapter===c.id?placeTop(old):0;
@@ -368,7 +368,7 @@ window.addEventListener('resize',()=>{
   restoring=true;scrollTo({top:placeTop(at),behavior:'instant'});
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token===generation){lastY=scrollY;restoring=false}}));
 });
-window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('pagehide',updateProgress);
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('scroll',()=>root.classList.toggle('scrolled',scrollY>30),{passive:true});window.addEventListener('pagehide',updateProgress);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)updateProgress()});
 window.addEventListener('keydown',e=>{
   const modal=photoViewer.open||$('cast-dialog')?.open||$('narrative-drawer')?.open;

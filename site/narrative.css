@@ -160,3 +160,6 @@
 [data-narrative-profile="greyrat-journal"][data-narrative-atmosphere="warm"] .narrative-scene-background {background-color:#745236}
 [data-motion="off"][data-narrative-profile="greyrat-journal"] body {transition:none!important}
 @media(prefers-reduced-motion:reduce){[data-narrative-profile="greyrat-journal"] body{transition:none!important}}
+
+/* Star Stream stars carry their own brightness. */
+[data-narrative-theme="star-stream"] #narrative-particles {opacity:.9}

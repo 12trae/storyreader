@@ -25,7 +25,7 @@
     panel.querySelector('footer').textContent=journal?'Record and notes reflect only the story passages reached. These are editorial references, not an in-world system.':'Profile includes earlier chapters and information reached here. Broadcast shows only messages reached in this chapter.';
   }
   let state = null, prefs = {presentation:'enhanced',motion:'on'}, frame = 0, animationFrame = 0;
-  let tab = 'profile', focusOrigin = null, points = [], lastMode = '', activeGlitch = null, glitchTimer = 0;
+  let tab = 'profile', focusOrigin = null, points = [], lastMode = '', activeGlitch = null, glitchTimer = 0, stars = false;
   const reduced = () => prefs.motion === 'off' || mq.matches;
   const immersive = () => prefs.presentation === 'immersive' && !reduced();
   const text = (tag, cls, value) => {
@@ -109,7 +109,8 @@
     const safeImage = image && /^images\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)$/.test(image);
     background.style.backgroundImage = safeImage ? 'url("' + image + '")' : '';
     root.dataset.narrativeSceneImage = safeImage ? 'on' : '';
-    const want = immersive() && (active || ['cosmic','night','storm'].includes(scene?.dataset.atmosphere));
+    stars = styled && active && !isJournal() && !reduced() && prefs.mode !== 'light';
+    const want = stars || immersive() && (active || ['cosmic','night','storm'].includes(scene?.dataset.atmosphere));
     if (want && !document.hidden) startParticles();
     else stopParticles();
   }
@@ -189,19 +190,30 @@
     canvas.width = Math.floor(innerWidth * dpr);
     canvas.height = Math.floor(innerHeight * dpr);
     canvas.style.width = innerWidth+'px';canvas.style.height = innerHeight+'px';
-    points = Array.from({length:Math.min(48,Math.max(14,Math.round(innerWidth/35)))},()=>({
+    points = Array.from({length:stars?Math.min(110,Math.max(38,Math.round(innerWidth/13))):Math.min(48,Math.max(14,Math.round(innerWidth/35)))},()=>({
       x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:0.45+Math.random()*1.25,
-      speed:0.11+Math.random()*0.22,opacity:0.15+Math.random()*0.36
+      speed:0.11+Math.random()*0.22,opacity:0.15+Math.random()*0.36,
+      phase:Math.random()*Math.PI*2,pulse:0.0006+Math.random()*0.0013,bright:Math.random()<0.16
     }));
   }
-  function drawParticles() {
-    if (canvas.hidden || document.hidden || !immersive()) { animationFrame=0; return; }
+  function drawParticles(now = 0) {
+    if (canvas.hidden || document.hidden || !(stars || immersive())) { animationFrame=0; return; }
     const ctx = canvas.getContext('2d'); if (!ctx) {animationFrame=0;return;}
     ctx.clearRect(0,0,canvas.width,canvas.height);
+    const color = isJournal() ? '214,157,94' : stars ? '190,212,255' : '147,179,233', unit = canvas.width / innerWidth;
     for (const p of points) {
-      p.y -= p.speed; if(p.y<0)p.y=canvas.height;
-      ctx.fillStyle = (isJournal()?'rgba(214,157,94,':'rgba(147,179,233,')+p.opacity+')';
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+      p.y -= p.speed;
+      if (p.y < 0) {p.y = canvas.height; p.x = Math.random()*canvas.width;}
+      // Stars come up, hold for a moment and fade again as they drift; other scenes keep steady motes.
+      const glow = stars ? Math.pow(0.5 + 0.5*Math.sin(now*p.pulse + p.phase),2) : 1;
+      const r = stars ? p.r*unit*(p.bright ? 1.25 : 0.85) : p.r, alpha = stars ? Math.min(1,(p.opacity + 0.3)*glow) : p.opacity;
+      if (stars && p.bright) {
+        const halo = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*6);
+        halo.addColorStop(0,'rgba('+color+','+alpha*0.5+')'); halo.addColorStop(1,'rgba('+color+',0)');
+        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(p.x,p.y,r*6,0,Math.PI*2); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba('+color+','+alpha+')';
+      ctx.beginPath(); ctx.arc(p.x,p.y,r,0,Math.PI*2); ctx.fill();
     }
     animationFrame = requestAnimationFrame(drawParticles);
   }
@@ -217,7 +229,7 @@
   function reset() {
     if (frame) cancelAnimationFrame(frame);
     frame=0; closePanel(); stopGlitch(); stopParticles();
-    root.classList.remove('narrative-jackpot');
+    stars = false; root.classList.remove('narrative-jackpot');
     delete root.dataset.narrativeProfile;
     delete root.dataset.narrativeTheme;
     delete root.dataset.narrativeAtmosphere;
@@ -233,7 +245,7 @@
     lastMode=mode;
     if (mode==='literary') closePanel();
     if (state?.ready) sync(true);
-    else if (!immersive()) stopParticles();
+    else if (!immersive() && !stars) stopParticles();
   }
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',()=>{if(!canvas.hidden)sizeParticles();schedule();});
