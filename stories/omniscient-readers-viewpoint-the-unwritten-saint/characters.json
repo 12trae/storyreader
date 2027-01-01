@@ -81,6 +81,17 @@
           "chapter": "006",
           "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
           "affiliation": "Independent survivor group at Geumho"
+        },
+        {
+          "chapter": "007",
+          "at": "From a little compartment inside my bag I took out a flat gold packet of Karelia cigarettes.",
+          "summary": "A sponsorless survivor with unusual luck and a taste for Karelia Gold cigarettes."
+        },
+        {
+          "chapter": "007",
+          "at": "Your participation in hunting and preparing edible monster meat has been recognized.",
+          "summary": "Hunts with Heewon and Hyunsung, personally defeats a ground rat and completes Food Acquisition; helps establish independent meals at Geumho.",
+          "abilities": "Four named attributes, unexplained lucky timing; improvises with ordinary tools. No acquired combat skill or stigma."
         }
       ]
     },
@@ -142,6 +153,14 @@
           "chapter": "005",
           "at": "Sangah wrote Dokja's name",
           "relationship": "Separated; the group hopes to reunite."
+        },
+        {
+          "chapter": "007",
+          "at": "And there was Dokja, catching Gilyoung with both hands",
+          "status": "Alive",
+          "location": "Geumho Station",
+          "relationship": "Reunited with Saint, Sangah and Gilyoung; his route and gains have not yet been explained.",
+          "affiliation": "Rejoined the carriage survivors at Geumho"
         }
       ]
     },
@@ -241,6 +260,16 @@
           "chapter": "006",
           "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
           "affiliation": "Independent survivor group at Geumho"
+        },
+        {
+          "chapter": "007",
+          "at": "By the time I closed my eyes she was writing down the names of people who had not yet found their way home.",
+          "summary": "Creates a missing-person notice board at Geumho and helps organize the survivors."
+        },
+        {
+          "chapter": "007",
+          "at": "Sangah picked up the ladle.",
+          "summary": "Arranges an independent cooking area, helps coordinate food distribution and resists pressure from the station administration."
         }
       ]
     },
@@ -301,6 +330,16 @@
           "chapter": "006",
           "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
           "affiliation": "Independent survivor group at Geumho"
+        },
+        {
+          "chapter": "007",
+          "at": "Lee Hyunsung has activated the stigma granted by his sponsor, Master of Steel.",
+          "abilities": "Great Mountain Push (sponsor-granted stigma); strong physical defense and close-range fighting."
+        },
+        {
+          "chapter": "007",
+          "at": "\"Mine too,\" Hyunsung said.",
+          "summary": "Cooperates in the ground rat hunt and food preparation; completes Food Acquisition."
         }
       ]
     },
@@ -349,6 +388,11 @@
           "chapter": "006",
           "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
           "affiliation": "Independent survivor group at Geumho"
+        },
+        {
+          "chapter": "007",
+          "at": "And there was Dokja, catching Gilyoung with both hands",
+          "relationship": "Reunited with Dokja at Geumho; remains attached to him."
         }
       ]
     },
@@ -898,6 +942,17 @@
           "location": "Geumho Station",
           "affiliation": "Independent survivor group at Geumho",
           "relationship": "Joins the independent group for the night"
+        },
+        {
+          "chapter": "007",
+          "at": "Heewon intercepted it with a short, remarkably ugly strike.",
+          "abilities": "Kendo experience and practical rod fighting; no named supernatural combat ability demonstrated."
+        },
+        {
+          "chapter": "007",
+          "at": "\"My window cleared,\" said Heewon.",
+          "summary": "Hunts ground rats with Saint and Hyunsung and helps complete Food Acquisition; advocates for the wounded.",
+          "affiliation": "Independent survivor group at Geumho"
         }
       ]
     },
@@ -928,6 +983,11 @@
           "chapter": "006",
           "at": "\"Very well,\" he said.",
           "relationship": "Agrees to Saint's temporary independent arrangement and sale of supplies."
+        },
+        {
+          "chapter": "007",
+          "at": "For the first expedition, you're free to make your own arrangements.",
+          "relationship": "Allows Saint’s group to make independent arrangements for its first food expedition, subject to later review."
         }
       ]
     },
@@ -952,6 +1012,38 @@
           "chapter": "006",
           "at": "\"Three hundred.\"",
           "relationship": "Tries to charge Saint more for supplies."
+        },
+        {
+          "chapter": "007",
+          "at": "\"That was before you came back with food.\"",
+          "relationship": "Attempts to claim a portion of the independent hunters’ food for station security; withdraws after being challenged."
+        }
+      ]
+    },
+    {
+      "id": "biryu",
+      "name": "Biryu",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "007",
+          "at": "I'm Biryu. I'll be handling this area's broadcast for the time being.",
+          "category": "Dokkaebis",
+          "role": "Geumho area broadcaster",
+          "summary": "A black-furred, apparently nervous broadcaster who oversees this area and imposes harsh changes to survival conditions.",
+          "status": "Active",
+          "location": "Geumho Station",
+          "affiliation": "Star Stream"
+        },
+        {
+          "chapter": "007",
+          "at": "Existing ordinary food reserves have been removed from the scenario area.",
+          "abilities": "Broadcasts scenario rules; removes ordinary food and announces a 100-coin nightly survival fee."
+        },
+        {
+          "chapter": "007",
+          "at": "The familiar shop window unfolded.",
+          "relationship": "Grants Saint basic Dokkaebi Bag access as an ordinary shop customer."
         }
       ]
     }
