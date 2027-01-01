@@ -2,7 +2,7 @@
   "atlas": {
     "src": "images/omniscient-readers-viewpoint-the-unwritten-saint/cast-atlas.jpg",
     "columns": 4,
-    "rows": 4
+    "rows": 7
   },
   "characters": [
     {
@@ -92,6 +92,18 @@
           "at": "Your participation in hunting and preparing edible monster meat has been recognized.",
           "summary": "Hunts with Heewon and Hyunsung, personally defeats a ground rat and completes Food Acquisition; helps establish independent meals at Geumho.",
           "abilities": "Four named attributes, unexplained lucky timing; improvises with ordinary tools. No acquired combat skill or stigma."
+        },
+        {
+          "chapter": "008",
+          "at": "\"No boss,\" she said.",
+          "summary": "Defends independent food distribution and accepts Heewon as a partner in his own future ventures.",
+          "relationship": "Protagonist; Heewon chooses to partner with him.",
+          "affiliation": "Independent; prospective company with Heewon, cooperating with Dokja"
+        },
+        {
+          "chapter": "008",
+          "at": "The four of us who went out ahead were Dokja, Hyunsung, Heewon and me.",
+          "location": "Scouting the tunnel toward Yaksu"
         }
       ]
     },
@@ -161,6 +173,18 @@
           "location": "Geumho Station",
           "relationship": "Reunited with Saint, Sangah and Gilyoung; his route and gains have not yet been explained.",
           "affiliation": "Rejoined the carriage survivors at Geumho"
+        },
+        {
+          "chapter": "008",
+          "at": "\"For now? Of course.\"",
+          "summary": "Returns to Geumho alive, reunites with his companions and works with Saint on a safe route to the next base.",
+          "relationship": "Independent ally cooperating with Saint; neither serves the other.",
+          "affiliation": "Cooperating with Geumho survivor group; no formal party"
+        },
+        {
+          "chapter": "008",
+          "at": "The four of us who went out ahead were Dokja, Hyunsung, Heewon and me.",
+          "location": "Scouting the tunnel toward Yaksu"
         }
       ]
     },
@@ -270,6 +294,17 @@
           "chapter": "007",
           "at": "Sangah picked up the ladle.",
           "summary": "Arranges an independent cooking area, helps coordinate food distribution and resists pressure from the station administration."
+        },
+        {
+          "chapter": "008",
+          "at": "Sangah made a note of it, and asked whether anybody had checked his leg.",
+          "summary": "Helps arrange food fairly and challenges the administration with practical alternatives."
+        },
+        {
+          "chapter": "008",
+          "at": "Gilyoung had protested, quite vociferously",
+          "location": "Geumho Station; preparing to depart",
+          "relationship": "Coordinates the waiting survivors while scouts look for a route."
         }
       ]
     },
@@ -340,6 +375,17 @@
           "chapter": "007",
           "at": "\"Mine too,\" Hyunsung said.",
           "summary": "Cooperates in the ground rat hunt and food preparation; completes Food Acquisition."
+        },
+        {
+          "chapter": "008",
+          "at": "The soldier's voice was quiet.",
+          "summary": "Protects the cooking area without unnecessary escalation; endorses security without restricting departures."
+        },
+        {
+          "chapter": "008",
+          "at": "The four of us who went out ahead were Dokja, Hyunsung, Heewon and me.",
+          "location": "Scouting the tunnel toward Yaksu",
+          "affiliation": "Independent survivor group; cooperative scouting party"
         }
       ]
     },
@@ -393,6 +439,12 @@
           "chapter": "007",
           "at": "And there was Dokja, catching Gilyoung with both hands",
           "relationship": "Reunited with Dokja at Geumho; remains attached to him."
+        },
+        {
+          "chapter": "008",
+          "at": "the boy accepted the responsibility with the solemn importance",
+          "summary": "Reunited with Dokja; helps Sangah organize the waiting travellers.",
+          "location": "Geumho Station; waiting with group"
         }
       ]
     },
@@ -488,6 +540,11 @@
           "at": "Myungoh had elected to stay with the people administering the station.",
           "affiliation": "Geumho survivor administration",
           "relationship": "Former traveling companion; now works with Inho"
+        },
+        {
+          "chapter": "008",
+          "at": "Myungoh looked at Dokja as if he had just announced",
+          "summary": "Opposes the proposal to leave Geumho, preferring its familiar safety."
         }
       ]
     },
@@ -568,6 +625,12 @@
           "chapter": "006",
           "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
           "affiliation": "Independent survivor group at Geumho"
+        },
+        {
+          "chapter": "008",
+          "at": "Jiyeon remained beside her.",
+          "summary": "Continues to assist Mrs. Oh as the travellers prepare to depart.",
+          "location": "Geumho Station; preparing to depart"
         }
       ]
     },
@@ -610,6 +673,12 @@
           "chapter": "006",
           "at": "The rest of the carriage survivors, ten of us, stayed by the stairs.",
           "affiliation": "Independent survivor group at Geumho"
+        },
+        {
+          "chapter": "008",
+          "at": "\"Then I should like to come with you.\"",
+          "summary": "Leaves a note for her missing son and elects to travel toward Chungmuro.",
+          "location": "Geumho Station; preparing to depart"
         }
       ]
     },
@@ -664,6 +733,12 @@
           "chapter": "006",
           "at": "Hyejin had been seen as well.",
           "summary": "An injured passenger whose ankle still limits travel; receives basic medical attention at Geumho."
+        },
+        {
+          "chapter": "008",
+          "at": "\"Then help me find something to walk with.\"",
+          "summary": "Insists on traveling despite her injured ankle; the group prepares an improvised walking support.",
+          "location": "Geumho Station; preparing to depart"
         }
       ]
     },
@@ -800,7 +875,8 @@
           "at": "I wondered how many of the people I'd met in the last two months were still alive.",
           "status": "Unconfirmed"
         }
-      ]
+      ],
+      "portrait": 16
     },
     {
       "id": "dragon",
@@ -828,8 +904,14 @@
           "at": "The surviving incarnation Kim Namwoon has been granted a chance",
           "summary": "An interested spectator who also backs Kim Namwoon.",
           "sponsor": "Patron of Namwoon"
+        },
+        {
+          "chapter": "008",
+          "at": "That was an awful punch.",
+          "summary": "Mocks Cheolsoo’s failed attack; still patron of Namwoon."
         }
-      ]
+      ],
+      "portrait": 17
     },
     {
       "id": "judge",
@@ -854,8 +936,14 @@
           "chapter": "004",
           "at": "The constellation accepts the decision, though she finds it regrettable.",
           "summary": "Offered help to Saint and accepts his decision to remain independent."
+        },
+        {
+          "chapter": "008",
+          "at": "The constellation is delighted by this partnership.",
+          "summary": "Reacts approvingly to defending companions and the newly agreed partnership between Saint and Heewon."
         }
-      ]
+      ],
+      "portrait": 18
     },
     {
       "id": "plotter",
@@ -880,8 +968,14 @@
           "chapter": "005",
           "at": "The two results are quite different.",
           "summary": "Takes notice of the differences between Saint and Dokja."
+        },
+        {
+          "chapter": "008",
+          "at": "The constellation watches the two incarnations' agreement with interest.",
+          "summary": "Observes the independent agreement between Saint and Dokja."
         }
-      ]
+      ],
+      "portrait": 19
     },
     {
       "id": "steel",
@@ -897,8 +991,14 @@
           "status": "Active",
           "relationship": "Patron of a fellow survivor",
           "sponsor": "Patron of Hyunsung"
+        },
+        {
+          "chapter": "008",
+          "at": "The constellation approves of his incarnation's restraint.",
+          "summary": "Approves of Hyunsung restraining conflict without unnecessary escalation."
         }
-      ]
+      ],
+      "portrait": 20
     },
     {
       "id": "unpredictable",
@@ -916,7 +1016,8 @@
           "status": "Watching",
           "relationship": "Spectator"
         }
-      ]
+      ],
+      "portrait": 21
     },
     {
       "id": "heewon",
@@ -953,8 +1054,25 @@
           "at": "\"My window cleared,\" said Heewon.",
           "summary": "Hunts ground rats with Saint and Hyunsung and helps complete Food Acquisition; advocates for the wounded.",
           "affiliation": "Independent survivor group at Geumho"
+        },
+        {
+          "chapter": "008",
+          "at": "\"Or would you like to do it all again?\"",
+          "summary": "Disarms and trips Cheolsoo when he tries to seize the group cooking pot; refuses to be intimidated."
+        },
+        {
+          "chapter": "008",
+          "at": "\"No boss,\" she said.",
+          "relationship": "Chooses to partner with Saint in future ventures, as an equal.",
+          "affiliation": "Prospective independent company with Saint; still traveling with the other survivors"
+        },
+        {
+          "chapter": "008",
+          "at": "The four of us who went out ahead were Dokja, Hyunsung, Heewon and me.",
+          "location": "Scouting the tunnel toward Yaksu"
         }
-      ]
+      ],
+      "portrait": 22
     },
     {
       "id": "inho",
@@ -988,8 +1106,19 @@
           "chapter": "007",
           "at": "For the first expedition, you're free to make your own arrangements.",
           "relationship": "Allows Saint’s group to make independent arrangements for its first food expedition, subject to later review."
+        },
+        {
+          "chapter": "008",
+          "at": "He approached Sangah first, asking if she had a few minutes",
+          "summary": "Proposes pooling supplies and protecting Geumho; faces objections about distribution and freedom to leave."
+        },
+        {
+          "chapter": "008",
+          "at": "\"Good luck.\"",
+          "relationship": "Accepts the scouts are leaving and lets Saint retain his cooking pot; underlying tensions remain."
         }
-      ]
+      ],
+      "portrait": 23
     },
     {
       "id": "cheolsoo",
@@ -1017,8 +1146,15 @@
           "chapter": "007",
           "at": "\"That was before you came back with food.\"",
           "relationship": "Attempts to claim a portion of the independent hunters’ food for station security; withdraws after being challenged."
+        },
+        {
+          "chapter": "008",
+          "at": "\"We're leaving.\"",
+          "summary": "Attempts to seize the cooking pot; stumbles during an attack on Saint and is disarmed and tripped by Heewon.",
+          "relationship": "Withdraws after facing the independent hunters; hostility remains."
         }
-      ]
+      ],
+      "portrait": 24
     },
     {
       "id": "biryu",
@@ -1044,6 +1180,51 @@
           "chapter": "007",
           "at": "The familiar shop window unfolded.",
           "relationship": "Grants Saint basic Dokkaebi Bag access as an ordinary shop customer."
+        }
+      ],
+      "portrait": 25
+    },
+    {
+      "id": "wukong",
+      "name": "Prisoner of the Golden Headband",
+      "aliases": [],
+      "portrait": 26,
+      "events": [
+        {
+          "chapter": "008",
+          "at": "All this trouble to eat a bowl of meat?",
+          "category": "Constellations",
+          "role": "Playful spectator",
+          "summary": "An amused constellation who takes an interest in the travellers and their ingenuity.",
+          "status": "Watching",
+          "relationship": "Spectator"
+        },
+        {
+          "chapter": "008",
+          "at": "The first companion has already negotiated better terms",
+          "summary": "Enjoys the partnership between Saint and Heewon."
+        }
+      ]
+    },
+    {
+      "id": "sukuna",
+      "name": "Sovereign of the Desecrated Shrine",
+      "aliases": [],
+      "portrait": 27,
+      "events": [
+        {
+          "chapter": "008",
+          "at": "A pleasant little performance.",
+          "category": "Constellations",
+          "role": "Critical spectator",
+          "summary": "A newly vocal constellation critical of Saint’s ability to finish a fight.",
+          "status": "Watching",
+          "relationship": "Spectator"
+        },
+        {
+          "chapter": "008",
+          "at": "Perhaps now the smiling one will have something worth cutting.",
+          "summary": "Takes interest in an unidentified threat on the route beyond Geumho."
         }
       ]
     }
