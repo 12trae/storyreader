@@ -1,12 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
-const vm=require('node:vm');
 const {profileAt,coverScope,visibleProfiles,matchesSearch,aliasMatcher,nameSegments}=require('./site/cast.js');
-const context=vm.createContext({window:{}});
-vm.runInContext(fs.readFileSync(path.join(__dirname,'docs/catalog.js'),'utf8'),context);
-const story=context.window.STORIES.find(s=>s.id==='omniscient-readers-viewpoint-the-unwritten-saint'),cast=story.cast;
+const story=require('./test_support.js').builtStory('omniscient-readers-viewpoint-the-unwritten-saint'),cast=story.cast;
 const by=id=>cast.characters.find(x=>x.id===id);
 const at=(id,n,b)=>profileAt(by(id),n,b);
 assert.equal(visibleProfiles(cast,-1,-1).length,0);

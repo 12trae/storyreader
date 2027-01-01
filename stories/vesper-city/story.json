@@ -4,14 +4,15 @@
   "status": "Ongoing · Arc I — After Hours",
   "description": "On a neon-lit Mars, Vincent “V” Deneveaux wants little more than an easy life, a good drink, and an occasional winning hand. An ill-timed kidnapping introduces him to Lyra Belacqua, a professional assassin, and draws both into the restless nights of Vesper City and The Slow Orbit jazz bar.",
   "symbol": "☾",
+  "poster": "images/vesper-city/poster.webp",
   "theme": {
-    "bg": "#10121b",
-    "panel": "#211e2c",
-    "ink": "#f3e9dd",
-    "dim": "#beb7c5",
-    "accent": "#e2b27e",
-    "glow": "#633858",
-    "glow2": "#263f5e",
-    "glass": "#201a2cde"
+    "bg": "#120b20",
+    "panel": "#241736",
+    "ink": "#f6e8e4",
+    "dim": "#c3b2ca",
+    "accent": "#ff9f92",
+    "glow": "#8c3163",
+    "glow2": "#26437c",
+    "glass": "#241736e6"
   }
 }

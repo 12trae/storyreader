@@ -1,6 +1,6 @@
 """Build a static, offline-friendly reader from the story folders. Python 3.10+, no dependencies."""
 from pathlib import Path
-import html, json, re, shutil
+import hashlib, html, json, re, shutil, struct
 from legacy_import import load as load_legacy
 from cast import load_cast
 from journal import apply_journal
@@ -16,6 +16,32 @@ def inline(text):
     return text
 
 PHOTO = re.compile(r'!\[([^\]\n]+)\]\((images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp))\)')
+
+def image_size(path):
+    """Pixel size of a WebP, PNG or JPEG, so pages can reserve the space before the file loads."""
+    data = path.read_bytes()
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        kind = data[12:16]
+        if kind == b'VP8X':
+            return 1 + int.from_bytes(data[24:27],'little'), 1 + int.from_bytes(data[27:30],'little')
+        if kind == b'VP8L':
+            bits = int.from_bytes(data[21:25],'little')
+            return 1 + (bits & 0x3fff), 1 + (bits >> 14 & 0x3fff)
+        width, height = struct.unpack('<HH', data[26:30])
+        return width & 0x3fff, height & 0x3fff
+    if data[:8] == b'\x89PNG\r\n\x1a\n':
+        return struct.unpack('>II', data[16:24])
+    at = 2
+    while data[:2] == b'\xff\xd8' and at + 9 < len(data):
+        marker, length = data[at+1], int.from_bytes(data[at+2:at+4],'big')
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4,0xC8,0xCC):
+            height, width = struct.unpack('>HH', data[at+5:at+9])
+            return width, height
+        at += 2 + length
+    return None
+
+def version(data):
+    return hashlib.sha256(data).hexdigest()[:10]
 
 def markdown(text):
     result=[]
@@ -34,7 +60,9 @@ def markdown(text):
             thumb = Path(src)
             detail = thumb.with_name(thumb.stem + '-detail' + thumb.suffix).as_posix()
             full = detail if (SITE / detail).is_file() else src
-            result.append(f'<figure class="story-photo"><button type="button" class="story-photo-trigger" data-photo-full="{full}" aria-label="Enlarge photograph: {safe_caption}"><img src="{src}" alt="{safe_caption}" loading="lazy" decoding="async"></button><figcaption>{safe_caption}</figcaption></figure>')
+            size = image_size(SITE / src)
+            dims = f' width="{size[0]}" height="{size[1]}"' if size else ''
+            result.append(f'<figure class="story-photo"><button type="button" class="story-photo-trigger" data-photo-full="{full}" aria-label="Enlarge photograph: {safe_caption}"><img src="{src}" alt="{safe_caption}"{dims} loading="lazy" decoding="async"></button><figcaption>{safe_caption}</figcaption></figure>')
         elif block.startswith('!['):
             raise ValueError(f'Invalid chapter illustration: {block}')
         elif re.fullmatch(r'(?:\*\s*){3,}|-{3,}',block): result.append('<hr>')
@@ -73,6 +101,10 @@ def build():
             poster=meta['poster']
             if not isinstance(poster,str) or not re.fullmatch(r'images/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp)',poster) or not (SITE / poster).is_file():
                 raise ValueError(f'{path}: invalid or missing poster: {poster}')
+            # Optional companions beside the poster; the full poster is used when they are absent.
+            for key in ('thumb','light'):
+                companion = Path(poster).with_name(f'{Path(poster).stem}-{key}.webp').as_posix()
+                if (SITE / companion).is_file(): meta[key] = companion
         chapters=load_legacy(ROOT,meta.get('legacy',[]))
         chapters += [chapter(p) for p in sorted(path.glob('*.md')) if not p.name.startswith('_')]
         if len({c['id'] for c in chapters}) != len(chapters): raise ValueError(f'{path}: duplicate chapter IDs')
@@ -86,7 +118,26 @@ def build():
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(SITE,OUT)
     preview = {'id':'__presentation-preview','title':'Narrative presentation preview','genre':'Interface demonstration','status':'Demo','description':'Sample content only; not a published chapter or established plot.','symbol':'✧','presentation':{'profile':'star-stream'},'chapters':[chapter(ROOT/'narrative_preview.md')]}
-    (OUT/'catalog.js').write_text('window.STORIES = '+json.dumps(stories,ensure_ascii=True)+';\nwindow.NARRATIVE_PREVIEW = '+json.dumps(preview,ensure_ascii=True)+';\n',encoding='utf-8')
+    # catalog.js holds only what the library and contents need. The text of each story is its own
+    # file, loaded when that story is opened. Script files (not fetch) keep file:// reading working.
+    index = []
+    (OUT/'content').mkdir()
+    for story in stories:
+        content = {'chapters': {c['id']: {k: c[k] for k in ('html','narrative') if k in c} for c in story['chapters']}}
+        if story.get('cast'): content['cast'] = story['cast']
+        data = ('(window.STORY_CONTENT = window.STORY_CONTENT || {})[' + json.dumps(story['id']) + '] = '
+                + json.dumps(content, ensure_ascii=False).replace('\u2028','\\u2028').replace('\u2029','\\u2029') + ';\n').encode('utf-8')
+        (OUT/'content'/f"{story['id']}.js").write_bytes(data)
+        entry = {k: v for k, v in story.items() if k not in ('chapters','cast')}
+        entry['hasCast'] = bool(story.get('cast'))
+        entry['content'] = f"content/{story['id']}.js?v={version(data)}"
+        entry['chapters'] = [{k: c[k] for k in ('id','title','group','words')} for c in story['chapters']]
+        index.append(entry)
+    (OUT/'catalog.js').write_text('window.STORIES = '+json.dumps(index,ensure_ascii=True)+';\nwindow.NARRATIVE_PREVIEW = '+json.dumps(preview,ensure_ascii=True)+';\n',encoding='utf-8')
+    # Stamp scripts and styles so a returning reader never mixes an old file with a new one.
+    page = (OUT/'index.html').read_text(encoding='utf-8')
+    page = re.sub(r'(src|href)="([\w./-]+\.(?:js|css))"', lambda m: f'{m[1]}="{m[2]}?v={version((OUT/m[2]).read_bytes())}"', page)
+    (OUT/'index.html').write_text(page, encoding='utf-8')
     (OUT/'.nojekyll').touch()
     print(f'Built {len(stories)} stories, {sum(len(s["chapters"]) for s in stories)} chapters -> {OUT}')
 if __name__=='__main__': build()

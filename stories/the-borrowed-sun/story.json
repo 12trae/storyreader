@@ -5,14 +5,14 @@
   "description": "Being the account of a man who entered history and refused to leave it as he found it. Cuba · Mexico · Peru · 1518–1535.",
   "symbol": "☀",
   "theme": {
-    "bg": "#0c0a06",
-    "panel": "#241b10",
-    "ink": "#d4c5a0",
-    "dim": "#b2a383",
-    "accent": "#e8c97a",
-    "glow": "#704423",
-    "glow2": "#4a0e0e",
-    "glass": "#241b10dc"
+    "bg": "#120d07",
+    "panel": "#251b0e",
+    "ink": "#f1e4c4",
+    "dim": "#c4b28c",
+    "accent": "#f8cd4f",
+    "glow": "#96441a",
+    "glow2": "#631414",
+    "glass": "#251b0ee6"
   },
   "legacy": [
     {

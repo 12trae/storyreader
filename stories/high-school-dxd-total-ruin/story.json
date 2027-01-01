@@ -5,14 +5,14 @@
   "description": "Jessie, an eighteen-year-old Greek student in Kuoh, becomes an unlikely friend to Rias Gremory's Occult Research Club. A mysterious Mayan coin, impossible luck and overwhelming holy power keep drawing him into the affairs of devils, fallen angels and gamblers. An independent human's High School DxD alternate-universe story.",
   "symbol": "♠",
   "theme": {
-    "bg": "#151018",
-    "panel": "#241b28",
-    "ink": "#f4e9e1",
-    "dim": "#c6afba",
-    "accent": "#d99b74",
-    "glow": "#5c2837",
-    "glow2": "#4c2d50",
-    "glass": "#291e2cdd"
+    "bg": "#15080f",
+    "panel": "#28111f",
+    "ink": "#f7e8ea",
+    "dim": "#cdaebb",
+    "accent": "#ff7f95",
+    "glow": "#8a1f4f",
+    "glow2": "#4b1d66",
+    "glass": "#28111fe6"
   },
   "poster": "images/high-school-dxd-total-ruin/poster.webp"
 }

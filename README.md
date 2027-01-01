@@ -57,15 +57,26 @@ In the repository, open Settings → Pages → Build and deployment → Source �
 
 ## Design and behaviour
 
-- Library, search, story covers, individual chapter routes, grouped chapter contents, previous/next navigation, mobile drawer.
-- Per-story palettes, slow animated gradient, subtle grain, literary typography, drop cap, scene dividers, and quote styling.
-- Story atmosphere, midnight and paper themes; font size, typeface, spacing and motion controls.
-- Local reading position, completed chapters and preferences stored in the browser. No cross-device synchronization or accounts. Opening a public Pages site makes included content publicly accessible.
+- **The wall** (`site/wall.js`): the library opens on a pinned walk past every poster. Scroll position is the only input; the poster in front sets the light, colours and words of the page. The most recently opened story is always first, with a button that continues where the reader stopped. Left and right arrow keys move along the wall.
+- **All stories**: a list under the wall with progress per story. Search covers titles, genres, descriptions, chapter titles and arc names.
+- **Story page**: poster, description, credits, a bar per chapter (height is length, colour is progress), and the full contents by season and arc.
+- **Chapter**: the header hides while reading down and returns on the way up. Left and right arrow keys change chapter. Page colour, text size, typeface, line spacing, column width, motion and presentation are in the Aa menu.
+- Titles written as `Series — Title` are billed as a series line above the title.
+- Reading position is saved as a paragraph, so it survives a change of text size, window or device rotation. Progress, recency and settings live in the browser under the same keys as before, so existing readers keep their place. No accounts or cross-device sync.
+- Fonts (Literata, Sofia Sans, Sofia Sans Extra Condensed; all SIL OFL, with Greek) are in `site/fonts`. The site makes no requests to other hosts.
 - `site/` is the reusable UI, `stories/` is authoring content, and `docs/` is generated. Do not edit generated files by hand.
+
+### What the build writes
+
+`docs/catalog.js` holds titles, themes and chapter lists only. Each story's text and cast are in `docs/content/<story-id>.js`, loaded the first time that story is opened. Scripts, styles and story files carry a content hash in their address, so readers never mix old and new versions. In tests, use `builtStory(id)` from `test_support.js` to get a story with its text.
+
+### Posters and colours
+
+Name the poster in `story.json` (`"poster": "images/<story-id>/poster.webp"`, 2:3, about 1024 × 1536), then run `python tools/posters.py` (needs Pillow) to make its small versions. Take the `theme` colours from the poster: `bg` and `panel` are deep tints, and `ink`, `dim` and `accent` must be readable on both (contrast of at least 4.5:1). A story without a poster gets a typographic one.
 
 ## Known scope limits
 
-Initial CSS motifs rather than custom illustrated covers or WebGL effects. No full-text search across chapters yet; catalogue search covers titles, genre and descriptions. No original HTML manuscript importer yet. No cloud synchronization. Publication workflow is provided but must be enabled in the actual GitHub repository.
+No full-text search inside chapters. No cloud synchronization.
 
 ## Imported manuscripts
 

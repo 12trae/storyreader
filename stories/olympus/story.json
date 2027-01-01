@@ -5,14 +5,14 @@
   "description": "Seven seasons on the mountain. One hundred and thirty chapters. The story of a man, a refuge, and the place that made him.",
   "symbol": "△",
   "theme": {
-    "bg": "#141510",
-    "panel": "#252820",
-    "ink": "#e8e4d8",
-    "dim": "#c8c4b4",
-    "accent": "#8ac795",
-    "glow": "#3a6848",
-    "glow2": "#635331",
-    "glass": "#252820dc"
+    "bg": "#0f140e",
+    "panel": "#1d261b",
+    "ink": "#ebe8dc",
+    "dim": "#bfc0ae",
+    "accent": "#a5d195",
+    "glow": "#47683a",
+    "glow2": "#7a4422",
+    "glass": "#1d261be6"
   },
   "legacy": [
     {

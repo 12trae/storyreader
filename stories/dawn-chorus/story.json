@@ -5,14 +5,14 @@
   "description": "A novel in forty chapters, told across the months from September to March.",
   "symbol": "◒",
   "theme": {
-    "bg": "#0b0d12",
-    "panel": "#181c26",
-    "ink": "#ece5d8",
-    "dim": "#b1a99d",
-    "accent": "#d98b4f",
-    "glow": "#5e3944",
-    "glow2": "#343a59",
-    "glass": "#181c26dc"
+    "bg": "#0c111d",
+    "panel": "#182033",
+    "ink": "#efe7e2",
+    "dim": "#b5b0bd",
+    "accent": "#f0a394",
+    "glow": "#7b4058",
+    "glow2": "#22385c",
+    "glass": "#182033e6"
   },
   "legacy": [
     {

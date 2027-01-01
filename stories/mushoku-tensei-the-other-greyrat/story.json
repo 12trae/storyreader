@@ -5,14 +5,14 @@
   "description": "Rudeus Greyrat isn't the only soul from Earth to awaken in the Greyrat household. His fraternal twin, Vincent, remembers a story that was never supposed to include him. With extraordinary potential, knowledge of the future and ambitions of his own, V begins a second life alongside his brother in the Six-Faced World. A Mushoku Tensei alternate-universe fan story.",
   "symbol": "✦",
   "theme": {
-    "bg": "#0f1117",
-    "panel": "#1c2028",
-    "ink": "#eee8dc",
-    "dim": "#beb7ad",
-    "accent": "#d78b50",
-    "glow": "#4c5063",
-    "glow2": "#67473d",
-    "glass": "#1c2028dc"
+    "bg": "#0a1522",
+    "panel": "#14263a",
+    "ink": "#edf1f4",
+    "dim": "#aebccb",
+    "accent": "#9dd0f5",
+    "glow": "#2f6ea8",
+    "glow2": "#6a2733",
+    "glass": "#14263ae6"
   },
   "poster": "images/mushoku-tensei-the-other-greyrat/poster-season-2.webp",
   "seasons": [

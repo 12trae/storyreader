@@ -5,14 +5,14 @@
   "description": "Being the private account of a boy who woke in Colchis with a stranger's memories and his own. Includes The Names Under the Rock and The Whole Board.",
   "symbol": "✦",
   "theme": {
-    "bg": "#0a1418",
-    "panel": "#142a32",
-    "ink": "#e6ddd0",
-    "dim": "#b3a998",
-    "accent": "#e8c877",
-    "glow": "#225866",
-    "glow2": "#554027",
-    "glass": "#142a32dc"
+    "bg": "#07181a",
+    "panel": "#102b2f",
+    "ink": "#e6ebe2",
+    "dim": "#a9bdb9",
+    "accent": "#85dad0",
+    "glow": "#1f6f76",
+    "glow2": "#5a532c",
+    "glass": "#102b2fe6"
   },
   "legacy": [
     {

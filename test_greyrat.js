@@ -1,11 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const vm=require('node:vm');
 const {profileAt,visibleProfiles,aliasMatcher,nameSegments,matchesSearch}=require('./site/cast.js');
-const context=vm.createContext({window:{}});
-vm.runInContext(fs.readFileSync('docs/catalog.js','utf8'),context);
-const story=context.window.STORIES.find(s=>s.id==='mushoku-tensei-the-other-greyrat'),cast=story.cast;
+const story=require('./test_support.js').builtStory('mushoku-tensei-the-other-greyrat'),cast=story.cast;
 const by=id=>cast.characters.find(x=>x.id===id);
 assert.equal(story.presentation.profile,'greyrat-journal');
 assert.equal(visibleProfiles(cast,-1,-1).length,0);

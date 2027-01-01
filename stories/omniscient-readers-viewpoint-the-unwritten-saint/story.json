@@ -5,14 +5,14 @@
   "description": "Vincent Saint wakes in Seoul with an unfamiliar face, impossible luck, and no explanation. When an obscure web novel confirms his worst suspicion, he discovers that the end of the world is approaching — and this time, he has no intention of being a spectator. An Omniscient Reader's Viewpoint alternate-universe fan story.",
   "symbol": "✧",
   "theme": {
-    "bg": "#15151b",
-    "panel": "#22232b",
-    "ink": "#eee8df",
-    "dim": "#bbb5b2",
-    "accent": "#c89772",
-    "glow": "#414557",
-    "glow2": "#5a383b",
-    "glass": "#22232bdd"
+    "bg": "#0b0d20",
+    "panel": "#171a38",
+    "ink": "#eceaf6",
+    "dim": "#b4b3cf",
+    "accent": "#aab0ff",
+    "glow": "#3547ad",
+    "glow2": "#6b2a50",
+    "glass": "#171a38e6"
   },
   "presentation": {
     "profile": "star-stream"

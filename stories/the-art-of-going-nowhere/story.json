@@ -5,14 +5,14 @@
   "description": "A young man known only as V earns his living wherever he finds himself, makes friends wherever he goes, and can never quite persuade himself to stay. Through an endlessly unfolding Belle Époque, the world is his invitation — and every departure costs him something.",
   "symbol": "✥",
   "theme": {
-    "bg": "#101722",
-    "panel": "#1b2736",
-    "ink": "#efe7d6",
-    "dim": "#b7b6b0",
-    "accent": "#d4aa70",
-    "glow": "#29445e",
-    "glow2": "#62402e",
-    "glass": "#1b2736dc"
+    "bg": "#0c1a27",
+    "panel": "#16293b",
+    "ink": "#f4ead6",
+    "dim": "#bdbcb2",
+    "accent": "#f3c26b",
+    "glow": "#2b6478",
+    "glow2": "#9a5a2b",
+    "glass": "#16293be6"
   },
   "poster": "images/the-art-of-going-nowhere/poster.webp"
 }
