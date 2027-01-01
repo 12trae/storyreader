@@ -202,6 +202,34 @@
           "at": "Nineteen thousand two hundred coins, four level-ten statistics",
           "summary": "Holds ten stations, a brown flag and 19,200 coins. Qualifies for the next contest between kings.",
           "location": "Yeokchon"
+        },
+        {
+          "chapter": "012",
+          "at": "There were eight hours until somebody became king of Seoul.",
+          "location": "Yeokchon; traveling toward Bulgwang",
+          "summary": "Begins the eight-hour King's Qualifications with ten stations and a brown flag."
+        },
+        {
+          "chapter": "012",
+          "at": "Eunchae?",
+          "relationship": "Encounters Eunchae alive at Bulgwang after a long separation; he has also grown close to Heewon."
+        },
+        {
+          "chapter": "012",
+          "at": "Twenty recognized stations under the Free Company's representative.",
+          "summary": "Negotiates a voluntary surrender of Park Gwangil's brown flag, qualifies for the throne with twenty holdings and clears the assigned Bulgwang objective.",
+          "location": "Bulgwang Station",
+          "affiliation": "Free Company; representative with black flag"
+        },
+        {
+          "chapter": "012",
+          "at": "Registered local stewards may administer non-contested access",
+          "abilities": "Four original attributes, King of Open Gates (permits recognized stewards to administer ordinary passage in held territory), remarkable luck, Dismantle and Cleave Lv. 1; four stats Lv. 10."
+        },
+        {
+          "chapter": "012",
+          "at": "The three of us set off toward the city centre.",
+          "location": "Traveling toward Gwanghwamun; Heewon and Eunchae accompany him."
         }
       ]
     },
@@ -393,6 +421,12 @@
           "at": "Then Joonghyuk and Namwoon left through the northern approach",
           "location": "Leaves Chungmuro through the northern approach",
           "affiliation": "Independent party with Namwoon and Jihye"
+        },
+        {
+          "chapter": "012",
+          "at": "His gaze went to the folded flag under my arm.",
+          "location": "Approaching Gwanghwamun with Namwoon and Jihye",
+          "summary": "Acknowledges Saint's black flag, maintains his own candidacy and refuses interference."
         }
       ]
     },
@@ -784,6 +818,12 @@
           "at": "Then Joonghyuk and Namwoon left through the northern approach",
           "location": "Leaves Chungmuro through the northern approach",
           "affiliation": "Joonghyuk's group"
+        },
+        {
+          "chapter": "012",
+          "at": "Namwoon gave me a grin.",
+          "location": "Approaching Gwanghwamun with Joonghyuk and Jihye",
+          "summary": "Playfully challenges Saint to survive until they can fight."
         }
       ]
     },
@@ -876,6 +916,43 @@
           "status": "Unconfirmed",
           "location": "Last known in Seoul before activation",
           "summary": "Saint has not heard from her since the start of the scenarios."
+        },
+        {
+          "chapter": "012",
+          "at": "She was standing in the middle of the road",
+          "category": "Incarnations",
+          "role": "Crossroads mage",
+          "status": "Alive",
+          "summary": "Reappears in Bulgwang leading evacuees; controls three flames and prepared threshold anchors.",
+          "location": "Bulgwang crossing",
+          "relationship": "Reunited with Saint after a long separation"
+        },
+        {
+          "chapter": "012",
+          "at": "A prepared threshold has been activated by incarnation Seo Eunchae.",
+          "abilities": "Key of the Crossroads; prepared threshold wards and directed violet fire."
+        },
+        {
+          "chapter": "012",
+          "at": "She calls herself the Goddess of the Threefold Crossroads.",
+          "sponsor": "Goddess of the Threefold Crossroads (Hecate)"
+        },
+        {
+          "chapter": "012",
+          "at": "I found her the next morning.",
+          "summary": "Confirms her mother died during the first days of the scenarios; she independently survived and now protects evacuees."
+        },
+        {
+          "chapter": "012",
+          "at": "Two prepared anchors have formed a passage across the obstructed threshold.",
+          "abilities": "Key of the Crossroads (ward or temporary passage between prepared anchors), controlled violet flames, practical sigilcraft displayed through inscribed markers and rings."
+        },
+        {
+          "chapter": "012",
+          "at": "All my people have a route out now.",
+          "summary": "After coordinating the rescue, leaves her evacuees in the care of Yuna's transport network and chooses to accompany Saint and Heewon toward Gwanghwamun for her own outstanding debt.",
+          "location": "Traveling toward Gwanghwamun",
+          "affiliation": "Independent mage; cooperating with Free Company"
         }
       ]
     },
@@ -1319,6 +1396,16 @@
           "chapter": "011",
           "at": "Demon-like Judge of Fire has sponsored 600 coins to Jung Heewon.",
           "summary": "Approves Heewon's punishment of an oppressor and donates 600 coins directly to her; no sponsorship contract established."
+        },
+        {
+          "chapter": "012",
+          "at": "The constellation finds the treatment of the evacuees distasteful.",
+          "summary": "Objects to toll exploitation and later supports Heewon's rescue."
+        },
+        {
+          "chapter": "012",
+          "at": "Demon-like Judge of Fire has sponsored 600 coins to Jung Heewon.",
+          "summary": "Approves Heewon's intervention and directly sends her 600 coins; no sponsor contract established."
         }
       ],
       "portrait": 18
@@ -1366,6 +1453,11 @@
           "chapter": "011",
           "at": "The smallest member of the expedition has presented a convincing reason for his participation.",
           "summary": "Acknowledges Gilyoung's useful scouting ability."
+        },
+        {
+          "chapter": "012",
+          "at": "The constellation observes the difference between the authority written on a flag",
+          "summary": "Observes the gap between a king's nominal control and subordinates' conduct."
         }
       ],
       "portrait": 19
@@ -1433,6 +1525,11 @@
           "chapter": "011",
           "at": "The leading performers have ruined the director's equipment.",
           "summary": "Enjoys the group's unexpected dungeon victory and donates coins to Saint."
+        },
+        {
+          "chapter": "012",
+          "at": "The constellation enjoyed the transfer considerably more than a simple duel",
+          "summary": "Supports the negotiated flag transfer with 1,500 coins to Saint."
         }
       ],
       "portrait": 21
@@ -1558,6 +1655,32 @@
           "chapter": "011",
           "at": "We folded the flag.",
           "location": "Yeokchon; preparing for the War of Kings"
+        },
+        {
+          "chapter": "012",
+          "at": "Good work with the big one.",
+          "summary": "Meets Eunchae after cooperating in a fight at the Bulgwang crossing."
+        },
+        {
+          "chapter": "012",
+          "at": "And don't make me the woman you hide from somebody.",
+          "relationship": "Acknowledges Saint's earlier connection with Eunchae and explicitly asks for honesty."
+        },
+        {
+          "chapter": "012",
+          "at": "The required approval has been obtained.",
+          "abilities": "Judge of Destruction; Judgment Time (requires Absolute Good approval); kendo; replica Mikazuki Munechika; earlier reinforced short sword retained."
+        },
+        {
+          "chapter": "012",
+          "at": "Then she lit the whole threshold again.",
+          "summary": "Defeats Seongho in defense of trapped drivers and cooperates with Eunchae and Saint to secure an emergency passage."
+        },
+        {
+          "chapter": "012",
+          "at": "The three of us set off toward the city centre.",
+          "location": "Traveling toward Gwanghwamun with Saint and Eunchae",
+          "affiliation": "Free Company"
         }
       ],
       "portrait": 22
@@ -1721,6 +1844,11 @@
           "chapter": "011",
           "at": "The blockade has been broken.",
           "summary": "Applauds Saint's dungeon and flag-campaign performances with further coin donations."
+        },
+        {
+          "chapter": "012",
+          "at": "Ten stations in a single transaction?",
+          "summary": "Enjoys the proposed bargaining and later sends Saint 1,000 coins after the rescue."
         }
       ]
     },
@@ -1769,6 +1897,11 @@
           "chapter": "011",
           "at": "The blockade has been broken.",
           "summary": "His 3,000-coin optional bounty is completed without harm to unarmed bystanders; no sponsor contract."
+        },
+        {
+          "chapter": "012",
+          "at": "The constellation is unimpressed by the quality of the opposition.",
+          "summary": "Disdains the crossing guards; anticipates stronger opponents at the king gathering."
         }
       ]
     },
@@ -1822,6 +1955,18 @@
           "chapter": "011",
           "at": "We folded the flag.",
           "location": "Yeokchon; preparing for the War of Kings"
+        },
+        {
+          "chapter": "012",
+          "at": "Twenty recognized stations under the Free Company's representative.",
+          "summary": "Helps negotiate the integration of ten holdings and coordinates emergency evacuation."
+        },
+        {
+          "chapter": "012",
+          "at": "I registered her as our local steward in the system with her consent.",
+          "location": "Bulgwang Station",
+          "role": "Free Company local steward",
+          "affiliation": "Free Company; manages local routes and cooperates with Gwangil"
         }
       ]
     },
@@ -1961,6 +2106,111 @@
           "location": "Leaves Chungmuro through the northern approach",
           "affiliation": "Joonghyuk's group",
           "relationship": "Remains Joonghyuk's pupil."
+        },
+        {
+          "chapter": "012",
+          "at": "Lee Jihye walked a little ahead, scanning the rooftops.",
+          "location": "Approaching Gwanghwamun alongside Joonghyuk and Namwoon"
+        }
+      ]
+    },
+    {
+      "id": "seongho",
+      "name": "Baek Seongho",
+      "aliases": [
+        "Seongho"
+      ],
+      "events": [
+        {
+          "chapter": "012",
+          "at": "Baek Seongho.",
+          "category": "Incarnations",
+          "role": "Bridge security commander",
+          "summary": "A broad man in motorcycle jacket and metal breastplate who commands the Bulgwang crossing guards and charges evacuees for passage.",
+          "status": "Alive",
+          "affiliation": "Hired protection group at Bulgwang"
+        },
+        {
+          "chapter": "012",
+          "at": "Disarm those men.",
+          "summary": "Defeated and disarmed after threatening civilians at the transfer corridor; remains alive.",
+          "location": "Bulgwang Station",
+          "affiliation": "Disarmed by Gwangil's officers"
+        }
+      ]
+    },
+    {
+      "id": "gwangil",
+      "name": "Park Gwangil",
+      "aliases": [
+        "Gwangil"
+      ],
+      "events": [
+        {
+          "chapter": "012",
+          "at": "The blue banners belonged to a ruler named Park Gwangil.",
+          "category": "Incarnations",
+          "role": "King of the North Road",
+          "summary": "Former transport company owner who built a ten-station network by protecting travel routes; delegated security to Seongho.",
+          "status": "Alive",
+          "abilities": "King of the North Road attribute",
+          "affiliation": "Northern station federation",
+          "location": "Bulgwang Station"
+        },
+        {
+          "chapter": "012",
+          "at": "He handed me the flag.",
+          "summary": "Voluntarily relinquishes candidacy and transfers ten stations to Saint in exchange for preserving existing shelters, transport and local administration.",
+          "relationship": "Cooperating with Saint and Yuna",
+          "affiliation": "Free Company transport administration; former king"
+        }
+      ]
+    },
+    {
+      "id": "hecate",
+      "name": "Goddess of the Threefold Crossroads",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "012",
+          "at": "The goddess awaits her incarnation's report before drawing conclusions about the stranger.",
+          "category": "Constellations",
+          "role": "Watcher",
+          "summary": "A goddess watching Eunchae and assessing Saint."
+        },
+        {
+          "chapter": "012",
+          "at": "She calls herself the Goddess of the Threefold Crossroads.",
+          "aliases": [
+            "Hecate"
+          ],
+          "summary": "Identified as Hecate, Eunchae's patron associated with thresholds, torches and keys.",
+          "affiliation": "Sponsors Seo Eunchae"
+        },
+        {
+          "chapter": "012",
+          "at": "The goddess approves of her incarnation's use of a threshold to shelter travelers.",
+          "summary": "Approves Eunchae's rescue through protective threshold magic."
+        }
+      ]
+    },
+    {
+      "id": "min-jiwon",
+      "name": "Min Jiwon",
+      "aliases": [
+        "Jiwon",
+        "King of Beauty"
+      ],
+      "events": [
+        {
+          "chapter": "012",
+          "at": "Min Jiwon.",
+          "category": "Incarnations",
+          "role": "King of Beauty",
+          "summary": "A woman leading a group beneath embroidered banners who arrives near the palace and directs followers to help the wounded.",
+          "status": "Alive",
+          "location": "Approaching Gwanghwamun",
+          "affiliation": "Independent king faction"
         }
       ]
     }
