@@ -230,6 +230,59 @@
           "chapter": "012",
           "at": "The three of us set off toward the city centre.",
           "location": "Traveling toward Gwanghwamun; Heewon and Eunchae accompany him."
+        },
+        {
+          "chapter": "013",
+          "at": "I bought it.",
+          "summary": "Uses his Gold Dokkaebi Bag membership to purchase a Grade B Sealed Recovery Ampoule for 4,000 coins."
+        },
+        {
+          "chapter": "013",
+          "at": "A small registration window asked whether she wished to join the Free Company.",
+          "affiliation": "Free Company — representative; Heewon and Eunchae travel with him, Yuna administers Bulgwang and the held network"
+        },
+        {
+          "chapter": "013",
+          "at": "Choi Dongpil has relinquished his candidacy.",
+          "summary": "Outmaneuvers the Iron Gate King with cutting attacks targeting his equipment; accepts his surrender without annexing new stations."
+        },
+        {
+          "chapter": "013",
+          "at": "Vincent Saint has reached the recognition platform.",
+          "summary": "Reaches the final contest platform first, ending native skill restrictions but leaving recognition contested."
+        },
+        {
+          "chapter": "013",
+          "at": "Jackpot.",
+          "summary": "Manifests the first Jackpot after Eunchae is critically wounded; an extraordinary sequence of coincidences permits him to reach and assist her."
+        },
+        {
+          "chapter": "013",
+          "at": "The incarnation's critical condition has been stabilized.",
+          "summary": "Uses the purchased restorative after a series of improbable events removes the relic's obstructing discharge; Eunchae survives."
+        },
+        {
+          "chapter": "013",
+          "at": "Vincent Saint is the last eligible candidate.",
+          "summary": "Destroys the Tyrant King's flag; Dokja and Joonghyuk relinquish their candidacies. Saint wins the final qualification."
+        },
+        {
+          "chapter": "013",
+          "at": "Vincent Saint has acquired the foundational Story One Who Refuses the Crown.",
+          "summary": "Refuses and destroys the Absolute Throne with Dismantle and Cleave after Dokja cuts its connection.",
+          "abilities": "Four original attributes, King of Open Gates, remarkable luck and first Jackpot, Dismantle and Cleave Lv. 1; four stats Lv. 10; foundational Story One Who Refuses the Crown."
+        },
+        {
+          "chapter": "013",
+          "at": "The Story One Who Refuses the Crown grants passive immunity",
+          "abilities": "King of Open Gates, Jackpot (first manifestation), Dismantle/Cleave Lv. 1, Lv. 10 in all four stats; One Who Refuses the Crown / Throne-Shatterer Aura grants passive immunity to mind control, kingly suppression and beast-kin dominance roars."
+        },
+        {
+          "chapter": "013",
+          "at": "Connected to the Star Stream. Scenario Area #412",
+          "location": "Pangaea-V — Scenario Area #412; unknown red badlands",
+          "status": "Alive",
+          "summary": "Displaced alongside Heewon and Eunchae after a Probability Storm. Powers retained, balance 41,700 coins; Jackpot has receded."
         }
       ]
     },
@@ -360,6 +413,23 @@
           "chapter": "011",
           "at": "Dokja's territory was expanding on a different course.",
           "summary": "Expands his own faction separately from Saint; retains his own flag."
+        },
+        {
+          "chapter": "013",
+          "at": "He had a black flag and a familiar, thoroughly inconvenienced expression.",
+          "location": "Gwanghwamun",
+          "summary": "Arrives with a black flag and his own group; coordinates wounded evacuation with the Free Company."
+        },
+        {
+          "chapter": "013",
+          "at": "She handed him the sword, then relinquished her candidacy",
+          "summary": "Negotiates a temporary handover of the relic-bearing sword from Sooyoung, pledging aid to her followers."
+        },
+        {
+          "chapter": "013",
+          "at": "They relinquished their candidacies.",
+          "summary": "Relinquishes the throne claim after the barrier disaster; helps disable the relic's connection, using Sooyoung's sword.",
+          "location": "Gwanghwamun"
         }
       ]
     },
@@ -427,6 +497,17 @@
           "at": "His gaze went to the folded flag under my arm.",
           "location": "Approaching Gwanghwamun with Namwoon and Jihye",
           "summary": "Acknowledges Saint's black flag, maintains his own candidacy and refuses interference."
+        },
+        {
+          "chapter": "013",
+          "at": "The other candidates were Dokja, Joonghyuk, Min Jiwon",
+          "location": "Gwanghwamun final enclosure",
+          "summary": "Qualifies among the final five kings."
+        },
+        {
+          "chapter": "013",
+          "at": "It's compromised. Destroy it.",
+          "summary": "Relinquishes his candidacy, cooperates against the unstable throne, and protects Dokja from collapsing architecture."
         }
       ]
     },
@@ -535,6 +616,12 @@
           "at": "Hyunsung and Sangah chose to remain with Dokja in Chungmuro.",
           "location": "Chungmuro",
           "affiliation": "Dokja's group"
+        },
+        {
+          "chapter": "013",
+          "at": "A woman ran up to him with a bundle of bandages.",
+          "location": "Gwanghwamun medical perimeter",
+          "summary": "Coordinates movement of wounded people and receives directions to the neutral medical station."
         }
       ]
     },
@@ -658,6 +745,12 @@
           "at": "Hyunsung and Sangah chose to remain with Dokja in Chungmuro.",
           "location": "Chungmuro",
           "affiliation": "Dokja's group"
+        },
+        {
+          "chapter": "013",
+          "at": "Hyunsung appeared, hauling a damaged barricade",
+          "location": "Gwanghwamun medical perimeter",
+          "summary": "Uses a damaged barricade to protect Dokja's people and assists wounded evacuation."
         }
       ]
     },
@@ -953,6 +1046,35 @@
           "summary": "After coordinating the rescue, leaves her evacuees in the care of Yuna's transport network and chooses to accompany Saint and Heewon toward Gwanghwamun for her own outstanding debt.",
           "location": "Traveling toward Gwanghwamun",
           "affiliation": "Independent mage; cooperating with Free Company"
+        },
+        {
+          "chapter": "013",
+          "at": "The debt's settled,",
+          "summary": "Recovers food and water owed to an earlier shelter, directing the supplies to Yuna and the refugees."
+        },
+        {
+          "chapter": "013",
+          "at": "A small registration window asked whether she wished to join the Free Company.",
+          "affiliation": "Free Company — joins voluntarily"
+        },
+        {
+          "chapter": "013",
+          "at": "It passed through her side and drove her into the stone wall behind her.",
+          "status": "Critically injured",
+          "summary": "Escorts wounded people through a prepared gate before a star-relic fragment penetrates her ward."
+        },
+        {
+          "chapter": "013",
+          "at": "The incarnation's critical condition has been stabilized.",
+          "status": "Alive; seriously injured but stabilized",
+          "summary": "Survives after Saint manifests Jackpot and administers a restorative; Hecate and Heewon assist."
+        },
+        {
+          "chapter": "013",
+          "at": "Connected to the Star Stream. Scenario Area #412",
+          "location": "Pangaea-V — Scenario Area #412",
+          "status": "Alive; recovery ongoing",
+          "affiliation": "Free Company; displaced with Saint and Heewon"
         }
       ]
     },
@@ -1287,6 +1409,16 @@
           "chapter": "011",
           "at": "Gold membership acquired. 5,000 coins deducted.",
           "summary": "Upgrades Saint to Gold membership and facilitates the auction of his dungeon reward."
+        },
+        {
+          "chapter": "013",
+          "at": "Gold catalogue listing: Sealed Recovery Ampoule",
+          "summary": "Facilitates Saint's emergency purchase before the king contest."
+        },
+        {
+          "chapter": "013",
+          "at": "He had received no notification of their deaths.",
+          "summary": "Loses the feed for Saint, Heewon and Eunchae after the storm; cannot confirm where they went."
         }
       ]
     },
@@ -1406,6 +1538,16 @@
           "chapter": "012",
           "at": "Demon-like Judge of Fire has sponsored 600 coins to Jung Heewon.",
           "summary": "Approves Heewon's intervention and directly sends her 600 coins; no sponsor contract established."
+        },
+        {
+          "chapter": "013",
+          "at": "The constellation calls for the emergency barrier to be suspended.",
+          "summary": "Calls for the emergency barrier to be suspended during Eunchae's near-fatal crisis."
+        },
+        {
+          "chapter": "013",
+          "at": "The constellation applauds the rejection of a crown bought with the freedom of others.",
+          "summary": "Applauds Saint's rejection of the throne."
         }
       ],
       "portrait": 18
@@ -1458,6 +1600,11 @@
           "chapter": "012",
           "at": "The constellation observes the difference between the authority written on a flag",
           "summary": "Observes the gap between a king's nominal control and subordinates' conduct."
+        },
+        {
+          "chapter": "013",
+          "at": "The constellation watches the choice made by the recognized candidate.",
+          "summary": "Observes Saint's decision to refuse the throne."
         }
       ],
       "portrait": 19
@@ -1530,6 +1677,11 @@
           "chapter": "012",
           "at": "The constellation enjoyed the transfer considerably more than a simple duel",
           "summary": "Supports the negotiated flag transfer with 1,500 coins to Saint."
+        },
+        {
+          "chapter": "013",
+          "at": "The constellation has no words.",
+          "summary": "Reacts to the throne's destruction and donates 7,000 coins."
         }
       ],
       "portrait": 21
@@ -1681,6 +1833,28 @@
           "at": "The three of us set off toward the city centre.",
           "location": "Traveling toward Gwanghwamun with Saint and Eunchae",
           "affiliation": "Free Company"
+        },
+        {
+          "chapter": "013",
+          "at": "A small registration window asked whether she wished to join the Free Company.",
+          "summary": "Welcomes Eunchae and continues to cooperate with her as an independent partner of Saint."
+        },
+        {
+          "chapter": "013",
+          "at": "Heewon's sword appeared at his neck.",
+          "summary": "Disarms attackers and helps Saint defeat the Iron Gate King's group without killing the defeated ruler."
+        },
+        {
+          "chapter": "013",
+          "at": "The girl's status marker was fading.",
+          "summary": "Protects evacuees and stays with the critically wounded Eunchae; helps free her when Saint arrives."
+        },
+        {
+          "chapter": "013",
+          "at": "Connected to the Star Stream. Scenario Area #412",
+          "location": "Pangaea-V — Scenario Area #412",
+          "status": "Alive",
+          "affiliation": "Free Company; stranded with Saint and Eunchae"
         }
       ],
       "portrait": 22
@@ -1849,6 +2023,16 @@
           "chapter": "012",
           "at": "Ten stations in a single transaction?",
           "summary": "Enjoys the proposed bargaining and later sends Saint 1,000 coins after the rescue."
+        },
+        {
+          "chapter": "013",
+          "at": "If your rules cannot tell the difference between a dying girl",
+          "summary": "Demands action to save Eunchae during the barrier emergency."
+        },
+        {
+          "chapter": "013",
+          "at": "The first clear notice arrived in fragments.",
+          "summary": "Celebrates the destruction of the throne and donates 5,000 coins."
         }
       ]
     },
@@ -1902,6 +2086,16 @@
           "chapter": "012",
           "at": "The constellation is unimpressed by the quality of the opposition.",
           "summary": "Disdains the crossing guards; anticipates stronger opponents at the king gathering."
+        },
+        {
+          "chapter": "013",
+          "at": "The constellation acknowledges the choice of a more vulnerable target.",
+          "summary": "Approves Saint's precision cutting of a vulnerable shield component."
+        },
+        {
+          "chapter": "013",
+          "at": "The first clear notice arrived in fragments.",
+          "summary": "Observes Saint's first Jackpot and rises from his seat at the throne's destruction."
         }
       ]
     },
@@ -2111,6 +2305,12 @@
           "chapter": "012",
           "at": "Lee Jihye walked a little ahead, scanning the rooftops.",
           "location": "Approaching Gwanghwamun alongside Joonghyuk and Namwoon"
+        },
+        {
+          "chapter": "013",
+          "at": "Jihye appeared behind a fleeing man, sword drawn.",
+          "location": "Gwanghwamun",
+          "summary": "Supports Joonghyuk's qualification effort during the elimination phase."
         }
       ]
     },
@@ -2191,6 +2391,16 @@
           "chapter": "012",
           "at": "The goddess approves of her incarnation's use of a threshold to shelter travelers.",
           "summary": "Approves Eunchae's rescue through protective threshold magic."
+        },
+        {
+          "chapter": "013",
+          "at": "The remaining sigil on the ground, the one Eunchae had inscribed",
+          "summary": "Intervenes as Eunchae is fatally endangered, sustaining the remnant of a threshold during the rescue."
+        },
+        {
+          "chapter": "013",
+          "at": "The goddess has located her incarnation in the new scenario area.",
+          "summary": "Finds Eunchae alive in the new scenario area following the displacement."
         }
       ]
     },
@@ -2211,6 +2421,124 @@
           "status": "Alive",
           "location": "Approaching Gwanghwamun",
           "affiliation": "Independent king faction"
+        },
+        {
+          "chapter": "013",
+          "at": "Then I'd suggest we keep it that way.",
+          "summary": "Agrees with Saint to respect a neutral medical area and protect injured followers."
+        },
+        {
+          "chapter": "013",
+          "at": "Min Jiwon has withdrawn from the final contest.",
+          "summary": "Forfeits her final candidacy when her followers are endangered outside the enclosure.",
+          "location": "Gwanghwamun outer perimeter"
+        }
+      ]
+    },
+    {
+      "id": "minseok",
+      "name": "Minseok",
+      "aliases": [],
+      "events": [
+        {
+          "chapter": "013",
+          "at": "Forty portions of food. Twelve bottles of water.",
+          "category": "Local contacts",
+          "role": "Former shelter contact",
+          "summary": "Former shelter contact who owes food and water to the people Eunchae helped.",
+          "status": "Alive",
+          "location": "Gwanghwamun"
+        },
+        {
+          "chapter": "013",
+          "at": "He's taking these to Yuna's people.",
+          "summary": "Settles the debt and agrees to carry provisions to Yuna's transport network."
+        }
+      ]
+    },
+    {
+      "id": "dongpil",
+      "name": "Choi Dongpil",
+      "aliases": [
+        "Dongpil",
+        "Iron Gate King"
+      ],
+      "events": [
+        {
+          "chapter": "013",
+          "at": "A system marker above him identified him as the Iron Gate King.",
+          "category": "Incarnations",
+          "role": "Iron Gate King",
+          "summary": "Uses a magically reinforced heavy shield and demands Saint's flag.",
+          "status": "Alive",
+          "location": "Gwanghwamun"
+        },
+        {
+          "chapter": "013",
+          "at": "Choi Dongpil has relinquished his candidacy.",
+          "summary": "Defeated and disarmed without death, relinquishes candidacy but retains ordinary administration of his stations."
+        }
+      ]
+    },
+    {
+      "id": "sooyoung",
+      "name": "Han Sooyoung",
+      "aliases": [
+        "Sooyoung"
+      ],
+      "events": [
+        {
+          "chapter": "013",
+          "at": "Behind her someone shouted, \"Han Sooyoung!\"",
+          "category": "Incarnations",
+          "role": "True Reader faction leader",
+          "summary": "Sharp-tongued candidate carrying an ornate sword; seen near the hidden dungeon entrance.",
+          "status": "Alive",
+          "location": "Gwanghwamun"
+        },
+        {
+          "chapter": "013",
+          "at": "A second version of her appeared on the other side of it",
+          "abilities": "Creates a convincing duplicate of herself during combat."
+        },
+        {
+          "chapter": "013",
+          "at": "She handed him the sword, then relinquished her candidacy",
+          "summary": "Entrusts the sword to Dokja under an agreement to protect her followers, withdraws from the contest, retains territory."
+        }
+      ]
+    },
+    {
+      "id": "youngho",
+      "name": "Jung Youngho",
+      "aliases": [
+        "Youngho",
+        "Tyrant King"
+      ],
+      "events": [
+        {
+          "chapter": "013",
+          "at": "The Tyrant King, Jung Youngho.",
+          "category": "Incarnations",
+          "role": "Tyrant King",
+          "summary": "One of the five finalists, intent on claiming the Absolute Throne.",
+          "status": "Alive",
+          "location": "Gwanghwamun final enclosure"
+        },
+        {
+          "chapter": "013",
+          "at": "Keep at it!",
+          "summary": "Encourages a follower's attack on the barrier, contributing to the dangerous breakdown."
+        },
+        {
+          "chapter": "013",
+          "at": "Three luminous rings revolved above his weapon",
+          "abilities": "Three-ring offensive magical technique."
+        },
+        {
+          "chapter": "013",
+          "at": "Jung Youngho's flag has been destroyed.",
+          "summary": "Defeated by Saint during Jackpot; his candidacy is eliminated. Last seen alive on the platform."
         }
       ]
     }
