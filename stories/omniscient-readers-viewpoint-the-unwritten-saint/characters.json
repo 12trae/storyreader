@@ -283,6 +283,25 @@
           "location": "Pangaea-V — Scenario Area #412; unknown red badlands",
           "status": "Alive",
           "summary": "Displaced alongside Heewon and Eunchae after a Probability Storm. Powers retained, balance 41,700 coins; Jackpot has receded."
+        },
+        {
+          "chapter": "014",
+          "at": "Gold membership recognized.",
+          "summary": "Retains all established powers and Gold Bag membership in Scenario Area #412. Purchases a restorative membrane and frontier supplies for 7,500 coins."
+        },
+        {
+          "chapter": "014",
+          "at": "rejects the influence of a hostile beast-kin dominance effect.",
+          "abilities": "Existing skills and native Total Ruin retained; One Who Refuses the Crown confers passive immunity to compulsory dominance, kingly suppression and mind control.",
+          "summary": "His foundational Story rejects the Ironhide leader's dominance roar."
+        },
+        {
+          "chapter": "014",
+          "at": "Forty thousand seven hundred coins.",
+          "status": "Alive; unharmed",
+          "location": "Pangaea-V — Red Maw Canyon / northern frontier",
+          "affiliation": "Free Company; unaffiliated frontier resident",
+          "summary": "Clears Proof of Fangs with both companions. Holds 40,700 coins; keeps two common Ironhide cores, one mature core, armour flakes and regional map."
         }
       ]
     },
@@ -1075,6 +1094,27 @@
           "location": "Pangaea-V — Scenario Area #412",
           "status": "Alive; recovery ongoing",
           "affiliation": "Free Company; displaced with Saint and Heewon"
+        },
+        {
+          "chapter": "014",
+          "at": "Restoration will continue over the next six hours.",
+          "status": "Alive; undergoing magical restoration",
+          "summary": "Saint purchases a Grade B restorative membrane that removes residual relic energy and gradually treats the wound."
+        },
+        {
+          "chapter": "014",
+          "at": "I can hold a larger area if the stone carries some of the flow.",
+          "abilities": "Hecate's existing key, violet magic and threshold wards; adapts the wards to conductive black canyon stone and prepared anchors.",
+          "summary": "Uses the terrain to extend her warning and restraining wards; materially contributes to defeating the pack leader."
+        },
+        {
+          "chapter": "014",
+          "at": "All three participating incarnations have survived twenty-four local hours",
+          "status": "Alive; recovering, ambulatory",
+          "location": "Pangaea-V — Red Maw Canyon / northern frontier",
+          "affiliation": "Free Company; unaffiliated frontier resident",
+          "relationship": "Affection for Saint; growing friendship and trust with Heewon",
+          "summary": "Completes Proof of Fangs and earns 6,000 coins in disclosed rewards; injury healing but still requires care."
         }
       ]
     },
@@ -1548,6 +1588,11 @@
           "chapter": "013",
           "at": "The constellation applauds the rejection of a crown bought with the freedom of others.",
           "summary": "Applauds Saint's rejection of the throne."
+        },
+        {
+          "chapter": "014",
+          "at": "The constellation cheers for incarnation Jung Heewon",
+          "summary": "Returns to the broadcast and commends Heewon's resistance and loyalty; no sponsorship contract established."
         }
       ],
       "portrait": 18
@@ -1605,6 +1650,11 @@
           "chapter": "013",
           "at": "The constellation watches the choice made by the recognized candidate.",
           "summary": "Observes Saint's decision to refuse the throne."
+        },
+        {
+          "chapter": "014",
+          "at": "The constellation has resumed observing the three displaced incarnations.",
+          "summary": "Resumes observation after the relocation."
         }
       ],
       "portrait": 19
@@ -1855,6 +1905,21 @@
           "location": "Pangaea-V — Scenario Area #412",
           "status": "Alive",
           "affiliation": "Free Company; stranded with Saint and Eunchae"
+        },
+        {
+          "chapter": "014",
+          "at": "She pulled one foot forward after the other",
+          "summary": "Fights through the pack leader's dominance pressure and uses its exposed neck to help defeat it.",
+          "abilities": "Retains Judgment Time and existing sword skills; adapts short sword arcs and footwork to double gravity."
+        },
+        {
+          "chapter": "014",
+          "at": "All three participating incarnations have survived twenty-four local hours",
+          "status": "Alive; uninjured",
+          "location": "Pangaea-V — Red Maw Canyon / northern frontier",
+          "affiliation": "Free Company; unaffiliated frontier resident",
+          "relationship": "Growing romantic attachment to Saint; cooperative ally of Eunchae",
+          "summary": "Clears the frontier trial and earns 6,000 coins in disclosed rewards."
         }
       ],
       "portrait": 22
@@ -2033,6 +2098,11 @@
           "chapter": "013",
           "at": "The first clear notice arrived in fragments.",
           "summary": "Celebrates the destruction of the throne and donates 5,000 coins."
+        },
+        {
+          "chapter": "014",
+          "at": "The constellation sponsors incarnation Saint with 1,000 coins",
+          "summary": "Returns to the broadcast and donates 1,000 coins after Saint taunts the pack leader."
         }
       ]
     },
@@ -2096,6 +2166,11 @@
           "chapter": "013",
           "at": "The first clear notice arrived in fragments.",
           "summary": "Observes Saint's first Jackpot and rises from his seat at the throne's destruction."
+        },
+        {
+          "chapter": "014",
+          "at": "The constellation finds the use of Cleave against an exposed structure considerably less disappointing.",
+          "summary": "Follows the trio into the local broadcast and critiques Saint’s use of his gifted slashes against Ironhide armour."
         }
       ]
     },
@@ -2401,6 +2476,12 @@
           "chapter": "013",
           "at": "The goddess has located her incarnation in the new scenario area.",
           "summary": "Finds Eunchae alive in the new scenario area following the displacement."
+        },
+        {
+          "chapter": "014",
+          "at": "The goddess approves of her incarnation discovering new uses for familiar magic.",
+          "summary": "Maintains contact with Eunchae across the displacement. Approves her adaptation of existing magic to local terrain.",
+          "status": "Watching; active sponsor"
         }
       ]
     },
@@ -2539,6 +2620,46 @@
           "chapter": "013",
           "at": "Jung Youngho's flag has been destroyed.",
           "summary": "Defeated by Saint during Jackpot; his candidacy is eliminated. Last seen alive on the platform."
+        }
+      ]
+    },
+    {
+      "id": "karuk",
+      "name": "Karuk",
+      "aliases": [
+        "Karuk"
+      ],
+      "events": [
+        {
+          "chapter": "014",
+          "at": "Karuk. Licensed frontier channel operator, Western Red Basin.",
+          "category": "Dokkaebi",
+          "role": "Frontier channel operator",
+          "status": "Active",
+          "summary": "Rust-furred dokkaebi wearing a horned beast-skull mask. Administers Proof of Fangs, then sells the trio a frontier map and guide.",
+          "location": "Pangaea-V — Western Red Basin",
+          "relationship": "Local broadcaster; transactional acquaintance"
+        }
+      ]
+    },
+    {
+      "id": "ghislaine",
+      "name": "Ghislaine Dedoldia",
+      "aliases": [
+        "Ghislaine Dedoldia",
+        "Ghislaine"
+      ],
+      "events": [
+        {
+          "chapter": "014",
+          "at": "Commander Ghislaine!",
+          "category": "People",
+          "role": "Wolf-tribe field commander",
+          "status": "Alive; engaged in battle",
+          "summary": "Tall, powerfully muscled beast-kin warrior with wild silvery-gray hair, gold visible left eye, black right eyepatch, wolf ears and silver tail. Defends her wounded soldiers against a superior golden-maned force.",
+          "abilities": "Extraordinary speed and strength with a curved greatsword.",
+          "location": "Pangaea-V — northern border Totem Pillar",
+          "relationship": "Not yet formally introduced"
         }
       ]
     }
