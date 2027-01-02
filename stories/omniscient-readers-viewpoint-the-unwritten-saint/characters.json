@@ -41,7 +41,7 @@
           "role": "Independent incarnation",
           "summary": "A prepared survivor with seemingly inexplicable luck and knowledge of the story. He helps others on the subway.",
           "sponsor": "None",
-          "abilities": "The Unwritten, Devil's Advocate, Usurper, Witness; their effects are not established.",
+          "abilities": "The Unwritten, Devil's Advocate, Usurper, Witness; their effects are unknown.",
           "location": "Carriage 3807",
           "affiliation": "Independent; carriage 3807 survivors"
         },
@@ -114,7 +114,7 @@
           "chapter": "009",
           "at": "Vincent Saint's decisive contribution to the suppression has been recognized.",
           "summary": "Helps trap a Grade 7 Dark Keeper and earns Cleave and Dismantle as permanent acquired stigmas without accepting a sponsor.",
-          "abilities": "Four named attributes (effects unestablished), remarkable lucky timing, Dismantle Lv. 1 (ranged cutting stigma), Cleave Lv. 1 (adaptive contact cutting stigma).",
+          "abilities": "Four named attributes (effects unknown), remarkable lucky timing, Dismantle Lv. 1 (ranged cutting stigma), Cleave Lv. 1 (adaptive contact cutting stigma).",
           "sponsor": "None"
         },
         {
@@ -136,7 +136,7 @@
         {
           "chapter": "010",
           "at": "1,500 coins invested. Magic Power increased from Lv. 1 to Lv. 6.",
-          "abilities": "Four named attributes (effects unestablished), remarkable lucky timing, Dismantle Lv. 1 and Cleave Lv. 1 (permanent stigmas); Magic Power Lv. 6."
+          "abilities": "Four named attributes (effects unknown), remarkable lucky timing, Dismantle Lv. 1 and Cleave Lv. 1 (permanent stigmas); Magic Power Lv. 6."
         },
         {
           "chapter": "010",
@@ -146,7 +146,7 @@
         {
           "chapter": "010",
           "at": "Then the resistance vanished.",
-          "abilities": "Four named attributes (effects unestablished), remarkable lucky timing, Magic Power Lv. 6; demonstrates ranged Dismantle and contact Cleave, both Lv. 1."
+          "abilities": "Four named attributes (effects unknown), remarkable lucky timing, Magic Power Lv. 6; demonstrates ranged Dismantle and contact Cleave, both Lv. 1."
         },
         {
           "chapter": "010",
@@ -287,12 +287,12 @@
         {
           "chapter": "014",
           "at": "Gold membership recognized.",
-          "summary": "Retains all established powers and Gold Bag membership in Scenario Area #412. Purchases a restorative membrane and frontier supplies for 7,500 coins."
+          "summary": "Keeps all his powers and his Gold Bag membership in Scenario Area #412. Purchases a restorative membrane and frontier supplies for 7,500 coins."
         },
         {
           "chapter": "014",
           "at": "rejects the influence of a hostile beast-kin dominance effect.",
-          "abilities": "Existing skills and remarkable luck retained; One Who Refuses the Crown confers passive immunity to compulsory dominance, kingly suppression and mind control.",
+          "abilities": "Dismantle Lv. 1 (ranged cuts) and Cleave Lv. 1 (cuts on contact); all four stats Lv. 10; King of Open Gates; four original attributes; remarkable luck. His Story, One Who Refuses the Crown, makes him immune to mind control, kingly suppression and dominance roars.",
           "summary": "His foundational Story rejects the Ironhide leader's dominance roar."
         },
         {
@@ -301,7 +301,8 @@
           "status": "Alive; unharmed",
           "location": "Pangaea-V — Red Maw Canyon / northern frontier",
           "affiliation": "Free Company; unaffiliated frontier resident",
-          "summary": "Clears Proof of Fangs with both companions. Holds 40,700 coins; keeps two common Ironhide cores, one mature core, armour flakes and regional map."
+          "summary": "Clears Proof of Fangs with both companions. Holds 40,700 coins; keeps two common Ironhide cores, one mature core, armour flakes and regional map.",
+          "relationship": "Travelling with Heewon and Eunchae, with feelings for both of them."
         }
       ]
     },
@@ -634,7 +635,8 @@
           "chapter": "011",
           "at": "Hyunsung and Sangah chose to remain with Dokja in Chungmuro.",
           "location": "Chungmuro",
-          "affiliation": "Dokja's group"
+          "affiliation": "Dokja's group",
+          "relationship": "Travelled with Saint from the first train to Chungmuro; chose to stay with Dokja. Still a friend."
         },
         {
           "chapter": "013",
@@ -763,7 +765,8 @@
           "chapter": "011",
           "at": "Hyunsung and Sangah chose to remain with Dokja in Chungmuro.",
           "location": "Chungmuro",
-          "affiliation": "Dokja's group"
+          "affiliation": "Dokja's group",
+          "relationship": "Travelled with Saint from the first train to Chungmuro; chose to stay with Dokja. Still a friend."
         },
         {
           "chapter": "013",
@@ -1104,7 +1107,7 @@
         {
           "chapter": "014",
           "at": "I can hold a larger area if the stone carries some of the flow.",
-          "abilities": "Hecate's existing key, violet magic and threshold wards; adapts the wards to conductive black canyon stone and prepared anchors.",
+          "abilities": "Key of the Crossroads (wards, and short passages between prepared anchors), violet fire and sigilcraft. On Pangaea-V she runs her wards through the conductive black canyon stone.",
           "summary": "Uses the terrain to extend her warning and restraining wards; materially contributes to defeating the pack leader."
         },
         {
@@ -1114,7 +1117,7 @@
           "location": "Pangaea-V — Red Maw Canyon / northern frontier",
           "affiliation": "Free Company; unaffiliated frontier resident",
           "relationship": "Affection for Saint; growing friendship and trust with Heewon",
-          "summary": "Completes Proof of Fangs and earns 6,000 coins in disclosed rewards; injury healing but still requires care."
+          "summary": "Survives Proof of Fangs while still healing, and her wards help bring down the Ironhide pack leader. Earns 6,000 coins."
         }
       ]
     },
@@ -1179,7 +1182,8 @@
           "chapter": "011",
           "at": "Jiyeon and Mrs. Oh remained near the people they'd been travelling with",
           "location": "Chungmuro",
-          "affiliation": "Chungmuro survivors"
+          "affiliation": "Chungmuro survivors",
+          "summary": "Stays at Chungmuro with Mrs. Oh and the other survivors she travelled with."
         }
       ]
     },
@@ -1243,7 +1247,8 @@
           "chapter": "011",
           "at": "Jiyeon and Mrs. Oh remained near the people they'd been travelling with",
           "location": "Chungmuro",
-          "affiliation": "Chungmuro survivors"
+          "affiliation": "Chungmuro survivors",
+          "summary": "Stays at Chungmuro with the survivors she travelled with. Her son is still missing."
         }
       ]
     },
@@ -1320,7 +1325,7 @@
           "at": "Hyejin stayed to give her ankle time, along with the remaining injured",
           "location": "Chungmuro",
           "affiliation": "Chungmuro survivors",
-          "summary": "Remains in Chungmuro to allow her injured ankle to recover; no complete cure established."
+          "summary": "Stays at Chungmuro to let her injured ankle heal."
         }
       ]
     },
@@ -1567,7 +1572,7 @@
         {
           "chapter": "011",
           "at": "Demon-like Judge of Fire has sponsored 600 coins to Jung Heewon.",
-          "summary": "Approves Heewon's punishment of an oppressor and donates 600 coins directly to her; no sponsorship contract established."
+          "summary": "Approves Heewon's punishment of an oppressor and sends 600 coins directly to her."
         },
         {
           "chapter": "012",
@@ -1577,7 +1582,7 @@
         {
           "chapter": "012",
           "at": "Demon-like Judge of Fire has sponsored 600 coins to Jung Heewon.",
-          "summary": "Approves Heewon's intervention and directly sends her 600 coins; no sponsor contract established."
+          "summary": "Approves Heewon's intervention and sends her another 600 coins."
         },
         {
           "chapter": "013",
@@ -1592,7 +1597,7 @@
         {
           "chapter": "014",
           "at": "The constellation cheers for incarnation Jung Heewon",
-          "summary": "Returns to the broadcast and commends Heewon's resistance and loyalty; no sponsorship contract established."
+          "summary": "Returns to the broadcast and cheers Heewon's resistance and loyalty."
         }
       ],
       "portrait": 18
@@ -1910,7 +1915,7 @@
           "chapter": "014",
           "at": "She pulled one foot forward after the other",
           "summary": "Fights through the pack leader's dominance pressure and uses its exposed neck to help defeat it.",
-          "abilities": "Retains Judgment Time and existing sword skills; adapts short sword arcs and footwork to double gravity."
+          "abilities": "Judge of Destruction; Judgment Time (needs Absolute Good approval); kendo. Carries a replica Mikazuki Munechika, with a reinforced short sword as a spare, and has shortened her cuts and footwork to suit double gravity."
         },
         {
           "chapter": "014",
@@ -1918,8 +1923,8 @@
           "status": "Alive; uninjured",
           "location": "Pangaea-V — Red Maw Canyon / northern frontier",
           "affiliation": "Free Company; unaffiliated frontier resident",
-          "relationship": "Growing romantic attachment to Saint; cooperative ally of Eunchae",
-          "summary": "Clears the frontier trial and earns 6,000 coins in disclosed rewards."
+          "relationship": "Saint's equal partner, with a growing romantic attachment to him; she and Eunchae are becoming friends.",
+          "summary": "Survives Proof of Fangs after helping bring down the Ironhide pack leader, earning 6,000 coins."
         }
       ],
       "portrait": 22
@@ -2437,7 +2442,8 @@
           "at": "He handed me the flag.",
           "summary": "Voluntarily relinquishes candidacy and transfers ten stations to Saint in exchange for preserving existing shelters, transport and local administration.",
           "relationship": "Cooperating with Saint and Yuna",
-          "affiliation": "Free Company transport administration; former king"
+          "affiliation": "Free Company transport administration",
+          "role": "Former King of the North Road"
         }
       ]
     },
