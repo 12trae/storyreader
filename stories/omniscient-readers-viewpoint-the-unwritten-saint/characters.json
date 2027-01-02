@@ -1,8 +1,8 @@
 {
   "atlas": {
-    "src": "images/omniscient-readers-viewpoint-the-unwritten-saint/cast-atlas.jpg",
+    "src": "images/omniscient-readers-viewpoint-the-unwritten-saint/cast-atlas-v2.jpg",
     "columns": 4,
-    "rows": 8
+    "rows": 11
   },
   "characters": [
     {
@@ -2417,7 +2417,8 @@
           "location": "Bulgwang Station",
           "affiliation": "Disarmed by Gwangil's officers"
         }
-      ]
+      ],
+      "portrait": 32
     },
     {
       "id": "gwangil",
@@ -2445,7 +2446,8 @@
           "affiliation": "Free Company transport administration",
           "role": "Former King of the North Road"
         }
-      ]
+      ],
+      "portrait": 33
     },
     {
       "id": "hecate",
@@ -2489,7 +2491,8 @@
           "summary": "Maintains contact with Eunchae across the displacement. Approves her adaptation of existing magic to local terrain.",
           "status": "Watching; active sponsor"
         }
-      ]
+      ],
+      "portrait": 34
     },
     {
       "id": "min-jiwon",
@@ -2520,7 +2523,8 @@
           "summary": "Forfeits her final candidacy when her followers are endangered outside the enclosure.",
           "location": "Gwanghwamun outer perimeter"
         }
-      ]
+      ],
+      "portrait": 35
     },
     {
       "id": "minseok",
@@ -2541,7 +2545,8 @@
           "at": "He's taking these to Yuna's people.",
           "summary": "Settles the debt and agrees to carry provisions to Yuna's transport network."
         }
-      ]
+      ],
+      "portrait": 36
     },
     {
       "id": "dongpil",
@@ -2565,7 +2570,8 @@
           "at": "Choi Dongpil has relinquished his candidacy.",
           "summary": "Defeated and disarmed without death, relinquishes candidacy but retains ordinary administration of his stations."
         }
-      ]
+      ],
+      "portrait": 37
     },
     {
       "id": "sooyoung",
@@ -2593,7 +2599,8 @@
           "at": "She handed him the sword, then relinquished her candidacy",
           "summary": "Entrusts the sword to Dokja under an agreement to protect her followers, withdraws from the contest, retains territory."
         }
-      ]
+      ],
+      "portrait": 38
     },
     {
       "id": "youngho",
@@ -2627,7 +2634,8 @@
           "at": "Jung Youngho's flag has been destroyed.",
           "summary": "Defeated by Saint during Jackpot; his candidacy is eliminated. Last seen alive on the platform."
         }
-      ]
+      ],
+      "portrait": 39
     },
     {
       "id": "karuk",
@@ -2646,7 +2654,8 @@
           "location": "Pangaea-V — Western Red Basin",
           "relationship": "Local broadcaster; transactional acquaintance"
         }
-      ]
+      ],
+      "portrait": 40
     },
     {
       "id": "ghislaine",
@@ -2667,7 +2676,8 @@
           "location": "Pangaea-V — northern border Totem Pillar",
           "relationship": "Not yet formally introduced"
         }
-      ]
+      ],
+      "portrait": 41
     }
   ]
 }
