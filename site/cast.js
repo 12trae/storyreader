@@ -86,7 +86,7 @@
     if(!state) return;
     const label=state.cover
       ? (state.scope.index>=0 ? 'Based on saved reading progress' : 'Discover characters as you read')
-      : 'Through reached passages · Chapter '+(state.scope.index+1);
+      : 'Through reached passages · Chapter '+(state.story.chapters[state.scope.index]?.number??state.scope.index+1);
     $('cast-scope').textContent=label;
   }
   function profiles() {

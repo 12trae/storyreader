@@ -37,6 +37,10 @@ Click any inline photograph to open its detail viewer; click it again, click out
 
 Copy a demo folder, give it a unique lower-case hyphenated ID, edit `story.json` (title, genre, status, description, symbol and palette), remove the sample chapters, and add your own `001.md`. To hide an entire story from the generated site, set `"draft": true` in its JSON. For a chapter draft, prefix its filename with `_`. **Public repository history still exposes draft source files; keep private manuscripts outside a public repository.** Stable folder and chapter IDs preserve existing links and reading progress. The old demo folders are retained as hidden examples.
 
+### Keep original chapter numbers
+
+Chapters are normally numbered by position. For a story with missing chapters, add `"numbering": "file"` to `story.json` and name each file by its real number: `166.md` is shown as Chapter 166. Chapters added later slot into place, and existing links and reading progress keep working. With this setting, `seasons` still count positions.
+
 ### Organize a story into seasons
 
 For an optional season hierarchy, include a `seasons` array in `story.json` with ordered `{ "title": "Season 1", "start": 1, "end": 31 }` entries. Chapter numbers are 1-based, `end` is inclusive, and the final season may omit `end`. Season headings are added above the existing arc groups, in the cover and reader chapter headers; a future season is labeled Upcoming until its first chapter is published. The cover's `status` remains a base value (e.g. `Ongoing`) and the current season and arc are appended automatically. Existing stories without `seasons` retain their original presentation.

@@ -57,6 +57,8 @@ function drawer(open){
 function billed(s){const [a,...b]=s.title.split(' — ');return b.length?{series:a,title:b.join(' — ')}:{series:'',title:a}}
 const wordsIn=s=>s.chapters.reduce((n,c)=>n+c.words,0), minutes=words=>Math.max(1,Math.ceil(words/220));
 function duration(words){const m=minutes(words);return m<90?`${m} min`:`${Math.round(m/60)} hours`}
+// A story with gaps carries its own chapter numbers; otherwise the position is the number.
+const numberOf=(s,c)=>c.number??s.chapters.indexOf(c)+1;
 const plural=(n,word)=>`${n.toLocaleString('en')} ${word}${n===1?'':'s'}`;
 function seasonFor(story,number){return (story.seasons||[]).find(s=>number>=s.start&&(s.end==null||number<=s.end))||null}
 function storyStatus(s){const season=seasonFor(s,s.chapters.length);return season?[s.status,season.title,s.chapters.at(-1)?.group].filter(Boolean).join(' · '):s.status}
@@ -73,7 +75,7 @@ function resumeAt(s){
 function callToAction(s){
   const at=resumeAt(s),i=at?s.chapters.indexOf(at):0;
   const n=link('primary','',url(s,at||s.chapters[0]));
-  n.append(el('span','',at?`Continue chapter ${i+1}`:'Start reading'));
+  n.append(el('span','',at?`Continue chapter ${numberOf(s,at)}`:'Start reading'));
   return n;
 }
 
@@ -111,7 +113,7 @@ function shelf(){
   $('books').replaceChildren(...found.map(makeRow));
   const hits=q.length<2?[]:order.flatMap(s=>s.chapters.map((c,i)=>({s,c,i})).filter(({c})=>(c.title+' '+c.group).toLowerCase().includes(q)));
   $('chapter-hits').hidden=!hits.length;
-  if(hits.length)$('chapter-hits').replaceChildren(el('h3','',plural(hits.length,'chapter')),...hits.slice(0,40).map(({s,c,i})=>{const a=link('hit','',url(s,c));a.append(el('strong','',c.title),el('span','',`${billed(s).title}, chapter ${i+1}`));return a}));
+  if(hits.length)$('chapter-hits').replaceChildren(el('h3','',plural(hits.length,'chapter')),...hits.slice(0,40).map(({s,c,i})=>{const a=link('hit','',url(s,c));a.append(el('strong','',c.title),el('span','',`${billed(s).title}, chapter ${numberOf(s,c)}`));return a}));
   $('empty').hidden=!!(found.length||hits.length);
 }
 function library(){
@@ -129,7 +131,7 @@ function shapeOf(s){
   const done=new Set(records[s.id]?.completed||[]),at=resumeAt(s);
   for(const arc of arcs(s)){const g=el('div','bar-arc');g.style.flexGrow=arc.chapters.length;
     for(const {c,i} of arc.chapters){const b=link('bar'+(done.has(c.id)?' read':'')+(c===at?' here':''),'',url(s,c));b.tabIndex=-1;const f=el('i');f.style.height=Math.max(6,c.words/most*100)+'%';b.append(f);
-      b.addEventListener('pointerenter',()=>{note.textContent=`${i+1}. ${c.title}, ${minutes(c.words)} min`});g.append(b)}
+      b.addEventListener('pointerenter',()=>{note.textContent=`${numberOf(s,c)}. ${c.title}, ${minutes(c.words)} min`});g.append(b)}
     bars.append(g)}
   bars.addEventListener('pointerleave',()=>{note.textContent=rest});
   wrap.append(bars,note);return wrap;
@@ -144,7 +146,7 @@ function chapterList(s){
     head.append(el('h4','',g.name||'Chapters'),el('p','facts',`${plural(arc.chapters.length,'chapter')}, ${duration(arc.chapters.reduce((n,x)=>n+x.c.words,0))}`));
     const list=el('ol','arc-list');
     for(const {c,i} of arc.chapters){const li=el('li'),a=link('entry'+(done.has(c.id)?' read':'')+(c===at?' here':''),'',url(s,c));
-      a.append(el('span','n',String(i+1)),el('span','t',c.title),el('span','m',done.has(c.id)?'Read':`${minutes(c.words)} min`));
+      a.append(el('span','n',String(numberOf(s,c))),el('span','t',c.title),el('span','m',done.has(c.id)?'Read':`${minutes(c.words)} min`));
       if(seasonFor(s,i+1)?.end===i+1)a.children[1].append(el('small','','Season finale'));li.append(a);list.append(li)}
     sec.append(head,list);box.append(sec);
   }
@@ -158,7 +160,7 @@ function renderCover(){
   const h=el('h1','title',name.title);h.style.setProperty('--long',Math.max(...name.title.split(/\s+/).map(w=>w.length)));
   copy.append(h,el('p','blurb',s.description));
   const act=el('div','actions');act.append(callToAction(s));
-  if(at&&at!==s.chapters[0])act.append(link('secondary','Start from chapter 1',url(s,s.chapters[0])));
+  if(at&&at!==s.chapters[0])act.append(link('secondary',`Start from chapter ${numberOf(s,s.chapters[0])}`,url(s,s.chapters[0])));
   if(s.hasCast){const b=el('button','secondary','Meet the cast');b.type='button';b.addEventListener('click',async()=>{await loadStory(s).catch(()=>{});window.CharacterReader?.open(null,b)});act.append(b)}
   const dl=el('dl','credits');
   for(const [k,v] of [['Genre',s.genre.replaceAll(' · ',', ')],['Status',storyStatus(s).replaceAll(' · ',', ')],['Length',`${plural(s.chapters.length,'chapter')}, ${wordsIn(s).toLocaleString('en')} words`],['Reading time',`About ${duration(wordsIn(s))}`]]){const d=el('div');d.append(el('dt','',k),el('dd','',v));dl.append(d)}
@@ -188,13 +190,13 @@ function renderToc(){
   for(const arc of arcs(active)){
     if(arc.season&&arc.season!==season){season=arc.season;nodes.push(el('div','toc-season',season.title))}
     if(arc.group)nodes.push(el('div','toc-group',arc.group));
-    for(const {c,i} of arc.chapters){const a=link('toc-link'+(done.has(c.id)?' read':''),'',url(active,c));a.append(el('span','',String(i+1)),el('div','',c.title));if(c===current)a.setAttribute('aria-current','page');nodes.push(a)}
+    for(const {c,i} of arc.chapters){const a=link('toc-link'+(done.has(c.id)?' read':''),'',url(active,c));a.append(el('span','',String(numberOf(active,c))),el('div','',c.title));if(c===current)a.setAttribute('aria-current','page');nodes.push(a)}
   }
   $('toc').replaceChildren(...nodes);
 }
 function chapterHeading(){
   const c=current,i=active.chapters.indexOf(c),season=seasonFor(active,i+1);
-  $('chapter-kicker').textContent=active.id===PREVIEW?'Sample':[season?season.title+(season.end===i+1?' finale':''):null,c.group,`Chapter ${i+1}`].filter(Boolean).join(', ');
+  $('chapter-kicker').textContent=active.id===PREVIEW?'Sample':[season?season.title+(season.end===i+1?' finale':''):null,c.group,`Chapter ${numberOf(active,c)}`].filter(Boolean).join(', ');
   $('chapter-title').textContent=c.title;
   $('chapter-title').style.setProperty('--long',Math.max(...c.title.split(/\s+/).map(w=>w.length)));
   $('chapter-meta').textContent=`${minutes(c.words)} min read`;
@@ -202,7 +204,7 @@ function chapterHeading(){
 function renderChapter(){
   const c=current,i=active.chapters.indexOf(c),prev=active.chapters[i-1],next=active.chapters[i+1],nav=$('chapter-nav');
   $('prose').innerHTML=c.html;nav.replaceChildren();
-  if(next){const a=link('next','',url(active,next));a.append(el('span','kicker',next.group!==c.group&&next.group?next.group:`Chapter ${i+2}`),el('strong','',next.title),el('span','facts',`Next chapter, ${minutes(next.words)} min`));a.addEventListener('click',markComplete);nav.append(a)}
+  if(next){const a=link('next','',url(active,next));a.append(el('span','kicker',next.group!==c.group&&next.group?next.group:`Chapter ${numberOf(active,next)}`),el('strong','',next.title),el('span','facts',`Next chapter, ${minutes(next.words)} min`));a.addEventListener('click',markComplete);nav.append(a)}
   else if(active.id!==PREVIEW){const a=link('next','',url(active));a.append(el('span','kicker',billed(active).title),el('strong','',/^complete/i.test(active.status)?'The end':'You’re all caught up'),el('span','facts','Back to the story page'));a.addEventListener('click',markComplete);nav.append(a)}
   const row=el('div','nav-row');
   if(prev)row.append(link('secondary','Previous chapter',url(active,prev)));

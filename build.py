@@ -110,6 +110,13 @@ def build():
         if len({c['id'] for c in chapters}) != len(chapters): raise ValueError(f'{path}: duplicate chapter IDs')
         chapters.sort(key=lambda c:c['id'])
         meta.pop('legacy',None)
+        # "numbering": "file" shows each chapter's own file number (166.md is Chapter 166), for a story with gaps.
+        numbering = meta.pop('numbering',None)
+        if numbering not in (None,'file'): raise ValueError(f'{path}: invalid numbering: {numbering}')
+        if numbering:
+            for c in chapters:
+                if not c['id'].isdigit(): raise ValueError(f'{path}: {c["id"]} is not a chapter number')
+                c['number'] = int(c['id'])
         if not chapters: raise ValueError(f'{path}: no published chapters')
         cast = load_cast(path, chapters, SITE)
         if cast: meta['cast'] = cast
@@ -131,7 +138,7 @@ def build():
         entry = {k: v for k, v in story.items() if k not in ('chapters','cast')}
         entry['hasCast'] = bool(story.get('cast'))
         entry['content'] = f"content/{story['id']}.js?v={version(data)}"
-        entry['chapters'] = [{k: c[k] for k in ('id','title','group','words')} for c in story['chapters']]
+        entry['chapters'] = [{k: c[k] for k in ('id','number','title','group','words') if k in c} for c in story['chapters']]
         index.append(entry)
     (OUT/'catalog.js').write_text('window.STORIES = '+json.dumps(index,ensure_ascii=True)+';\nwindow.NARRATIVE_PREVIEW = '+json.dumps(preview,ensure_ascii=True)+';\n',encoding='utf-8')
     # Stamp scripts and styles so a returning reader never mixes an old file with a new one.
