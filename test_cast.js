@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {profileAt,coverScope,visibleProfiles,matchesSearch,aliasMatcher,nameSegments}=require('./site/cast.js');
+const {profileAt,coverScope,visibleProfiles,matchesSearch,aliasMatcher,nameSegments,portraitTile}=require('./site/cast.js');
 const story=require('./test_support.js').builtStory('omniscient-readers-viewpoint-the-unwritten-saint'),cast=story.cast;
 const by=id=>cast.characters.find(x=>x.id===id);
 const at=(id,n,b)=>profileAt(by(id),n,b);
@@ -38,7 +38,14 @@ if(report){
 }
 for(const p of cast.characters){
   assert(Number.isInteger(p.portrait),p.name+' has no portrait');
-  assert(p.portrait>=0 && p.portrait<cast.atlas.columns*cast.atlas.rows,p.name+' portrait out of bounds');
+  assert(portraitTile(cast,p.portrait),p.name+' portrait out of bounds');
 }
-console.log('Character encyclopedia tests passed: spoiler gating, aliases, search, cover progress and actual story data.');
+const multi={atlas:{src:'original.jpg',columns:4,rows:11},additionalAtlases:[{src:'new.png',columns:3,rows:2}]};
+assert.deepEqual(portraitTile(multi,41),{atlas:multi.atlas,row:10,col:1});
+assert.deepEqual(portraitTile(multi,44),{atlas:multi.additionalAtlases[0],row:0,col:0});
+assert.deepEqual(portraitTile(multi,48),{atlas:multi.additionalAtlases[0],row:1,col:1});
+assert.equal(portraitTile(multi,50),null);
+assert.equal(portraitTile(multi,-1),null);
+assert.equal(new Set(cast.characters.map(p=>p.portrait)).size,cast.characters.length);
+console.log('Character encyclopedia tests passed: spoiler gating, aliases, search, cover progress, multiple portrait sheets and actual story data.');
 

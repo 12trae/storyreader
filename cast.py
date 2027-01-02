@@ -54,17 +54,25 @@ def require(ok, message):
 
 def compile_cast(raw, chapters, site):
     require(isinstance(raw, dict), 'characters.json must be an object')
-    require(set(raw) <= {'atlas', 'characters'}, 'Unknown cast file fields')
+    require(set(raw) <= {'atlas', 'additionalAtlases', 'characters'}, 'Unknown cast file fields')
     people = raw.get('characters')
     require(isinstance(people, list) and people, 'characters must be a nonempty array')
     chapter_map = {c['id']: (i, prose_blocks(c)) for i, c in enumerate(chapters)}
     atlas = raw.get('atlas')
-    if atlas is not None:
-        require(isinstance(atlas, dict) and set(atlas) == {'src','columns','rows'}, 'Invalid cast atlas')
-        require(isinstance(atlas['src'], str) and IMAGE.fullmatch(atlas['src']) and
-                (site / atlas['src']).is_file(), 'Invalid or missing cast atlas file')
-        require(all(type(atlas[k]) is int and 1 <= atlas[k] <= 12 for k in ('columns','rows')),
+    additional = raw.get('additionalAtlases', [])
+    require(isinstance(additional, list) and (not additional or atlas is not None),
+            'Additional cast atlases require a primary atlas')
+    sheets = ([atlas] if atlas is not None else []) + additional
+    capacity, sheet_sources = 0, set()
+    for sheet in sheets:
+        require(isinstance(sheet, dict) and set(sheet) == {'src','columns','rows'}, 'Invalid cast atlas')
+        require(isinstance(sheet['src'], str) and IMAGE.fullmatch(sheet['src']) and
+                (site / sheet['src']).is_file() and sheet['src'] not in sheet_sources,
+                'Invalid, missing or duplicate cast atlas file')
+        require(all(type(sheet[k]) is int and 1 <= sheet[k] <= 12 for k in ('columns','rows')),
                 'Cast atlas rows and columns must be integers 1–12')
+        sheet_sources.add(sheet['src'])
+        capacity += sheet['columns'] * sheet['rows']
     ids, alias_owner, portraits, output = set(), {}, set(), []
     for person in people:
         require(isinstance(person, dict) and set(person) <= {'id','name','aliases','portrait','events'},
@@ -85,7 +93,7 @@ def compile_cast(raw, chapters, site):
         portrait = person.get('portrait')
         if portrait is not None:
             require(atlas is not None and type(portrait) is int and
-                    0 <= portrait < atlas['columns'] * atlas['rows'] and portrait not in portraits,
+                    0 <= portrait < capacity and portrait not in portraits,
                     f'{ident}: invalid or duplicate atlas portrait')
             portraits.add(portrait)
         events = person.get('events')
@@ -131,6 +139,8 @@ def compile_cast(raw, chapters, site):
     result = {'characters': output}
     if atlas is not None:
         result['atlas'] = atlas
+    if additional:
+        result['additionalAtlases'] = additional
     return result
 
 def load_cast(path, chapters, site):

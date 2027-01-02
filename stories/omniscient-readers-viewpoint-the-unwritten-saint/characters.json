@@ -2784,7 +2784,8 @@
           "affiliation": "Frost-Fang Wolf Pack",
           "relationship": "Ghislaine's scout; friendly with Heewon"
         }
-      ]
+      ],
+      "portrait": 44
     },
     {
       "id": "hask",
@@ -2804,7 +2805,8 @@
           "affiliation": "Frost-Fang Wolf Pack",
           "relationship": "Ghislaine's scout; rescued by Eunchae"
         }
-      ]
+      ],
+      "portrait": 45
     },
     {
       "id": "runo",
@@ -2824,7 +2826,8 @@
           "affiliation": "Frost-Fang Wolf Pack",
           "relationship": "Ghislaine's scout; rescued by Eunchae"
         }
-      ]
+      ],
+      "portrait": 46
     },
     {
       "id": "drusar",
@@ -2852,7 +2855,8 @@
           "status": "Dead",
           "summary": "Killed by Ghislaine after his maul breaks against Saint's spade."
         }
-      ]
+      ],
+      "portrait": 47
     },
     {
       "id": "cassivar",
@@ -2874,7 +2878,15 @@
           "affiliation": "Crimson-Mane Lion Clan",
           "relationship": "Enemy of the Frost-Fang Wolves; dismisses Saint as a juggler"
         }
-      ]
+      ],
+      "portrait": 48
+    }
+  ],
+  "additionalAtlases": [
+    {
+      "src": "images/omniscient-readers-viewpoint-the-unwritten-saint/cast-atlas-pangaea-01.png",
+      "columns": 3,
+      "rows": 2
     }
   ]
 }

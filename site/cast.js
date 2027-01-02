@@ -59,8 +59,18 @@
     if(pos<text.length) out.push({text:text.slice(pos)});
     return out;
   }
+  // Portrait indices address consecutive atlas sheets, preserving every existing tile.
+  function portraitTile(cast, index) {
+    if(!Number.isInteger(index) || index < 0 || !cast?.atlas) return null;
+    for(const atlas of [cast.atlas,...(cast.additionalAtlases||[])]) {
+      const capacity=atlas.columns*atlas.rows;
+      if(index<capacity) return {atlas,row:Math.floor(index/atlas.columns),col:index%atlas.columns};
+      index-=capacity;
+    }
+    return null;
+  }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports={profileAt,coverScope,visibleProfiles,matchesSearch,aliasMatcher,nameSegments};
+    module.exports={profileAt,coverScope,visibleProfiles,matchesSearch,aliasMatcher,nameSegments,portraitTile};
   }
   if (typeof document === 'undefined') return;
   const $=id=>document.getElementById(id);
@@ -159,9 +169,9 @@
     node.setAttribute('aria-hidden','true');
     const words=profile.name.split(/\s+/);
     node.append(el('span','cast-monogram',profile.category==='Constellations'?'✧':words.slice(0,2).map(x=>x[0]).join('').toUpperCase()));
-    const a=state.cast.atlas;
-    if(a && Number.isInteger(profile.portrait)) {
-      const row=Math.floor(profile.portrait/a.columns),col=profile.portrait%a.columns;
+    const tile=portraitTile(state.cast,profile.portrait);
+    if(tile) {
+      const {atlas:a,row,col}=tile;
       const img=el('img','cast-atlas');img.alt='';img.loading='lazy';img.decoding='async';
       img.style.width=(a.columns*100)+'%';img.style.height=(a.rows*100)+'%';
       img.style.left=(-col*100)+'%';img.style.top=(-row*100)+'%';
