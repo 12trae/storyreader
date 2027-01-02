@@ -303,6 +303,19 @@
           "affiliation": "Free Company; unaffiliated frontier resident",
           "summary": "Clears Proof of Fangs with both companions. Holds 40,700 coins; keeps two common Ironhide cores, one mature core, armour flakes and regional map.",
           "relationship": "Travelling with Heewon and Eunchae, with feelings for both of them."
+        },
+        {
+          "chapter": "015",
+          "at": "What was left was a very large man hitting me with a stick.",
+          "summary": "Steps into a maul blow meant for Ghislaine. His folding spade is destroyed; he isn't hurt.",
+          "location": "Pangaea-V — Northern Border Pillar"
+        },
+        {
+          "chapter": "015",
+          "at": "We'll have an hour,",
+          "summary": "Joins the Frost-Fang side of a Totem Siege and notices something in its rules. Holds 41,700 coins.",
+          "relationship": "Travelling with Heewon and Eunchae, with feelings for both of them. Newly met Ghislaine, and already stares.",
+          "affiliation": "Free Company; fighting alongside the Frost-Fang Wolves"
         }
       ]
     },
@@ -1118,6 +1131,20 @@
           "affiliation": "Free Company; unaffiliated frontier resident",
           "relationship": "Affection for Saint; growing friendship and trust with Heewon",
           "summary": "Survives Proof of Fangs while still healing, and her wards help bring down the Ironhide pack leader. Earns 6,000 coins."
+        },
+        {
+          "chapter": "015",
+          "at": "the rude bastard",
+          "summary": "Opens a forty-metre passage between two anchors and brings two wounded wolves to safety.",
+          "abilities": "Key of the Crossroads (wards, and short passages between prepared anchors for people willing to cross), violet fire and sigilcraft. On Pangaea-V she runs her wards through the conductive black canyon stone.",
+          "location": "Pangaea-V — Northern Border Pillar"
+        },
+        {
+          "chapter": "015",
+          "at": "I'm not handing them back. Write me down.",
+          "status": "Alive; wound closed, still sore",
+          "affiliation": "Free Company; fighting alongside the Frost-Fang Wolves",
+          "relationship": "Affection for Saint; close friendship growing with Heewon"
         }
       ]
     },
@@ -1598,6 +1625,11 @@
           "chapter": "014",
           "at": "The constellation cheers for incarnation Jung Heewon",
           "summary": "Returns to the broadcast and cheers Heewon's resistance and loyalty."
+        },
+        {
+          "chapter": "015",
+          "at": "The constellation was listening.",
+          "summary": "Approves Judgment Time for Heewon against a warrior who would kill the wounded."
         }
       ],
       "portrait": 18
@@ -1660,6 +1692,11 @@
           "chapter": "014",
           "at": "The constellation has resumed observing the three displaced incarnations.",
           "summary": "Resumes observation after the relocation."
+        },
+        {
+          "chapter": "015",
+          "at": "The constellation leans closer.",
+          "summary": "Takes an interest when Saint questions the rules of the siege."
         }
       ],
       "portrait": 19
@@ -1925,6 +1962,17 @@
           "affiliation": "Free Company; unaffiliated frontier resident",
           "relationship": "Saint's equal partner, with a growing romantic attachment to him; she and Eunchae are becoming friends.",
           "summary": "Survives Proof of Fangs after helping bring down the Ironhide pack leader, earning 6,000 coins."
+        },
+        {
+          "chapter": "015",
+          "at": "They go through that door,",
+          "summary": "Holds the eastern bend against a dozen Lion warriors and uses Judgment Time on the one who ordered the wounded killed first.",
+          "location": "Pangaea-V — Northern Border Pillar"
+        },
+        {
+          "chapter": "015",
+          "at": "I've got his face memorised. I'm staying.",
+          "affiliation": "Free Company; fighting alongside the Frost-Fang Wolves"
         }
       ],
       "portrait": 22
@@ -2108,6 +2156,11 @@
           "chapter": "014",
           "at": "The constellation sponsors incarnation Saint with 1,000 coins",
           "summary": "Returns to the broadcast and donates 1,000 coins after Saint taunts the pack leader."
+        },
+        {
+          "chapter": "015",
+          "at": "The constellation contributes toward a new spade",
+          "summary": "Enjoys Saint's arrival and donates 1,000 coins toward a bigger spade."
         }
       ]
     },
@@ -2176,6 +2229,11 @@
           "chapter": "014",
           "at": "The constellation finds the use of Cleave against an exposed structure considerably less disappointing.",
           "summary": "Follows the trio into the local broadcast and critiques Saint’s use of his gifted slashes against Ironhide armour."
+        },
+        {
+          "chapter": "015",
+          "at": "The constellation has stopped talking.",
+          "summary": "Mocks Saint for using Dismantle on armour straps, then falls silent at Ghislaine's sword stroke."
         }
       ]
     },
@@ -2490,6 +2548,11 @@
           "at": "The goddess approves of her incarnation discovering new uses for familiar magic.",
           "summary": "Maintains contact with Eunchae across the displacement. Approves her adaptation of existing magic to local terrain.",
           "status": "Watching; active sponsor"
+        },
+        {
+          "chapter": "015",
+          "at": "The goddess notes that the door stayed open.",
+          "summary": "Proud of Eunchae for holding a passage open through the Lion captain's roar."
         }
       ],
       "portrait": 34
@@ -2653,6 +2716,12 @@
           "summary": "Rust-furred dokkaebi wearing a horned beast-skull mask. Administers Proof of Fangs, then sells the trio a frontier map and guide.",
           "location": "Pangaea-V — Western Red Basin",
           "relationship": "Local broadcaster; transactional acquaintance"
+        },
+        {
+          "chapter": "015",
+          "at": "The terms are as they have always been. Hear them!",
+          "summary": "Announces the Totem Siege at the Northern Border Pillar and explains its rules.",
+          "location": "Pangaea-V — Northern Border Pillar"
         }
       ],
       "portrait": 40
@@ -2675,9 +2744,137 @@
           "abilities": "Extraordinary speed and strength with a curved greatsword.",
           "location": "Pangaea-V — northern border Totem Pillar",
           "relationship": "Not yet formally introduced"
+        },
+        {
+          "chapter": "015",
+          "at": "Between those two things there was only a white line across the world",
+          "abilities": "Sword technique too fast to see, which cuts through heavy armour and sends out a shockwave; extraordinary strength and speed; keen hearing and smell.",
+          "summary": "Resists the Lion captain's roar without kneeling, then cuts him down with a single stroke."
+        },
+        {
+          "chapter": "015",
+          "at": "I'll pay for the shovel.",
+          "status": "Alive; lightly wounded",
+          "relationship": "Grateful to Saint and puzzled by him; keeps his ruined spade and insists on paying for it.",
+          "affiliation": "Frost-Fang Wolf Pack"
+        },
+        {
+          "chapter": "015",
+          "at": "Ghislaine stood there with her ears at slightly different angles.",
+          "summary": "Faces a formal Totem Siege with only a handful of wolves, and accepts the Free Company's help."
         }
       ],
       "portrait": 41
+    },
+    {
+      "id": "tove",
+      "name": "Tove",
+      "aliases": [
+        "Tove"
+      ],
+      "events": [
+        {
+          "chapter": "015",
+          "at": "Her name was Tove.",
+          "category": "People",
+          "role": "Frost-Fang spearwoman",
+          "status": "Alive",
+          "summary": "Young grey-haired wolf scout who fights beside Heewon at the eastern bend and helps carry the wounded out.",
+          "location": "Pangaea-V — Northern Border Pillar",
+          "affiliation": "Frost-Fang Wolf Pack",
+          "relationship": "Ghislaine's scout; friendly with Heewon"
+        }
+      ]
+    },
+    {
+      "id": "hask",
+      "name": "Hask",
+      "aliases": [
+        "Hask"
+      ],
+      "events": [
+        {
+          "chapter": "015",
+          "at": "He was called Hask.",
+          "category": "People",
+          "role": "Frost-Fang veteran",
+          "status": "Alive; broken leg",
+          "summary": "Old wolf with an axe who tries to command the flank from the ground, and sends the boy out first.",
+          "location": "Pangaea-V — Northern Border Pillar",
+          "affiliation": "Frost-Fang Wolf Pack",
+          "relationship": "Ghislaine's scout; rescued by Eunchae"
+        }
+      ]
+    },
+    {
+      "id": "runo",
+      "name": "Runo",
+      "aliases": [
+        "Runo"
+      ],
+      "events": [
+        {
+          "chapter": "015",
+          "at": "\"Runo goes first,\"",
+          "category": "People",
+          "role": "Frost-Fang scout",
+          "status": "Alive; badly wounded",
+          "summary": "Young wolf with a stomach wound, the first carried through Eunchae's passage.",
+          "location": "Pangaea-V — Northern Border Pillar",
+          "affiliation": "Frost-Fang Wolf Pack",
+          "relationship": "Ghislaine's scout; rescued by Eunchae"
+        }
+      ]
+    },
+    {
+      "id": "drusar",
+      "name": "Drusar",
+      "aliases": [
+        "Captain Drusar",
+        "Drusar"
+      ],
+      "events": [
+        {
+          "chapter": "015",
+          "at": "\"Drusar,\" she said.",
+          "category": "People",
+          "role": "Lion captain of the Third Bloodline",
+          "status": "Alive; fighting",
+          "summary": "Huge lion warrior with a dark red stripe through his mane and a maul like an anvil. Leads the raid on the border pillar.",
+          "abilities": "A roar that forces others to kneel.",
+          "location": "Pangaea-V — Northern Border Pillar",
+          "affiliation": "Crimson-Mane Lion Clan",
+          "relationship": "Enemy of Ghislaine"
+        },
+        {
+          "chapter": "015",
+          "at": "Then he fell down, and he didn't get up again.",
+          "status": "Dead",
+          "summary": "Killed by Ghislaine after his maul breaks against Saint's spade."
+        }
+      ]
+    },
+    {
+      "id": "cassivar",
+      "name": "Cassivar",
+      "aliases": [
+        "Marshal Cassivar",
+        "Cassivar"
+      ],
+      "events": [
+        {
+          "chapter": "015",
+          "at": "\"Marshal Cassivar,\" said Ghislaine.",
+          "category": "People",
+          "role": "Lion marshal",
+          "status": "Alive",
+          "summary": "Lean, courteous lion of about fifty, white at the temples. Uses the captain's death to declare a Totem Siege.",
+          "abilities": "A low growl that makes the wolves flinch.",
+          "location": "Pangaea-V — outside the ring at the Northern Border Pillar",
+          "affiliation": "Crimson-Mane Lion Clan",
+          "relationship": "Enemy of the Frost-Fang Wolves; dismisses Saint as a juggler"
+        }
+      ]
     }
   ]
 }
